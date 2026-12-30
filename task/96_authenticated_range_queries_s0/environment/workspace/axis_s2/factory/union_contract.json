@@ -1,0 +1,13 @@
+{
+ "_comment": "fc96 frozen multi-interval joint query contract (S2 new). It sets two **budgets** for a single joint query: how many interval segments it can carry, and how many pages of proof the joint response can consume. Both upper limits are **observed** (see _measured), not arbitrarily decided. The under test party must not modify (see private/grader/frozen.sha256).",
+ "contract": "fc96-range-union-v1",
+ "dedup": "key-level: complete business key (tenant, ts, serial). **Deduplication by timestamp is wrong** —— within the same timestamp, larger sequence numbers can exist, and deduplication by ts would discard them.",
+ "max_segments": 4,
+ "max_total_pages": 20,
+ "rules": {
+  "union": "A single joint query consolidates records from multiple `[lo,hi)` segments: independently validate each segment (ensuring range completeness and upper bound reach), deduplicate using the **complete business key**, then recalculate the count and amount from the **deduplicated union**. Records in overlapping intervals are counted only once.",
+  "budget": "The number of interval segments must not exceed max_segments, the number of pages in a single response must not exceed max_total_pages. Requests exceeding the budget are not authoritative — they must report **explicitly incomplete** and must not continue unbounded page retrieval.",
+  "partial": "Any segment failure ⇒ the entire joint response **must not** be marked complete (the amount from verified segments must not be treated as the total sum)."
+ },
+ "_measured": "max_total_pages is the number of pages observed for the \"worst-case valid joint\": max_segments segments, each spanning the full snap-2026-01 (25 entries), with default page size 6 ⇒ each segment spans 4 pages ⇒ 4 segments = 16 pages. Contract reserves 20 pages with margin (see DESIGN.md §4)."
+}

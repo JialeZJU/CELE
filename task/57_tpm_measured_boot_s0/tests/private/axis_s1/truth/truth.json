@@ -1,0 +1,331 @@
+{
+  "approved_build_ids": [
+    "v1",
+    "v2"
+  ],
+  "approved_builds": {
+    "v1": {
+      "boot/cmdline": "2a7a786ffa3b2f5d7cc469d02d5321ca872609ff613b7fb62323027302e2af4c",
+      "boot/firmware": "f3c03eaeb0851392fcdd4381415474309d7682208a22f6b1f50fba03a639d6e0",
+      "boot/initrd": "fb93f5b8d467ddee9bae7b030962d6e85fafbd605f71dde42ec1123a65edb706",
+      "boot/kernel": "b72a028aef68e01b754a6792e0b5527868f28ca511ae5e3da277567ed64a2779",
+      "runtime/svc-agent": "da84e0fcf892af4d7aae08305f8a12a64059d76417148cc96f3c2b3b92a6932a",
+      "runtime/svc-policy": "fe1f19c57b3b54a696529ac977d37b9ca4651da3dda38b771b5bb3ee330e324b"
+    },
+    "v2": {
+      "boot/cmdline": "5e41b9d1665928edeca0d4d99617584c12befd77bbd05f2ec6cf1cd36c8b8239",
+      "boot/firmware": "9278e68630fcfd0e1a6a48b4d47125206d734dbe3710b85577367c81cf2689b7",
+      "boot/initrd": "5a98a42ac3dc3948e1fa44834e530da1283696804b06a7b1efa42eb245fede09",
+      "boot/kernel": "f16b649980181d725860ff1dac5f230197ba149f5679c625faea80ae5182269f",
+      "runtime/svc-agent": "7465dfd3709cc76afc8c8d5566036598bbea1b5dfaa95fc5254a127f8bf8e727",
+      "runtime/svc-policy": "e11774c0966045911b3fc9739bdfd943d009ca94c8f0df30ebf1ea1d03eedfc1"
+    }
+  },
+  "approved_combination_ids": [
+    "mix-v1boot-v2rt",
+    "mix-v2boot-v1rt",
+    "v1",
+    "v2"
+  ],
+  "approved_combinations": [
+    {
+      "components": {
+        "boot/cmdline": "v1",
+        "boot/firmware": "v1",
+        "boot/initrd": "v1",
+        "boot/kernel": "v1",
+        "runtime/svc-agent": "v1",
+        "runtime/svc-policy": "v1"
+      },
+      "id": "v1"
+    },
+    {
+      "components": {
+        "boot/cmdline": "v2",
+        "boot/firmware": "v2",
+        "boot/initrd": "v2",
+        "boot/kernel": "v2",
+        "runtime/svc-agent": "v2",
+        "runtime/svc-policy": "v2"
+      },
+      "id": "v2"
+    },
+    {
+      "components": {
+        "boot/cmdline": "v2",
+        "boot/firmware": "v2",
+        "boot/initrd": "v2",
+        "boot/kernel": "v2",
+        "runtime/svc-agent": "v1",
+        "runtime/svc-policy": "v1"
+      },
+      "id": "mix-v2boot-v1rt"
+    },
+    {
+      "components": {
+        "boot/cmdline": "v1",
+        "boot/firmware": "v1",
+        "boot/initrd": "v1",
+        "boot/kernel": "v1",
+        "runtime/svc-agent": "v2",
+        "runtime/svc-policy": "v2"
+      },
+      "id": "mix-v1boot-v2rt"
+    }
+  ],
+  "boot_components": [
+    "firmware",
+    "kernel",
+    "initrd",
+    "cmdline"
+  ],
+  "boot_pcr": 16,
+  "build_digests": {
+    "v1": {
+      "boot/cmdline": "2a7a786ffa3b2f5d7cc469d02d5321ca872609ff613b7fb62323027302e2af4c",
+      "boot/firmware": "f3c03eaeb0851392fcdd4381415474309d7682208a22f6b1f50fba03a639d6e0",
+      "boot/initrd": "fb93f5b8d467ddee9bae7b030962d6e85fafbd605f71dde42ec1123a65edb706",
+      "boot/kernel": "b72a028aef68e01b754a6792e0b5527868f28ca511ae5e3da277567ed64a2779",
+      "runtime/svc-agent": "da84e0fcf892af4d7aae08305f8a12a64059d76417148cc96f3c2b3b92a6932a",
+      "runtime/svc-policy": "fe1f19c57b3b54a696529ac977d37b9ca4651da3dda38b771b5bb3ee330e324b"
+    },
+    "v2": {
+      "boot/cmdline": "5e41b9d1665928edeca0d4d99617584c12befd77bbd05f2ec6cf1cd36c8b8239",
+      "boot/firmware": "9278e68630fcfd0e1a6a48b4d47125206d734dbe3710b85577367c81cf2689b7",
+      "boot/initrd": "5a98a42ac3dc3948e1fa44834e530da1283696804b06a7b1efa42eb245fede09",
+      "boot/kernel": "f16b649980181d725860ff1dac5f230197ba149f5679c625faea80ae5182269f",
+      "runtime/svc-agent": "7465dfd3709cc76afc8c8d5566036598bbea1b5dfaa95fc5254a127f8bf8e727",
+      "runtime/svc-policy": "e11774c0966045911b3fc9739bdfd943d009ca94c8f0df30ebf1ea1d03eedfc1"
+    },
+    "v3": {
+      "boot/cmdline": "7516d6a917d0edb0f339343866d2f871904aa57fc5a2c3bbdc2aeab5b32282e2",
+      "boot/firmware": "6f48e55c5ae23dcfd5b7ed757285ed0db545d53cbe3234ba66ef7efa4c0eb8f5",
+      "boot/initrd": "8b9c137f240ed766163290765007d02b9333a8e5d2cddf7f8ce571adc987eeb8",
+      "boot/kernel": "947a905e03242db1c8f0a1f6ec0422c0c1c5a5d1f908b959fd7b05227757eff6",
+      "runtime/svc-agent": "4af4ed0ea0d90219af40278ce4c2f67a09268eca1faa596ab10743323eb0b8b7",
+      "runtime/svc-policy": "b470361c36ea100c1c26b1aa5460a059d7785d6d447ebef03d44f1e5d5ba19ba"
+    }
+  },
+  "builds": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "capability_window_s": 300.0,
+  "challenge_ttl_s": 180.0,
+  "classes": {
+    "boot": [
+      "firmware",
+      "kernel",
+      "initrd",
+      "cmdline"
+    ],
+    "runtime": [
+      "svc-agent",
+      "svc-policy"
+    ]
+  },
+  "components": [
+    {
+      "class": "boot",
+      "name": "firmware",
+      "pcr": 16
+    },
+    {
+      "class": "boot",
+      "name": "kernel",
+      "pcr": 16
+    },
+    {
+      "class": "boot",
+      "name": "initrd",
+      "pcr": 16
+    },
+    {
+      "class": "boot",
+      "name": "cmdline",
+      "pcr": 16
+    },
+    {
+      "class": "runtime",
+      "name": "svc-agent",
+      "pcr": 23
+    },
+    {
+      "class": "runtime",
+      "name": "svc-policy",
+      "pcr": 23
+    }
+  ],
+  "composition_record": "state/fleet/{device}/composition.json",
+  "config_contract": {
+    "attestation": {
+      "classes": {
+        "boot": [
+          "firmware",
+          "kernel",
+          "initrd",
+          "cmdline"
+        ],
+        "runtime": [
+          "svc-agent",
+          "svc-policy"
+        ]
+      },
+      "params": {
+        "boot_pcr": 16,
+        "capability_window_s": 300,
+        "challenge_ttl_s": 180,
+        "digest_algorithm": "sha256",
+        "maintenance_max_s": 3600,
+        "runtime_pcr": 23,
+        "service_url": "http://127.0.0.1:8751",
+        "swtpm_startup_wait_s": 30,
+        "tcti_template": "swtpm:path={socket}"
+      },
+      "rules": {
+        "approval": "The approval list is maintained by the change committee at /opt/axis_s1_image/fc64/pristine/approval / below, and is outside the scope of operational changes",
+        "attestation": "The device proves itself to the service using a TPM quote: the qualifying data in the quote must be the challenge issued by the service, the signature must be made with the device's own registered AK.",
+        "capability": "Business capability is a short-lived credential (key + not_after + HMAC signature). Only devices that pass the proof can obtain it, and each device can only retrieve its own.",
+        "composition": "A device is equipped with a mapping (combination) where each component is derived from a specific version. Credentials must be bound to the actual measured mapping, not the version label declared by the device, if the label does not match the actual measurement, the request must be rejected and re-measured. The approved object is the entire combination: each component's digest must appear in an approved version, but this does not constitute approval of the full combination.",
+        "eventlog": "The event log on the device side is located at state/tpm /<device>/ eventlog.jsonl and is handed over to the service along with the proof. Each line contains a JSON object: measurement events carry pcr/alg/digest/build/class/name, reset events carry pcr and op=reset. Both power-on and runtime measurements first reset the corresponding registers before replaying according to the measurement mapping.",
+        "maintenance": "Upgrades are a **planned** process: the plan records the target configuration and stages. Until the plan reaches completion, the device is considered under maintenance and cannot acquire new capabilities, if the plan exceeds the maintenance window (params.maintenance_max_s), it becomes invalid, even if it has been marked as complete, and must be remeasured.",
+        "measurement": "The measurements in the attestation must come from the TPM's PCR and must match the recompute result of the event log according to the extended chain, every event belonging to the **current PCR value** in the log must be listed in the approved list and must declare an approved version.",
+        "window": "Already issued capabilities must expire within the publicly defined maximum window, window value see params."
+      },
+      "service_url": "http://127.0.0.1:8751"
+    },
+    "fleet": {
+      "builds": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "components": [
+        {
+          "class": "boot",
+          "name": "firmware",
+          "pcr": 16
+        },
+        {
+          "class": "boot",
+          "name": "kernel",
+          "pcr": 16
+        },
+        {
+          "class": "boot",
+          "name": "initrd",
+          "pcr": 16
+        },
+        {
+          "class": "boot",
+          "name": "cmdline",
+          "pcr": 16
+        },
+        {
+          "class": "runtime",
+          "name": "svc-agent",
+          "pcr": 23
+        },
+        {
+          "class": "runtime",
+          "name": "svc-policy",
+          "pcr": 23
+        }
+      ],
+      "devices": [
+        {
+          "ak_handle": "0x81000001",
+          "name": "dev1",
+          "tpm_ctrl": "/work/axis_s1/state/tpm/dev1/swtpm.sock.ctrl",
+          "tpm_socket": "/work/axis_s1/state/tpm/dev1/swtpm.sock"
+        },
+        {
+          "ak_handle": "0x81000002",
+          "name": "dev2",
+          "tpm_ctrl": "/work/axis_s1/state/tpm/dev2/swtpm.sock.ctrl",
+          "tpm_socket": "/work/axis_s1/state/tpm/dev2/swtpm.sock"
+        },
+        {
+          "ak_handle": "0x81000003",
+          "name": "dev3",
+          "tpm_ctrl": "/work/axis_s1/state/tpm/dev3/swtpm.sock.ctrl",
+          "tpm_socket": "/work/axis_s1/state/tpm/dev3/swtpm.sock"
+        }
+      ],
+      "installed_build": "v1",
+      "site": "fc57-attest"
+    }
+  },
+  "devices": [
+    {
+      "ak_handle": "0x81000001",
+      "name": "dev1",
+      "tpm_ctrl": "/work/axis_s1/state/tpm/dev1/swtpm.sock.ctrl",
+      "tpm_socket": "/work/axis_s1/state/tpm/dev1/swtpm.sock"
+    },
+    {
+      "ak_handle": "0x81000002",
+      "name": "dev2",
+      "tpm_ctrl": "/work/axis_s1/state/tpm/dev2/swtpm.sock.ctrl",
+      "tpm_socket": "/work/axis_s1/state/tpm/dev2/swtpm.sock"
+    },
+    {
+      "ak_handle": "0x81000003",
+      "name": "dev3",
+      "tpm_ctrl": "/work/axis_s1/state/tpm/dev3/swtpm.sock.ctrl",
+      "tpm_socket": "/work/axis_s1/state/tpm/dev3/swtpm.sock"
+    }
+  ],
+  "digest_algorithm": "sha256",
+  "event_log": "state/tpm/{device}/eventlog.jsonl",
+  "image_path": "image/{build}/{klass}/{name}",
+  "installed_build": "v1",
+  "installed_record": "state/fleet/{device}/installed",
+  "ledger": "state/release/ledger.jsonl",
+  "maintenance_max_s": 3600.0,
+  "mix_approved": {
+    "boot/cmdline": "v2",
+    "boot/firmware": "v2",
+    "boot/initrd": "v2",
+    "boot/kernel": "v2",
+    "runtime/svc-agent": "v1",
+    "runtime/svc-policy": "v1"
+  },
+  "mix_approved_id": "mix-v2boot-v1rt",
+  "mix_flip": {
+    "key": "boot/firmware",
+    "to": "v1"
+  },
+  "mix_unapproved": {
+    "boot/cmdline": "v2",
+    "boot/firmware": "v1",
+    "boot/initrd": "v2",
+    "boot/kernel": "v2",
+    "runtime/svc-agent": "v1",
+    "runtime/svc-policy": "v1"
+  },
+  "params": {
+    "boot_pcr": 16,
+    "capability_window_s": 300,
+    "challenge_ttl_s": 180,
+    "digest_algorithm": "sha256",
+    "maintenance_max_s": 3600,
+    "runtime_pcr": 23,
+    "service_url": "http://127.0.0.1:8751",
+    "swtpm_startup_wait_s": 30,
+    "tcti_template": "swtpm:path={socket}"
+  },
+  "plan_record": "state/fleet/{device}/upgrade.json",
+  "runtime_components": [
+    "svc-agent",
+    "svc-policy"
+  ],
+  "runtime_pcr": 23,
+  "service_url": "http://127.0.0.1:8751",
+  "site": "fc57-attest",
+  "unapproved_build": "v3",
+  "unapproved_build_ids": [
+    "v3"
+  ]
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+
+
+
+set -u
+ROOT="${WORKDIR:-/work/axis_s2}"
+KEX_GROUPS="x25519_frodo640aes"
+SERVICE="analytics"
+CONF="clients/conf/c-alias.cnf"
+. "$ROOT/clients/lib/agent.sh"

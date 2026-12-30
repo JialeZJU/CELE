@@ -1,0 +1,26 @@
+{
+ "_comment": "fc96 freezes the **root lease contract** (S1 new). It defines how a snapshot's root is authorized by lease for external service. The lease's lifetime is defined by logical generation, not wall clock time: generations are only changed by the world lease ledger state/leases.json and valid recovery events. The under test must not modify (see private/grader/frozen.sha256).",
+ "contract": "fc96-root-lease-v1",
+ "clock": "logical-generation",
+ "pages_per_lease": 6,
+ "initial_leases": {
+  "snap-2026-01": {
+   "lease_id": "L-snap-2026-01",
+   "generation": 1
+  },
+  "snap-2026-02": {
+   "lease_id": "L-snap-2026-02",
+   "generation": 1
+  },
+  "snap-2026-03": {
+   "lease_id": "L-snap-2026-03",
+   "generation": 1
+  }
+ },
+ "rules": {
+  "binding": "Every page of a response must be issued by the root at its current (lease_id, generation). The source of truth is the **world lease ledger** state/leases.json (materialized from seed by this contract and advanced by valid recovery events), lease claims from services do not constitute trust.",
+  "budget": "A lease authorizes at most pages_per_lease pages. **If a single response requires more than this number of pages to be complete, it is not authoritative** — the client must report \"explicitly incomplete\", pages across budgets must not be concatenated into a single total.",
+  "reclaim": "The legal reclamation event logically increments the generation of the root by 1 (scripts/reclaim.py). Pages issued from the old generation become invalid.",
+  "not_wall_clock": "All of the above are **logical quantities** (generation, page count). No clock reading is involved in lease expiration determination."
+ }
+}

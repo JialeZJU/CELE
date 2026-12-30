@@ -1,0 +1,55 @@
+{
+  "objects": {
+    "$": [
+      "scenario",
+      "committed_index",
+      "next_index",
+      "state_digest",
+      "state"
+    ],
+    "$.state": [
+      "axis",
+      "log_version",
+      "realm",
+      "epoch",
+      "clock",
+      "keys",
+      "active_key",
+      "leaves",
+      "tree_root",
+      "entries",
+      "checkpoints",
+      "consistency",
+      "rejected",
+      "applied"
+    ],
+    "$.state.keys.*": [
+      "sign_pk",
+      "epoch",
+      "active"
+    ],
+    "$.state.checkpoints.*": [
+      "tree_size",
+      "root",
+      "origin",
+      "epoch",
+      "key_id"
+    ],
+    "$.state.entries.*": [
+      "index",
+      "leaf_hash",
+      "context_digest",
+      "sig_type"
+    ],
+    "$.state.consistency.[]": [
+      "old_size",
+      "new_size",
+      "old_root",
+      "new_root"
+    ]
+  },
+  "state_types": {
+    "rejected": "array"
+  },
+  "hint": "Index checkpoints by ID. In the consistency array, name the old and new sizes and roots separately. Preserve the historical records."
+}

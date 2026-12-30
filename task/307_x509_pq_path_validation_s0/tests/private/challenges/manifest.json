@@ -1,0 +1,91 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Signature chain, name constraints, and path length",
+      "events": 2,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "1c2a58ce3a9bca904da55c8ae2d16f2d5218a9cb5ceca3df28a12981329a1933",
+      "source_scenarios": [
+        "normal_single",
+        "neg_crl_sig"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Signature chain, name constraints, and path length",
+      "events": 2,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "6aeb37dfc7880377bf506826ce5d6611f2a94a32854968349777643b79283bf5",
+      "source_scenarios": [
+        "neg_crl_sig",
+        "neg_unknown_critical"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Signature chain, name constraints, and path length",
+      "events": 9,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "4808da515bc29fe876940e8ee8f526e388a63435b8adf8a205b166199dea810f",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Validity/revocation and policy constraints",
+      "events": 3,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "6785718242c5a5710c1c687428f7edccfb2249999f1ae562ae13296c8116aa55",
+      "source_scenarios": [
+        "normal_multi",
+        "neg_name_excluded"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Validity/revocation and policy constraints",
+      "events": 2,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "2d956ad4f80daf009ec5bfdfa2bc52fdbb4bca82a4131fc7561a9fc85cd06566",
+      "source_scenarios": [
+        "neg_name_excluded",
+        "neg_untrusted_anchor"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Validity/revocation and policy constraints",
+      "events": 4,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "7434d5bd1ac069fa64d5bcf9d2be4ee7dfe3946a8b44118b5f9ace7c72ab0a25",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Validity/revocation and policy constraints",
+      "events": 9,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "eff1586d929766aa92b0a7445b10bafb82a2b8cc563d14062bc0a688a191302e",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "x509_pq_path_validation",
+  "task_id": 307
+}

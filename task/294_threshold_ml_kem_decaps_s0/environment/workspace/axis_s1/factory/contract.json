@@ -1,0 +1,38 @@
+{
+ "axis": "axis_s1",
+ "domain": {
+  "network": "threshold-kem/s1",
+  "primitive": "ML-KEM-768"
+ },
+ "params": {
+  "epoch": 1,
+  "parties": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5"
+  ],
+  "refresh_epoch": 2,
+  "threshold": 3
+ },
+ "pqc": "ML-KEM-768",
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_bad_share",
+  "neg_binding",
+  "neg_ctl",
+  "neg_duplicate_request",
+  "neg_epoch",
+  "neg_implicit_reject",
+  "neg_old_ciphertext",
+  "neg_stale_commitment",
+  "neg_threshold",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

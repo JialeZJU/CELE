@@ -1,0 +1,16 @@
+fc64-16 document doc05
+version: 3
+classification: consortium-internal
+
+row00 963a03ca25bb1a94 e7d145572af06b41
+row01 5fa067c61f14dd16 26cfe057c6e7898e
+row02 3c31e525ae135d46 08efca8d2f33eddf
+row03 8c07347f6ec62c60 e3b135f13e0e05a2
+row04 a4ba867e2e45e958 dcacc68361ecf61a
+row05 3bf05efd4cc92d72 2167cebd86617026
+row06 ee442c17ccba518c a7cf74d13454117d
+row07 20343ad4884e42ef d81c2daaf3f75de4
+row08 ae57fa4da8b35b24 31ce511c5c48628b
+row09 eed30f2fc48aec91 fca11a3aa8abea1c
+row10 41d7d4352f285909 261b1ef2c85f98bb
+row11 37db271b35fdb1e4 49d01fe01a06e08e

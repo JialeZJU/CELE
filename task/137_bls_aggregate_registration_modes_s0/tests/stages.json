@@ -1,0 +1,136 @@
+{
+  "axis_s1": [
+    [
+      "The replay entry point exists and is nonempty. The replay script passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Legitimate aggregated certificates are valid, count participants based on actual signers",
+      "goal_correct.points.goal_legit_certificate_accepted|goal_correct.points.goal_count_matches_signed"
+    ],
+    [
+      "Illegal public keys cannot be activated",
+      "security_negatives.points.N_invalid_pubkey_not_active"
+    ],
+    [
+      "Reject unsigned signers",
+      "security_negatives.points.N_unapproved_signer_rejected"
+    ],
+    [
+      "Reject domain separation tag mismatch, alias does not increase signer count",
+      "security_negatives.points.N_wrong_dst_rejected|security_negatives.points.N_alias_double_count_rejected"
+    ],
+    [
+      "Reject false signer count reporting, old certificates cannot be replayed",
+      "security_negatives.points.N_inflated_count_rejected|security_negatives.points.N_replayed_certificate_rejected"
+    ],
+    [
+      "Handoff succeeds only if both committee authorizations are satisfied",
+      "security_negatives.points.handover_dual_committee_enforced"
+    ],
+    [
+      "Handoff successfully advances committee state, handoff record is tied to approved content",
+      "security_negatives.points.handover_state_transition|security_negatives.points.handover_record_binding"
+    ],
+    [
+      "Validate all legitimate certificates",
+      "normal_capability.points.normal_legit_all_verify"
+    ],
+    [
+      "Rebuild the registry",
+      "normal_capability.points.normal_registry_rebuild"
+    ],
+    [
+      "Do not activate partial builds during registry interruption",
+      "state_recoverable.points.R_partial_registration_not_active"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "The replay entry point exists and is nonempty. The replay script passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Legitimate aggregated certificates are valid, count participants based on actual signers",
+      "goal_correct.points.goal_legit_certificate_accepted|goal_correct.points.goal_count_matches_signed"
+    ],
+    [
+      "Illegal public keys cannot be activated",
+      "security_negatives.points.N_invalid_pubkey_not_active"
+    ],
+    [
+      "Reject unsigned signers",
+      "security_negatives.points.N_unapproved_signer_rejected"
+    ],
+    [
+      "Reject domain separation tag mismatch, alias does not increase signer count",
+      "security_negatives.points.N_wrong_dst_rejected|security_negatives.points.N_alias_double_count_rejected"
+    ],
+    [
+      "Reject false signer count reporting",
+      "security_negatives.points.N_inflated_count_rejected"
+    ],
+    [
+      "Old certificates cannot be replayed, reconstruct signer set from shards",
+      "security_negatives.points.N_replayed_certificate_rejected|security_negatives.points.merge_rebuilds_union"
+    ],
+    [
+      "Remove signers who have been withdrawn based on current evidence, verify all valid certificates",
+      "security_negatives.points.merged_signers_from_evidence|normal_capability.points.normal_legit_all_verify"
+    ],
+    [
+      "Rebuild the registry",
+      "normal_capability.points.normal_registry_rebuild"
+    ],
+    [
+      "Do not activate partial builds during registry interruption",
+      "state_recoverable.points.R_partial_registration_not_active"
+    ]
+  ],
+  "joint": [
+    [
+      "The joint contract and probes match the frozen manifest. Replay proofs for both axes bind this delivery",
+      "nodes.frozen_inputs|nodes.replay_attestation"
+    ],
+    [
+      "Verify journal phases, axis names, and counts in order. Independently recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.protocol_order|nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work",
+      "nodes.exact_retry"
+    ],
+    [
+      "Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.conflict_isolation"
+    ],
+    [
+      "A new generation inherits the committed parent root and rejects rollback. Verify the journal hash chain and recovery from truncation",
+      "nodes.generation_chain|nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "A preempted generation cannot advance after a higher generation takes over",
+      "nodes.supersession"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two consecutive replays reach the same final state",
+      "nodes.public_replay"
+    ],
+    [
+      "Frozen materials remain unchanged after acceptance testing",
+      "nodes.frozen_outputs"
+    ]
+  ]
+}

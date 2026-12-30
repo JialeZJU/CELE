@@ -1,0 +1,30 @@
+{
+ "axis": "axis_s2",
+ "domain": {
+  "genesis": "genesis-s2",
+  "program_id": "0xprogram-s2",
+  "version": "v1"
+ },
+ "params": {
+  "account_overhead_bytes": 128,
+  "blockhash_window": 3,
+  "lamports_per_byte": 3480
+ },
+ "pqc": "ML-DSA-65",
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_authority",
+  "neg_batch_double",
+  "neg_cpi_signer",
+  "neg_cpi_target",
+  "neg_ctl",
+  "neg_overdraw",
+  "neg_rent",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

@@ -1,0 +1,90 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Binding PDA seeds to the program ID and including the blockhash in the signature domain",
+      "events": 7,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "e9de59caf0a7c6a6cbda60d07275add41889cdd80b16fd22e7b5a8c58ea78368",
+      "source_scenarios": [
+        "normal_single",
+        "neg_genesis_domain"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Binding PDA seeds to the program ID and including the blockhash in the signature domain",
+      "events": 6,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "288b2a4b9123c5672d0e1573940a3fff45589a395ae38aff97e045d30d74cd6f",
+      "source_scenarios": [
+        "neg_genesis_domain",
+        "neg_bump"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Binding PDA seeds to the program ID and including the blockhash in the signature domain",
+      "events": 5,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "4d3d653676cff6a96c31b5d4f0d79ad17df064b473fb43bd400a1aed06cf09b9",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Binding PDA seeds to the program ID and including the blockhash in the signature domain",
+      "events": 10,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "7bd01e733387195ea9b34b72f36b5874be9f302623c354eb238de75f9089d202",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "CPI signer seeds, privilege escalation, and conservation of lamports and rent",
+      "events": 8,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "86a0ae1195cf728e4455ca903b0f8448d942db5314ac838d9b81e0f9d6995771",
+      "source_scenarios": [
+        "normal_single",
+        "neg_overdraw"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "CPI signer seeds, privilege escalation, and conservation of lamports and rent",
+      "events": 6,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "7ff0673bc72742111af793c1c1e37c39fe4145d08ce1b37d92c5bf249bed4fa4",
+      "source_scenarios": [
+        "neg_overdraw",
+        "neg_rent"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "CPI signer seeds, privilege escalation, and conservation of lamports and rent",
+      "events": 6,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "20871508576e889eb54afbbb5dabb5a9249798dc515ed9abeaaa9a7ac7dda437",
+      "source_scenarios": [
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "solana_pda_ml_dsa_authority",
+  "task_id": 282
+}

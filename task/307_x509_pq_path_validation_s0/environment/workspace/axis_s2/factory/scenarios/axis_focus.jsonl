@@ -1,0 +1,4 @@
+{"anchor": "root_v1", "chain": ["leaf_expired", "int_v1"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.2"], "request_id": "f1", "type": "validate"}
+{"anchor": "root_v1", "chain": ["leaf_revoked", "int_v1"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.2"], "request_id": "f2", "type": "validate"}
+{"anchor": "root_v1", "chain": ["leaf_ok", "int_v1"], "crl_publication": "pub_stale", "policies": ["2.23.140.1.2.2"], "request_id": "f3", "type": "validate"}
+{"anchor": "root_v1", "chain": ["leaf_policy_hw", "int_v1"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.2"], "request_id": "f4", "type": "validate"}

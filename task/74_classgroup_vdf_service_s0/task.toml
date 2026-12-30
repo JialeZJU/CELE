@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "frontiercrypto/74-classgroup-vdf-service"
+version = "2.0.0"
+description = "Class Group VDF Job Verification, Final States, and Dependencies"
+
+[metadata]
+metric = "task_pass_rate"
+source_id = "74"
+source_project = "74_classgroup_vdf_service_s0"
+base_image = "fc64/74_classgroup_vdf_service:v1"
+category = "Cryptography"
+tags = ["frontiercrypto", "classgroup-vdf-service", "rollout"]
+
+[agent]
+timeout_sec = 21600
+
+[environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[verifier]
+timeout_sec = 22500
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && tar -C /work -cf /logs/artifacts/workspace.tar ."
+timeout_sec = 900

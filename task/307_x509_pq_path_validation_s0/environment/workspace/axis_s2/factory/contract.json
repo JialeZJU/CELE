@@ -1,0 +1,40 @@
+{
+ "axis": "axis_s2",
+ "domain": {
+  "pki": "synthetic PQ X.509",
+  "tag": "S2"
+ },
+ "params": {
+  "now": 1767225600,
+  "policy_dv": "2.23.140.1.2.2"
+ },
+ "pqc": "ML-DSA-65",
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_algorithm",
+  "neg_basic_constraints",
+  "neg_chain_sig",
+  "neg_crl_sig",
+  "neg_crl_stale",
+  "neg_ctl",
+  "neg_expired",
+  "neg_issuer_name",
+  "neg_leaf_sig",
+  "neg_name_constraint",
+  "neg_name_excluded",
+  "neg_not_yet_valid",
+  "neg_path_len",
+  "neg_policy",
+  "neg_policy_explicit",
+  "neg_revoked",
+  "neg_unknown_critical",
+  "neg_untrusted_anchor",
+  "normal_multi",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

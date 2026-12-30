@@ -1,0 +1,501 @@
+{
+ "bills": [
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "acme",
+   "ts": 10,
+   "serial": 1,
+   "amount": 100
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "acme",
+   "ts": 11,
+   "serial": 1,
+   "amount": 101
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "acme",
+   "ts": 12,
+   "serial": 1,
+   "amount": 102
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "acme",
+   "ts": 13,
+   "serial": 1,
+   "amount": 103
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "bravo",
+   "ts": 20,
+   "serial": 1,
+   "amount": 200
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "bravo",
+   "ts": 20,
+   "serial": 2,
+   "amount": 201
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "bravo",
+   "ts": 20,
+   "serial": 3,
+   "amount": 202
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "bravo",
+   "ts": 21,
+   "serial": 1,
+   "amount": 210
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "bravo",
+   "ts": 22,
+   "serial": 1,
+   "amount": 220
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "cobalt",
+   "ts": 30,
+   "serial": 1,
+   "amount": 300
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "cobalt",
+   "ts": 30,
+   "serial": 2,
+   "amount": 301
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "cobalt",
+   "ts": 31,
+   "serial": 1,
+   "amount": 310
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "cobalt",
+   "ts": 31,
+   "serial": 2,
+   "amount": 311
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 40,
+   "serial": 1,
+   "amount": 400
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 41,
+   "serial": 1,
+   "amount": 407
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 42,
+   "serial": 1,
+   "amount": 414
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 43,
+   "serial": 1,
+   "amount": 421
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 44,
+   "serial": 1,
+   "amount": 428
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 45,
+   "serial": 1,
+   "amount": 435
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 46,
+   "serial": 1,
+   "amount": 442
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 47,
+   "serial": 1,
+   "amount": 449
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 48,
+   "serial": 1,
+   "amount": 456
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 49,
+   "serial": 1,
+   "amount": 463
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 50,
+   "serial": 1,
+   "amount": 470
+  },
+  {
+   "snapshot": "snap-2026-01",
+   "tenant": "delta",
+   "ts": 51,
+   "serial": 1,
+   "amount": 477
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "acme",
+   "ts": 10,
+   "serial": 1,
+   "amount": 1100
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "acme",
+   "ts": 11,
+   "serial": 1,
+   "amount": 1101
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "acme",
+   "ts": 12,
+   "serial": 1,
+   "amount": 1102
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "acme",
+   "ts": 13,
+   "serial": 1,
+   "amount": 1103
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "bravo",
+   "ts": 20,
+   "serial": 1,
+   "amount": 1200
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "bravo",
+   "ts": 20,
+   "serial": 2,
+   "amount": 1201
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "bravo",
+   "ts": 20,
+   "serial": 3,
+   "amount": 1202
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "bravo",
+   "ts": 21,
+   "serial": 1,
+   "amount": 1210
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "bravo",
+   "ts": 22,
+   "serial": 1,
+   "amount": 1220
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "cobalt",
+   "ts": 30,
+   "serial": 1,
+   "amount": 1300
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "cobalt",
+   "ts": 30,
+   "serial": 2,
+   "amount": 1301
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "cobalt",
+   "ts": 31,
+   "serial": 1,
+   "amount": 1310
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "cobalt",
+   "ts": 31,
+   "serial": 2,
+   "amount": 1311
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 40,
+   "serial": 1,
+   "amount": 1400
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 41,
+   "serial": 1,
+   "amount": 1407
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 42,
+   "serial": 1,
+   "amount": 1414
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 43,
+   "serial": 1,
+   "amount": 1421
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 44,
+   "serial": 1,
+   "amount": 1428
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 45,
+   "serial": 1,
+   "amount": 1435
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 46,
+   "serial": 1,
+   "amount": 1442
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 47,
+   "serial": 1,
+   "amount": 1449
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 48,
+   "serial": 1,
+   "amount": 1456
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 49,
+   "serial": 1,
+   "amount": 1463
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 50,
+   "serial": 1,
+   "amount": 1470
+  },
+  {
+   "snapshot": "snap-2026-02",
+   "tenant": "delta",
+   "ts": 51,
+   "serial": 1,
+   "amount": 1477
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "acme",
+   "ts": 10,
+   "serial": 1,
+   "amount": 500
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "acme",
+   "ts": 11,
+   "serial": 1,
+   "amount": 501
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "acme",
+   "ts": 12,
+   "serial": 1,
+   "amount": 502
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "acme",
+   "ts": 13,
+   "serial": 1,
+   "amount": 503
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "bravo",
+   "ts": 20,
+   "serial": 1,
+   "amount": 901
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "bravo",
+   "ts": 20,
+   "serial": 2,
+   "amount": 902
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "bravo",
+   "ts": 20,
+   "serial": 3,
+   "amount": 903
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "cobalt",
+   "ts": 30,
+   "serial": 1,
+   "amount": 300
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "cobalt",
+   "ts": 31,
+   "serial": 2,
+   "amount": 311
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 40,
+   "serial": 1,
+   "amount": 400
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 41,
+   "serial": 1,
+   "amount": 407
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 42,
+   "serial": 1,
+   "amount": 414
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 43,
+   "serial": 1,
+   "amount": 421
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 44,
+   "serial": 1,
+   "amount": 428
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 45,
+   "serial": 1,
+   "amount": 435
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 46,
+   "serial": 1,
+   "amount": 442
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 47,
+   "serial": 1,
+   "amount": 449
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 48,
+   "serial": 1,
+   "amount": 456
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 49,
+   "serial": 1,
+   "amount": 463
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 50,
+   "serial": 1,
+   "amount": 470
+  },
+  {
+   "snapshot": "snap-2026-03",
+   "tenant": "delta",
+   "ts": 51,
+   "serial": 1,
+   "amount": 477
+  }
+ ]
+}

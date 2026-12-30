@@ -1,0 +1,24 @@
+{
+ "axis": "axis_s1",
+ "params": {
+  "clock_start": 100
+ },
+ "pqc": "ML-DSA-65",
+ "realm": "realm-s1",
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_context",
+  "neg_ctl",
+  "neg_expired",
+  "neg_retired_root",
+  "neg_revoked",
+  "neg_tamper",
+  "neg_widen",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

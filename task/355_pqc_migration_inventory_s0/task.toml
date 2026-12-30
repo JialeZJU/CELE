@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "frontiercrypto/355-pqc-migration-inventory"
+version = "2.0.0"
+description = "Algorithm Dependency Graphs, Ordering, and Rollback Evidence in a PQC Migration Inventory"
+
+[metadata]
+metric = "task_pass_rate"
+source_id = "355"
+source_project = "355_pqc_migration_inventory_s0"
+base_image = "fc64/355_pqc_migration_inventory:v2"
+category = "Cryptography"
+tags = ["frontiercrypto", "pqc-migration-inventory", "rollout"]
+
+[agent]
+timeout_sec = 28800
+
+[environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[verifier]
+timeout_sec = 29700
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && tar -C /work -cf /logs/artifacts/workspace.tar ."
+timeout_sec = 900

@@ -1,0 +1,102 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "encap binding and info/PSK mixing",
+      "events": 4,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "4f2cf8ad939f7a8ae368ab3946d1cbfe1b9fb3b9d9e32d9b4d653b3b0d2e9b85",
+      "source_scenarios": [
+        "normal_single",
+        "neg_secret"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "encap binding and info/PSK mixing",
+      "events": 2,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "b37dfd9c56beab060e2c661c2fddeb122df5d522e043a5c4b493b0007a726300",
+      "source_scenarios": [
+        "neg_secret",
+        "neg_mode"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "encap binding and info/PSK mixing",
+      "events": 4,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "6bea9791c18d875b77e801d5fa9a913f43c3410da95b90eb916bc27251abafaa",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "encap binding and info/PSK mixing",
+      "events": 9,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "5711a804db298648a4c785201f398918702d42aea5a39051b13a66eb674a6ff6",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Exporter context, sequence numbers, and nonces",
+      "events": 6,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "7649290aa2e7f67abbc0daa91a56f1afaa6a21d94427007a2267c51888496c73",
+      "source_scenarios": [
+        "normal_single",
+        "neg_old_context"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Exporter context, sequence numbers, and nonces",
+      "events": 6,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "19394cd8a4b4778e77f138a0d39e312e06d33e400d39246df38da399c28aa239",
+      "source_scenarios": [
+        "neg_old_context",
+        "neg_seal_nonce"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Exporter context, sequence numbers, and nonces",
+      "events": 4,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "b7930d2c41a13d76fd36fb9dde4511174e93494efd647165092dbcad13b2b723",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Exporter context, sequence numbers, and nonces",
+      "events": 9,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "7abd2b85055b017608df0f2049cd8812923470a1f7d885c077b3d23e20d135a8",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "hpke_pq_exporter_state",
+  "task_id": 323
+}

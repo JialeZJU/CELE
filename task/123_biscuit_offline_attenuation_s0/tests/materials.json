@@ -1,0 +1,15 @@
+{
+ "reset": {
+  "/opt/axis_s1_image/fc123/pristine/service/src/main.rs": [
+   "axis_s1/service/src/main.rs",
+   "22aeae04c5bbd46773fd621d400088438de53b05ce7f8490fcc98a1032bbcbb7",
+   "8bd3c1b4ed1eb0162f610b2213e25073ec5857daa69652f775499874b988c36f"
+  ],
+  "/opt/axis_s2_image/fc123/pristine/service/src/main.rs": [
+   "axis_s2/service/src/main.rs",
+   "4c3634eb8017d7443f0f9e5594e8c0a6dc4b70babd3799ed4e91adb0bd600666",
+   "4a679d9c57da9285a552477252dcb34e6015aedf71cc524c7055f8fd7f3f4c3b"
+  ]
+ },
+ "supply": {}
+}

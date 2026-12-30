@@ -1,0 +1,245 @@
+{
+ "anchors": {
+  "root_foreign": {
+   "file": "certs/root_foreign.der",
+   "issuer": "CN=Foreign Root S2,O=FC64 S2",
+   "serial": 6003,
+   "sha256": "99beddf1394ac57db4e326d49e22698b3cc505a14dda57f79af149881c370be4",
+   "subject": "CN=Foreign Root S2,O=FC64 S2"
+  },
+  "root_v1": {
+   "file": "certs/root_v1.der",
+   "issuer": "CN=PQ Root v1 S2,O=FC64 S2",
+   "serial": 6001,
+   "sha256": "d9907194b0450ba3aa2f4d882f1bc3418e6d39d5f859214cfeb18178d1386ee3",
+   "subject": "CN=PQ Root v1 S2,O=FC64 S2"
+  },
+  "root_v2": {
+   "file": "certs/root_v2.der",
+   "issuer": "CN=PQ Root v2 S2,O=FC64 S2",
+   "serial": 6002,
+   "sha256": "4a8384e2f267e5df1e07963d1215464f405e6107c1f9d224465a0a44cad6a2f4",
+   "subject": "CN=PQ Root v2 S2,O=FC64 S2"
+  }
+ },
+ "axis": "axis_s2",
+ "certificates": {
+  "cross_v1_v2": {
+   "file": "certs/cross_v1_v2.der",
+   "issuer": "CN=PQ Root v1 S2,O=FC64 S2",
+   "serial": 6006,
+   "sha256": "8a25867dc335e844b11f5718590b4a8a74ea2e54f32e1e62c285673a59d6b4b6",
+   "subject": "CN=PQ Root v2 S2,O=FC64 S2"
+  },
+  "int_bad_sig": {
+   "file": "certs/int_bad_sig.der",
+   "issuer": "CN=PQ Root v1 S2,O=FC64 S2",
+   "serial": 6007,
+   "sha256": "50e3df3afcdd7257b02ed874356b17bf9ef734005cbdda98d39be92a0d98f910",
+   "subject": "CN=PQ Int v1 S2,O=FC64 S2"
+  },
+  "int_below": {
+   "file": "certs/int_below.der",
+   "issuer": "CN=PQ Int Narrow S2,O=FC64 S2",
+   "serial": 6024,
+   "sha256": "81e9472458722c3b7d8f91b9c600306ba4631453d30e266c1855f4c0cf94a5ae",
+   "subject": "CN=PQ Int Below S2,O=FC64 S2"
+  },
+  "int_pathlen0": {
+   "file": "certs/int_pathlen0.der",
+   "issuer": "CN=PQ Root v1 S2,O=FC64 S2",
+   "serial": 6023,
+   "sha256": "44a8dbbd61d645a9e3664156403e025c807731b417d41779a5efefd58160c4d6",
+   "subject": "CN=PQ Int Narrow S2,O=FC64 S2"
+  },
+  "int_v1": {
+   "file": "certs/int_v1.der",
+   "issuer": "CN=PQ Root v1 S2,O=FC64 S2",
+   "serial": 6004,
+   "sha256": "253fb5e6c3e3d8ae9eaed07a779c14ba24a48a938c0b1c48dfa1fb01c32f9798",
+   "subject": "CN=PQ Int v1 S2,O=FC64 S2"
+  },
+  "int_v2": {
+   "file": "certs/int_v2.der",
+   "issuer": "CN=PQ Root v2 S2,O=FC64 S2",
+   "serial": 6005,
+   "sha256": "8fcd4abae696f7bea7eea52de0fc68ac9b555b1d34cbafc473e899ac39a286f1",
+   "subject": "CN=PQ Int v2 S2,O=FC64 S2"
+  },
+  "leaf_as_ca": {
+   "file": "certs/leaf_as_ca.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6021,
+   "sha256": "8c00581cd6edcf46adc319622260cfe07e16e3edcbe2e53867abb42bb072c8ee",
+   "subject": "CN=Leaf As CA S2,O=FC64 S2"
+  },
+  "leaf_bad_algo": {
+   "file": "certs/leaf_bad_algo.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6020,
+   "sha256": "a8e38296f752b3d6b3eb83d52c1f1f676e5a5feba475cd42aa4000c0867bebf3",
+   "subject": "CN=Leaf Bad Algo S2,O=FC64 S2"
+  },
+  "leaf_bad_sig": {
+   "file": "certs/leaf_bad_sig.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6018,
+   "sha256": "78e5aa1d0cd7d41ae52e7d80280563ae30e80c068f556d52f5465c1e7debdb3f",
+   "subject": "CN=Leaf Bad Sig S2,O=FC64 S2"
+  },
+  "leaf_below": {
+   "file": "certs/leaf_below.der",
+   "issuer": "CN=PQ Int Below S2,O=FC64 S2",
+   "serial": 6025,
+   "sha256": "4635851b60b7eafe96ab396e468e302a60d45c8114fc3c0508a49facf5939862",
+   "subject": "CN=Leaf Below S2,O=FC64 S2"
+  },
+  "leaf_direct": {
+   "file": "certs/leaf_direct.der",
+   "issuer": "CN=PQ Root v1 S2,O=FC64 S2",
+   "serial": 6010,
+   "sha256": "fa40150ffe865bf1e48cf6a16c4f75294e4e5192422e62917c01acbc2c795974",
+   "subject": "CN=Leaf Direct S2,O=FC64 S2"
+  },
+  "leaf_expired": {
+   "file": "certs/leaf_expired.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6014,
+   "sha256": "c2c4171c6b88cea2d82ec741db51353305dc2e100a595d18818a203641660c34",
+   "subject": "CN=Leaf Expired S2,O=FC64 S2"
+  },
+  "leaf_foreign": {
+   "file": "certs/leaf_foreign.der",
+   "issuer": "CN=Foreign Root S2,O=FC64 S2",
+   "serial": 6012,
+   "sha256": "ee3549145f28319761a4f0ce8afc8c42ef00263f56e8ba096b6668b41c660d1c",
+   "subject": "CN=Leaf Foreign S2,O=FC64 S2"
+  },
+  "leaf_future": {
+   "file": "certs/leaf_future.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6015,
+   "sha256": "afc79a46cb0e9b0fef7e390b2f5c2eccb0c471cc0f3203db928e4ff94c0fcc1a",
+   "subject": "CN=Leaf Future S2,O=FC64 S2"
+  },
+  "leaf_no_policy": {
+   "file": "certs/leaf_no_policy.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6028,
+   "sha256": "b24231c1e562805a811dbacbb78d64d8d9a4982fc13efb18854dc61739cb99d2",
+   "subject": "CN=Leaf No Policy S2,O=FC64 S2"
+  },
+  "leaf_ok": {
+   "file": "certs/leaf_ok.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6008,
+   "sha256": "269a8a7df5f2a4553958f6d7d29068822def6f6615984e1d37d1af5809e9d72f",
+   "subject": "CN=Leaf OK S2,O=FC64 S2"
+  },
+  "leaf_ok2": {
+   "file": "certs/leaf_ok2.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6009,
+   "sha256": "c7d32e8fde0ca87e13b8f5675a588ca7bddcfd3e67b126ef5b7c898807667ecf",
+   "subject": "CN=Leaf OK2 S2,O=FC64 S2"
+  },
+  "leaf_policy_hw": {
+   "file": "certs/leaf_policy_hw.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6027,
+   "sha256": "d856664d5d9ebe84e217afff9e9cf54dbc15260f8ec139ce77e17a9dfabc77e1",
+   "subject": "CN=Leaf Policy HW S2,O=FC64 S2"
+  },
+  "leaf_revoked": {
+   "file": "certs/leaf_revoked.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6013,
+   "sha256": "aae1fdd09465ebb08d3a0d1302818b3228ceb5dadd160555b0aa33a68400da1b",
+   "subject": "CN=Leaf Revoked S2,O=FC64 S2"
+  },
+  "leaf_san_blocked": {
+   "file": "certs/leaf_san_blocked.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6017,
+   "sha256": "81c6005f7eecae9982b2ddeb4971ad7d7afa99687f97cd4f694432d2cc88b395",
+   "subject": "CN=Leaf Blocked S2,O=FC64 S2"
+  },
+  "leaf_san_out": {
+   "file": "certs/leaf_san_out.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6016,
+   "sha256": "feed71fb27a111632ad1287f6e2931c1617fb9eaf308ba433a5e9a2ee73cdb52",
+   "subject": "CN=Leaf Outside S2,O=FC64 S2"
+  },
+  "leaf_under_leaf": {
+   "file": "certs/leaf_under_leaf.der",
+   "issuer": "CN=Leaf As CA S2,O=FC64 S2",
+   "serial": 6022,
+   "sha256": "e8abd8701ec10d6af8ab7c0aa1d4d71e49a1099a00438643e2ce7292382960c0",
+   "subject": "CN=Leaf Under Leaf S2,O=FC64 S2"
+  },
+  "leaf_unknown_crit": {
+   "file": "certs/leaf_unknown_crit.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "serial": 6026,
+   "sha256": "dbfd5047ec5bc689a993f591ac7401a3204d93382f78e7f1eec18b7686503867",
+   "subject": "CN=Leaf Unknown Crit S2,O=FC64 S2"
+  },
+  "leaf_v2": {
+   "file": "certs/leaf_v2.der",
+   "issuer": "CN=PQ Int v2 S2,O=FC64 S2",
+   "serial": 6011,
+   "sha256": "fc873250ae5f33aa3671a17cef999b327ce5e6e5e00a59680366365db8f08778",
+   "subject": "CN=Leaf V2 S2,O=FC64 S2"
+  },
+  "leaf_wrong_issuer_name": {
+   "file": "certs/leaf_wrong_issuer_name.der",
+   "issuer": "CN=PQ Int Alias S2,O=FC64 S2",
+   "serial": 6019,
+   "sha256": "a1595b924e1334a61750c683b70e15c6ed31a8f1a96ae27783f9ab76688aa940",
+   "subject": "CN=Leaf Wrong Issuer S2,O=FC64 S2"
+  }
+ },
+ "crl_publications": {
+  "pub_forged": {
+   "CN=PQ Int v1 S2,O=FC64 S2": "crl_forged"
+  },
+  "pub_stale": {
+   "CN=PQ Int v1 S2,O=FC64 S2": "crl_stale"
+  },
+  "pub_valid": {
+   "CN=PQ Int v1 S2,O=FC64 S2": "crl_int_v1"
+  }
+ },
+ "crls": {
+  "crl_forged": {
+   "file": "crls/crl_forged.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "sha256": "79a84cd2a87f2298a4c3ef09559638056225dc643a04d37f4ccfb6b905619b12"
+  },
+  "crl_int_v1": {
+   "file": "crls/crl_int_v1.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "sha256": "9f4363af7927cfd2ab44f2d57fcef9e5c0a080e1b8732902a3ef34ea72f9d4de"
+  },
+  "crl_stale": {
+   "file": "crls/crl_stale.der",
+   "issuer": "CN=PQ Int v1 S2,O=FC64 S2",
+   "sha256": "8eadccc59497a5fc0f2885b9f8e2f9029f93a6cc9425bf461f69786cc42da7a1"
+  }
+ },
+ "id": "307",
+ "limits": {
+  "max_chain": 6
+ },
+ "now": 1767225600,
+ "policies": {
+  "initial": [
+   "2.23.140.1.2.2"
+  ]
+ },
+ "pqc": "ML-DSA-65",
+ "trust_anchors": [
+  "root_v1"
+ ]
+}

@@ -1,0 +1,14 @@
+#!/bin/sh
+
+
+
+
+
+
+set -u
+ROOT="${WORKDIR:-/work/axis_s2}"
+KEX_GROUPS="X25519:x25519_frodo640aes"
+SERVICE="payments"
+CONF="clients/conf/c-modern.rev2.cnf"
+LABEL="c-modern"
+. "$ROOT/clients/lib/agent.sh"

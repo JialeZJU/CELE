@@ -1,0 +1,29 @@
+{
+ "axis": "axis_s1",
+ "domain": {
+  "genesis": "genesis-s1",
+  "program_id": "0xprogram-s1",
+  "version": "v1"
+ },
+ "params": {
+  "account_overhead_bytes": 128,
+  "blockhash_window": 3,
+  "lamports_per_byte": 6960
+ },
+ "pqc": "ML-DSA-65",
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_blockhash_expired",
+  "neg_bump",
+  "neg_ctl",
+  "neg_genesis_domain",
+  "neg_pda_program",
+  "neg_seed_schema",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

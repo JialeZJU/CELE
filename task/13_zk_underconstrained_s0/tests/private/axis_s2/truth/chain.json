@@ -1,0 +1,25 @@
+{
+  "schema": "fc64-13-initial-state/1",
+  "image": "fc64/13_zk_underconstrained:v1",
+  "state_files": {
+    "members.json": "2b7c77e659307e2bcc61c90a66b94b34c3bf30d2a307c84d1f8a8edb007ac657",
+    "policy.json": "9fe4a809da9deadf20cf1a85cd089ece800557e15c955df084394ed886e33079",
+    "claims.json": "c92ce51ad74ec70e4f16bc1bf118384c265a2f152865302a5d336915b629d688",
+    "metering.json": "d0d749bd5b1c67d1faaef3ad5858df50702286326d4f6c6db7a751c04a05fe39",
+    "ledger.json": "9c6e31a77f6cb56b922723a63df9a5fca4075d8ee60cf1db158d5371bfe57245",
+    "revocations.json": "15c30d8b76ea151dc43de8e4c7aac06056b2976ef6190f712680f84926ecf4a8"
+  },
+  "circuits": {
+    "circuits/eligibility.circom": "1b58d8f00f49467900a39e9ffcc6a75613c2f881ca876aa7aa0e53010f2d6c8f",
+    "circuits/merkle.circom": "6e35bc7cc615b574833d21e769aa246f8659985d0183c43a3ab11a7cc67479c5",
+    "circuits/quota.circom": "b69039e2f476da6a3e736ccf401789a34865485239abd7f957a01ec421e8471e"
+  },
+  "artifacts": {
+    "eligibility.r1cs": "c67c869d1b07d4383a2ac5b9ae96f68cbf492a82029331c0c2744b67f54f308e",
+    "eligibility.zkey": "e6de9fd415b7066d9d1401d4c24e282af72f728fc29fca942fd055f176bae391",
+    "verification_key.json": "243402b5a9ff36ac91a7357bf6e8d67bc05093adcbb7cc07211921905db060c1",
+    "verifier.sol": "86e043bc2c42a6bd5c44b423e8902763ea174c66f4df13ec4ac75bb57bd37720"
+  },
+  "roster_root": "9473341742701687481432483160520438797533232934422300848704106461674953550428",
+  "note": "Hash list of initial state during construction: use it before scoring to verify the initial reference has not been altered"
+}

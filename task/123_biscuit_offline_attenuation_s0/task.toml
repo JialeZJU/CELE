@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "frontiercrypto/123-biscuit-offline-attenuation"
+version = "2.0.0"
+description = "Biscuit Offline Delegation, Attribute Versions, and Service Audiences"
+
+[metadata]
+metric = "task_pass_rate"
+source_id = "123"
+source_project = "123_biscuit_offline_attenuation_s0"
+base_image = "fc64/123_biscuit_offline_attenuation:v2"
+category = "Cryptography"
+tags = ["frontiercrypto", "biscuit-offline-attenuation", "rollout"]
+
+[agent]
+timeout_sec = 28800
+
+[environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[verifier]
+timeout_sec = 29700
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && tar -C /work -cf /logs/artifacts/workspace.tar ."
+timeout_sec = 900

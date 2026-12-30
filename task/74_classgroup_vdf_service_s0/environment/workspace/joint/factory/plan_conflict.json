@@ -1,0 +1,8 @@
+{
+  "generation": 1,
+  "release": "repair-a-conflicting-content",
+  "axes": [
+    {"name": "axis_s1", "root": "/work/axis_s1"},
+    {"name": "axis_s2", "root": "/work/axis_s2"}
+  ]
+}

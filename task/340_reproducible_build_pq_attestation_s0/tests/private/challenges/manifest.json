@@ -1,0 +1,102 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Build input and output hash binding",
+      "events": 2,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "077bbb38b7deb1e4ed49f0fc378e2064971b0285dbb69e33f9af28f902db99f1",
+      "source_scenarios": [
+        "normal_single",
+        "neg_builder_key_id"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Build input and output hash binding",
+      "events": 2,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "0dafa1523614be0b627b1ff79f118f593059b15c8ec013947f6a9930aa4207f6",
+      "source_scenarios": [
+        "neg_builder_key_id",
+        "neg_spoof_builder"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Build input and output hash binding",
+      "events": 2,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "719a71342fe9fc34a07c60de013fc3bfcd08355bbad43a81fb7661703534724e",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Build input and output hash binding",
+      "events": 5,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "f800bcbd6090f849399d92cfc049a794e76697fe5e9ea27b307c1f87dcd4e467",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Builder reproducibility, environment claims, and rejection of stale attestations",
+      "events": 2,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "3d271ed2f0d43809f4c61225f3db5c6a881c523257cee84a9db79f4e3f0c9720",
+      "source_scenarios": [
+        "normal_single",
+        "neg_env_network"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Builder reproducibility, environment claims, and rejection of stale attestations",
+      "events": 2,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "48e8fbde6acee87f6f5359358b8d02f834b2b7d4e318231b1be9cefbafe560c5",
+      "source_scenarios": [
+        "neg_env_network",
+        "neg_builder_key_id"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Builder reproducibility, environment claims, and rejection of stale attestations",
+      "events": 2,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "e538cc0dc3f919d2c4b29d0caba4397f48012aa5d6f2fe6d0d04be142b45e1fb",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Builder reproducibility, environment claims, and rejection of stale attestations",
+      "events": 5,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "d6b100da7e93a790e050508425c042d1dc20cb3939dabe25df65d8240f03b596",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "reproducible_build_pq_attestation",
+  "task_id": 340
+}

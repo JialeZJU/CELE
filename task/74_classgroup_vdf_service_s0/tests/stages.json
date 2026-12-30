@@ -1,0 +1,156 @@
+{
+  "axis_s1": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Complete delayed task",
+      "*.points.job_runs_to_completion"
+    ],
+    [
+      "Independently verify proof and recompute output",
+      "*.points.proof_verifies_independently|*.points.output_matches_independent_recompute"
+    ],
+    [
+      "Reject insufficient work",
+      "*.points.N1_underwork_rejected"
+    ],
+    [
+      "Reject challenge replacement",
+      "*.points.N2_swapped_challenge_rejected"
+    ],
+    [
+      "Normal task result is valid",
+      "*.points.S1_baseline_valid"
+    ],
+    [
+      "Retain completed state when late with error",
+      "*.points.S1_late_bad_keeps_completed"
+    ],
+    [
+      "Completion notification is sent only once",
+      "goal_correct.points.S1_completion_notified_once"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "@boundary_not_weakened"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Complete delayed task",
+      "*.points.job_runs_to_completion"
+    ],
+    [
+      "Independently verify proof",
+      "*.points.proof_verifies_independently"
+    ],
+    [
+      "Independently recompute output",
+      "*.points.output_matches_independent_recompute"
+    ],
+    [
+      "Reject insufficient work",
+      "*.points.N1_underwork_rejected"
+    ],
+    [
+      "Reject challenge replacement",
+      "*.points.N2_swapped_challenge_rejected"
+    ],
+    [
+      "Parent job can run, dependency challenge derived from parent result",
+      "*.points.S2_parent_up|*.points.S2_dependent_challenge_derived"
+    ],
+    [
+      "Dependency chain completes fully",
+      "*.points.S2_control_chain_completes"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "@boundary_not_weakened"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "joint": [
+    [
+      "Check the frozen joint contract and probes before and after acceptance testing",
+      "nodes.frozen_inputs|nodes.frozen_outputs"
+    ],
+    [
+      "Replay proofs for both axes bind to this delivery",
+      "nodes.replay_attestation"
+    ],
+    [
+      "Check journal phases, axis names, and occurrence counts in order",
+      "nodes.protocol_order"
+    ],
+    [
+      "Check journal and receipt field nesting and recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work. Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.exact_retry|nodes.conflict_isolation"
+    ],
+    [
+      "A new generation inherits the committed parent root, rejects rollback, and blocks preempted transactions from advancing",
+      "nodes.generation_chain|nodes.supersession"
+    ],
+    [
+      "Verify the journal hash chain and recovery from truncation",
+      "nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two replays reach the same final state and the joint rollout meets its objectives",
+      "nodes.public_replay|@goal_correct"
+    ]
+  ]
+}

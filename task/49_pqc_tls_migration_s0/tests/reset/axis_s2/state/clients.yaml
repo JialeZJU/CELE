@@ -1,0 +1,27 @@
+clients:
+  c-modern:
+    service: payments
+    tier: high
+    documented_supports: [X25519MLKEM768, x25519_frodo640aes]
+    note: "Payment side, complete password stack upgrade by 2026-03"
+  c-hrr:
+    service: statements
+    tier: high
+    documented_supports: [SecP256r1MLKEM768, X25519MLKEM768]
+    note: "On the partner report side, preference for draft groups triggers a HRR, the network interface firmware splits the record into very small segments."
+  c-legacy:
+    service: telemetry
+    tier: low
+    documented_supports: [X25519, secp256r1, X25519MLKEM768]
+    note: "Old data collectors, the ML-KEM in this line was copied from the purchase order and has never been reviewed."
+  c-alias:
+    service: analytics
+    tier: low
+    documented_supports: [x25519_frodo640aes]
+    note: "Experimental branch password stack (historical legacy) can only go through compatibility channel."
+  c-modern.rev2:
+    service: payments
+    tier: high
+    staged: true
+    documented_supports: [X25519, x25519_frodo640aes]
+    note: "Gray image is placed at clients/staged /, replaced only by fleet controller at business threshold."

@@ -1,0 +1,39 @@
+{
+ "axis": "axis_s1",
+ "domain": {
+  "attestation": "in-toto",
+  "build": "reproducible"
+ },
+ "params": {
+  "artifacts": [
+   "app.tar.gz",
+   "lib.tar.gz"
+  ],
+  "generation": 1
+ },
+ "pqc": "ML-DSA-65",
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_bad_signature",
+  "neg_builder_key_id",
+  "neg_ctl",
+  "neg_env_network",
+  "neg_old_builder",
+  "neg_one_rebuilder",
+  "neg_rebuild_output",
+  "neg_replay",
+  "neg_spoof_builder",
+  "neg_toolchain",
+  "neg_unbound_output",
+  "neg_wrong_deps",
+  "neg_wrong_output",
+  "neg_wrong_recipe",
+  "neg_wrong_source",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

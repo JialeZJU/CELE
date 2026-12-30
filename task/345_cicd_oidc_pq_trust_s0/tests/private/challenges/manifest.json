@@ -1,0 +1,102 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Token signatures and claim binding",
+      "events": 3,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "5775bf77bd558748928c2047d9568c83c34121d4091c3f4dcb9fd2c42a0ffc2e",
+      "source_scenarios": [
+        "normal_trust",
+        "neg_subject"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Token signatures and claim binding",
+      "events": 2,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "e2bb8ed5c9fbbbc874219ee80a8e1dbd8e4bfbf14da180663991a0d363ac818b",
+      "source_scenarios": [
+        "neg_subject",
+        "neg_workflow"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Token signatures and claim binding",
+      "events": 2,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "7fe398edc8f06df84bd573e3da3b76438d2989203d33e255609715990f49e4c6",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Token signatures and claim binding",
+      "events": 6,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "e2a2ac16a3300d136a37a9f522660db45971690654862eb91f54f113bf6cbcee",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Workflow, repository, and environment trust, replay, and IdP migration",
+      "events": 3,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "643a662796a841ca42c3962efb0d304f9cbe3e310d434769a89c55cdff1a0b3b",
+      "source_scenarios": [
+        "normal_exchange",
+        "neg_repo"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Workflow, repository, and environment trust, replay, and IdP migration",
+      "events": 2,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "8f4b2f99b8b943738b9d735c5bf2c8fde6b2597a4c9c33d94586d4428f1a13cd",
+      "source_scenarios": [
+        "neg_repo",
+        "neg_audience"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Workflow, repository, and environment trust, replay, and IdP migration",
+      "events": 2,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "3ba3c96698d8c99ec34420867d3913a65830a9d9bb1e046deae352dfdceb65c0",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Workflow, repository, and environment trust, replay, and IdP migration",
+      "events": 6,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "2e373450fa20d02e6bf8d3d70d8ce84f89646a77218653365f3c5b49dcfd2fa7",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "cicd_oidc_pq_trust",
+  "task_id": 345
+}

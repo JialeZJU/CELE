@@ -1,0 +1,43 @@
+{
+ "axis": "axis_s1",
+ "domain": {
+  "mode": 1,
+  "protocol": "HPKE-PQ-exporter",
+  "suite": "48504b45002000010001"
+ },
+ "params": {
+  "aead": "demo-hmac-sha256",
+  "exporter_max": 1024,
+  "nh": 32,
+  "nk": 32,
+  "nn": 12
+ },
+ "pqc": "ML-KEM-768",
+ "reasons": [
+  "mode_mismatch",
+  "info_mismatch",
+  "psk_mismatch",
+  "kem_secret_mismatch",
+  "recipient_key_id_mismatch",
+  "exporter_context_mismatch",
+  "exporter_sequence_mismatch",
+  "nonce_sequence_mismatch",
+  "exporter_value_mismatch",
+  "context_key_rotated"
+ ],
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_ctl",
+  "neg_info",
+  "neg_key_id",
+  "neg_mode",
+  "neg_psk",
+  "neg_secret",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

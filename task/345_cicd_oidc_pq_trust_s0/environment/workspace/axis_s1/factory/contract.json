@@ -1,0 +1,33 @@
+{
+ "axis": "axis_s1",
+ "domain": {
+  "clock": 1000
+ },
+ "issuer": "https://idp-axis_s1.example",
+ "params": {
+  "max_token_bytes": 8192
+ },
+ "pqc": "ML-DSA-65",
+ "protocol": "CI-CD-OIDC-PQ",
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_audience",
+  "neg_ctl",
+  "neg_environment",
+  "neg_expired",
+  "neg_idp_key",
+  "neg_idp_migrated",
+  "neg_nonce",
+  "neg_replay",
+  "neg_repo",
+  "neg_subject",
+  "neg_workflow",
+  "normal_exchange",
+  "normal_trust",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

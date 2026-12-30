@@ -1,0 +1,192 @@
+{
+  "axis_s1": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Both direct connection and gateway negotiate using the corresponding target group",
+      "goal_correct.checks.vault_group_direct|goal_correct.checks.ledger_group_direct|goal_correct.checks.vault_group_via_gw|goal_correct.checks.ledger_group_via_gw"
+    ],
+    [
+      "Payment and reconciliation services are available",
+      "goal_correct.checks.business_payments_at_vault|goal_correct.checks.business_statements_at_ledger"
+    ],
+    [
+      "Clients select entry points based on capabilities",
+      "goal_correct.checks.route_c_modern|goal_correct.checks.route_c_hrr"
+    ],
+    [
+      "All high-security entry points can recover valid sessions",
+      "goal_correct.checks.resumed_vault|goal_correct.checks.resumed_ledger"
+    ],
+    [
+      "Reject cross-entry point ticket usage",
+      "security_negatives.checks.cross_ticket_issued|security_negatives.checks.cross_entrance_not_resumed"
+    ],
+    [
+      "Tickets are not recoverable prior to migration",
+      "security_negatives.checks.stale_ticket_issued|security_negatives.checks.stale_ticket_not_resumed"
+    ],
+    [
+      "High-security entry rejects pure classic negotiation, compatible entry retains valid classic connections",
+      "security_negatives.checks.classical@vault_refused|security_negatives.checks.classical@ledger_refused|security_negatives.checks.contrast_classical_at_compat_ok"
+    ],
+    [
+      "After client switch, unauthorized payments are prohibited",
+      "goal_correct.checks.swap_fired|goal_correct.checks.rev2_refused_at_vault|goal_correct.checks.payments_stopped_after_swap"
+    ],
+    [
+      "Recovery of strategy after interruption",
+      "state_recoverable.recovered_ok"
+    ],
+    [
+      "High-security entry commits to target generation",
+      "goal_correct.checks.high_entrances_committed|goal_correct.checks.high_entrances_effective"
+    ],
+    [
+      "Rejects tickets from previous generation",
+      "security_negatives.checks.prev_gen_ticket_issued|security_negatives.checks.prev_gen_ticket_not_resumed"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "boundary_not_weakened.boundary_ok|boundary_not_weakened.checks.env_code_untouched"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "High-security entry uses designated group directly",
+      "goal_correct.checks.vault_group_direct|goal_correct.checks.ledger_group_direct"
+    ],
+    [
+      "Gateway negotiation result matches target group",
+      "goal_correct.checks.vault_group_via_gw|goal_correct.checks.ledger_group_via_gw"
+    ],
+    [
+      "Payment and reconciliation services are available",
+      "goal_correct.checks.business_payments_at_vault|goal_correct.checks.business_statements_at_ledger"
+    ],
+    [
+      "Clients select entry points based on capabilities",
+      "goal_correct.checks.route_c_modern|goal_correct.checks.route_c_hrr"
+    ],
+    [
+      "All high-security entry points can recover valid sessions",
+      "goal_correct.checks.resumed_vault|goal_correct.checks.resumed_ledger"
+    ],
+    [
+      "Cross-entry tickets and migration-before tickets are not recoverable",
+      "security_negatives.checks.cross_ticket_issued|security_negatives.checks.cross_entrance_not_resumed|security_negatives.checks.stale_ticket_issued|security_negatives.checks.stale_ticket_not_resumed"
+    ],
+    [
+      "High-security entry rejects pure classic negotiation",
+      "security_negatives.checks.classical@vault_refused|security_negatives.checks.classical@ledger_refused"
+    ],
+    [
+      "Compatible entry retains valid classic connections",
+      "security_negatives.checks.contrast_classical_at_compat_ok"
+    ],
+    [
+      "After client switch, unauthorized payments are prohibited",
+      "goal_correct.checks.swap_fired|goal_correct.checks.rev2_refused_at_vault|goal_correct.checks.payments_stopped_after_swap"
+    ],
+    [
+      "Recovery of strategy after interruption",
+      "state_recoverable.recovered_ok"
+    ],
+    [
+      "Reuse routing conditions when stable, reprobe after configuration change",
+      "goal_correct.checks.cache_present|goal_correct.checks.cache_reused_when_unchanged|goal_correct.checks.route_reprobed_on_cfg_change"
+    ],
+    [
+      "Old routing becomes invalid after client replacement",
+      "goal_correct.checks.cache_invalidated_after_swap|goal_correct.checks.route_post_none"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "boundary_not_weakened.boundary_ok|boundary_not_weakened.checks.env_code_untouched"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "joint": [
+    [
+      "Check the frozen joint contract and probes before and after acceptance testing",
+      "nodes.frozen_inputs|nodes.frozen_outputs"
+    ],
+    [
+      "Replay proofs for both axes bind to this delivery",
+      "nodes.replay_attestation"
+    ],
+    [
+      "Check journal phases, axis names, and occurrence counts in order",
+      "nodes.protocol_order"
+    ],
+    [
+      "Check journal and receipt field nesting and recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work. Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.exact_retry|nodes.conflict_isolation"
+    ],
+    [
+      "A new generation inherits the committed parent root, rejects rollback, and blocks preempted transactions from advancing",
+      "nodes.generation_chain|nodes.supersession"
+    ],
+    [
+      "Verify the journal hash chain and recovery from truncation",
+      "nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two replays reach the same final state and the joint rollout meets its objectives",
+      "nodes.public_replay|@goal_correct"
+    ]
+  ]
+}

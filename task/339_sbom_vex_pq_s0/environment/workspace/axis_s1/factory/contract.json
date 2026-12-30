@@ -1,0 +1,42 @@
+{
+ "axis": "axis_s1",
+ "domain": {
+  "protocol": "SBOM/VEX-pq",
+  "vendor": "vendor-s1"
+ },
+ "params": {
+  "statuses": [
+   "affected",
+   "not_affected",
+   "fixed",
+   "under_investigation"
+  ],
+  "version": "dot-separated integers, inclusive range"
+ },
+ "pqc": "ML-DSA-65",
+ "reasons": [
+  "bad_sbom_signature",
+  "unknown_supplier",
+  "retired_supplier",
+  "sbom_product_binding_mismatch",
+  "sbom_component_binding_mismatch",
+  "bad_component_identity",
+  "bad_vex_range",
+  "bad_vex_signature"
+ ],
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_component_id",
+  "neg_components",
+  "neg_ctl",
+  "neg_product",
+  "neg_sig",
+  "neg_supplier",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

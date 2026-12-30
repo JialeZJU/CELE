@@ -1,0 +1,63 @@
+{
+  "objects": {
+    "$": [
+      "scenario",
+      "committed_index",
+      "next_index",
+      "state_digest",
+      "state"
+    ],
+    "$.state": [
+      "vendor",
+      "generation",
+      "suppliers",
+      "sboms",
+      "vexes",
+      "queries",
+      "rejected",
+      "applied"
+    ],
+    "$.state.suppliers.*": [
+      "pk",
+      "state"
+    ],
+    "$.state.sboms.*": [
+      "vendor",
+      "product",
+      "version",
+      "components",
+      "digest"
+    ],
+    "$.state.sboms.*.components.[]": [
+      "name",
+      "version",
+      "hash"
+    ],
+    "$.state.vexes.[]": [
+      "vex_id",
+      "vendor",
+      "product",
+      "version",
+      "statements",
+      "digest"
+    ],
+    "$.state.vexes.[].statements.[]": [
+      "vuln",
+      "component",
+      "status",
+      "min",
+      "max"
+    ],
+    "$.state.queries.[]": [
+      "product",
+      "component",
+      "version",
+      "vuln",
+      "status"
+    ]
+  },
+  "state_types": {
+    "rejected": "array"
+  },
+  "hint": "Key sboms by ID. Each entry of the vexes array contains a statements array. Use an array for queries as well."
+}

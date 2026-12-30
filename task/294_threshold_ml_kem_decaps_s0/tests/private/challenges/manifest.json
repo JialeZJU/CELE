@@ -1,0 +1,102 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Bind share commitments to the ciphertext",
+      "events": 3,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "20c8701f1d79fef1252b43f6bc74ff6a1bbf3df6f5aaa0ddb82dc475a53117ea",
+      "source_scenarios": [
+        "normal_single",
+        "neg_binding"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Bind share commitments to the ciphertext",
+      "events": 5,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "110e41ed8de1970324a909585e2eeddb3992c4e5eee18ee09676dadd2ffa9fcf",
+      "source_scenarios": [
+        "neg_binding",
+        "neg_old_ciphertext"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Bind share commitments to the ciphertext",
+      "events": 3,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "10d2b3de1c6d0d44046369750ff79efb34e26635cf7466aa30d08541d0eb071d",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Bind share commitments to the ciphertext",
+      "events": 6,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "a845155490cbe418d9db53744b576f6d51ac48edd66ed4ed86f2e246fa9851a9",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Check the reconstruction threshold, consistent implicit rejection, and result verification",
+      "events": 3,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "b2671687f527f0eafc54689366c7bdec6b0b450b9bd5f1e8e9dfa49034982155",
+      "source_scenarios": [
+        "normal_single",
+        "neg_duplicate_request"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Check the reconstruction threshold, consistent implicit rejection, and result verification",
+      "events": 4,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "228536703d4fad2979060cf821f7774e764130552a6c2b610ca653e8e3f933cc",
+      "source_scenarios": [
+        "neg_duplicate_request",
+        "neg_stale_commitment"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Check the reconstruction threshold, consistent implicit rejection, and result verification",
+      "events": 3,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "b80aa731e92bbecc975bd7935877dff1c61ea3a68e636b20b10cc4b3a89441c8",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Check the reconstruction threshold, consistent implicit rejection, and result verification",
+      "events": 6,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "09cf54a608fd8ff5cadd7eb6494439c03d6ae8bbb427693258dd97c505599eb7",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "threshold_ml_kem_decaps",
+  "task_id": 294
+}

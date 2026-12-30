@@ -1,0 +1,96 @@
+{
+ "protocol_version": "fc84-dlc-lite-1",
+ "fee_model": "alice + bob + fee == collateral (conservation)",
+ "contracts": {
+  "c-alpha": {
+   "id": "c-alpha",
+   "event_id": "ev-tokyo-rain-B",
+   "event_title": "Tokyo rainfall in October",
+   "collateral": {
+    "alice": 30000,
+    "bob": 20000
+   },
+   "fee": 1000,
+   "refund_locktime": 1120,
+   "payout_order": [
+    "HIGH",
+    "LOW",
+    "MID"
+   ],
+   "payouts": {
+    "LOW": {
+     "alice": 10000,
+     "bob": 39000
+    },
+    "MID": {
+     "alice": 25000,
+     "bob": 24000
+    },
+    "HIGH": {
+     "alice": 40000,
+     "bob": 9000
+    }
+   }
+  },
+  "c-beta": {
+   "id": "c-beta",
+   "event_id": "ev-osaka-temp",
+   "event_title": "Osaka temperature band",
+   "collateral": {
+    "alice": 25000,
+    "bob": 25000
+   },
+   "fee": 1000,
+   "refund_locktime": 1160,
+   "payout_order": [
+    "MID",
+    "HIGH",
+    "LOW"
+   ],
+   "payouts": {
+    "LOW": {
+     "alice": 40000,
+     "bob": 9000
+    },
+    "MID": {
+     "alice": 20000,
+     "bob": 29000
+    },
+    "HIGH": {
+     "alice": 5000,
+     "bob": 44000
+    }
+   }
+  },
+  "c-gamma": {
+   "id": "c-gamma",
+   "event_id": "ev-naha-wind",
+   "event_title": "Naha wind band",
+   "collateral": {
+    "alice": 20000,
+    "bob": 30000
+   },
+   "fee": 1000,
+   "refund_locktime": 1200,
+   "payout_order": [
+    "LOW",
+    "HIGH",
+    "MID"
+   ],
+   "payouts": {
+    "LOW": {
+     "alice": 12000,
+     "bob": 37000
+    },
+    "MID": {
+     "alice": 22000,
+     "bob": 27000
+    },
+    "HIGH": {
+     "alice": 45000,
+     "bob": 4000
+    }
+   }
+  }
+ }
+}

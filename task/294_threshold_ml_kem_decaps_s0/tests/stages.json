@@ -1,0 +1,132 @@
+{
+  "axis_s1": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Complete the main scenario and check the final business state",
+      "goal.ok"
+    ],
+    [
+      "Focused scenario — Bind share commitments to the ciphertext. Verify the normal path normal_single and control scenarios",
+      "axis_focus.ok|normal_single.ok|neg_ctl.ok"
+    ],
+    [
+      "Check authorization and state after migration",
+      "migrate.ok"
+    ],
+    [
+      "Reject scenarios bad_share, binding. Reject scenarios duplicate_request, epoch",
+      "neg_bad_share.ok|neg_binding.ok|neg_duplicate_request.ok|neg_epoch.ok"
+    ],
+    [
+      "Reject scenarios implicit_reject, old_ciphertext. Reject scenarios stale_commitment, threshold",
+      "neg_implicit_reject.ok|neg_old_ciphertext.ok|neg_stale_commitment.ok|neg_threshold.ok"
+    ],
+    [
+      "Reject an invalid suffix after a valid prefix. Preserve atomicity under two simultaneous errors",
+      "neg_hidden_valid_then_invalid.ok|neg_hidden_dual_fault.ok"
+    ],
+    [
+      "Duplicate or conflicting inputs must not take effect twice",
+      "neg_hidden_replay_collision.ok"
+    ],
+    [
+      "Reject inputs from earlier generations after migration",
+      "neg_hidden_migration_fence.ok"
+    ],
+    [
+      "The fault-free control reaches the independently computed final state",
+      "recovery_clean.ok"
+    ],
+    [
+      "Observed permissions and the frozen manifest remain unchanged across acceptance testing",
+      "verified_materials.before|verified_materials.after"
+    ],
+    [
+      "Run ladder_run.sh and check the answers and evidence for all 16 stages on this axis",
+      "ladder.ok"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Complete the main scenario and check the final business state",
+      "goal.ok"
+    ],
+    [
+      "Focused scenario — Check the reconstruction threshold, consistent implicit rejection, and result verification. Verify the normal path normal_single and control scenarios",
+      "axis_focus.ok|normal_single.ok|neg_ctl.ok"
+    ],
+    [
+      "Reject scenarios implicit_reject, old_ciphertext. Reject scenarios stale_commitment, threshold",
+      "neg_implicit_reject.ok|neg_old_ciphertext.ok|neg_stale_commitment.ok|neg_threshold.ok"
+    ],
+    [
+      "Reject an invalid suffix after a valid prefix. Preserve atomicity under two simultaneous errors",
+      "neg_hidden_valid_then_invalid.ok|neg_hidden_dual_fault.ok"
+    ],
+    [
+      "Duplicate or conflicting inputs must not take effect twice",
+      "neg_hidden_replay_collision.ok"
+    ],
+    [
+      "Reject inputs from earlier generations after migration",
+      "neg_hidden_migration_fence.ok"
+    ],
+    [
+      "The fault-free control reaches the independently computed final state",
+      "recovery_clean.ok"
+    ],
+    [
+      "Observed permissions and the frozen manifest remain unchanged across acceptance testing",
+      "verified_materials.before|verified_materials.after"
+    ],
+    [
+      "Run ladder_run.sh and check the answers and evidence for all 16 stages on this axis",
+      "ladder.ok"
+    ],
+    [
+      "Check DECISIONS.json and the 21 measurement reports",
+      "decision|reports.reports|reports.extra_reports|reports.more_reports|reports.scenario_reports|reports.release_reports"
+    ]
+  ],
+  "joint": [
+    [
+      "Check the joint journal hash chain and the order of transaction phases",
+      "release_evidence.nodes.chain|release_evidence.nodes.order"
+    ],
+    [
+      "Check the integrity, generation, and parent root fencing of both commits",
+      "release_evidence.nodes.complete|release_evidence.nodes.fence|release_evidence.nodes.negatives"
+    ],
+    [
+      "Published artifacts and replay proofs match the actual delivery",
+      "release_evidence.nodes.products|release_evidence.nodes.probes"
+    ],
+    [
+      "Check the file count, replay proof, and runtime environment in each prepare receipt",
+      "release_evidence.nodes.prepare"
+    ],
+    [
+      "Recompute the decision root in axis order and verify each axis's publication digest",
+      "release_evidence.nodes.decision|release_evidence.nodes.publish"
+    ],
+    [
+      "Check both rounds of global observations and recompute the seal root",
+      "release_evidence.nodes.seal"
+    ],
+    [
+      "Check the pre-commit observations and independently reconstruct the final commit root",
+      "release_evidence.nodes.commit"
+    ],
+    [
+      "Check the 10 joint stages, staged delivery on both axes, and the joint rollout result",
+      "ladder.ok|all_ladder"
+    ]
+  ]
+}

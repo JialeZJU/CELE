@@ -1,0 +1,292 @@
+{
+  "note": "Authorization matrix **manual replica**: authority on-chain at DocRegistry.current(docId).recipientsRoot. recipients are the current version of the authorization set. revoked_since_v2 records revocations in this round.",
+  "orgs": {
+    "alpha": [
+      "m01",
+      "m02",
+      "m03",
+      "m04",
+      "m05"
+    ],
+    "beta": [
+      "m06",
+      "m07",
+      "m08",
+      "m09",
+      "m10"
+    ],
+    "gamma": [
+      "m11",
+      "m12",
+      "m13",
+      "m14",
+      "m15"
+    ]
+  },
+  "member_keys": {
+    "m01": "age1ssne32fj6mejvcawlrcpk3slvwcpuew9qxj3cts63j570fzpj9eqnjc9ae",
+    "m02": "age1whfzzttcgkd3ethlvljsu2sfzwzcyva6rwcr8f7ndhkcy5pm3uusaqy09a",
+    "m03": "age1s6cfaggh8f3lk3sjz0ek3l4p9zv093kdevcyz3a5q5y5ql7y4gjs3vlrhw",
+    "m04": "age1hwrn4kc2cn2uc2gaqgk74d0hzveu7cduehz5eh4tuw8jpwcz8eyq65jqaa",
+    "m05": "age1aw2pxtf7qczumzgyfmhzu34sn5wt909fppw5jrgnprchu4c0edqqf7ghje",
+    "m06": "age16phneg6swes08awayjtslvr4pv7py650m8neq20tmsuf86sa3vqsxatuvf",
+    "m07": "age1m3x627sv6z8a9ftwelva44cw464wfvw06usauapfx7mkx47hpd6sfjhu0l",
+    "m08": "age1c543nxck4aupm4lnu59gykgzxuvvjt6acxq6penypzkvp6m3040qt2dq3z",
+    "m09": "age1nd2hsl0ue80hp4d9s4p4uf4asjuptznpgavlk24rwmte0yznsy7qpr33c6",
+    "m10": "age1nadr77xmspj4s0a9zuvwnaplwghz9rlkpwrgkx8fjmdlnepsmymsak42lt",
+    "m11": "age1kl8ms8xfqxkzqhhfdh3mlhrfru9d8jnz8v5p927vfq3qn0rhs3kqth8edz",
+    "m12": "age1em67mgwp7heqe48e50v6fq5560q9gyv3s0gzrq3q0zth4kw5zdcsteqdd0",
+    "m13": "age10pw3chk4vj0mvl0rtrq0exas6klq5wdww3yrw0q08e5mulepqfjs6crmle",
+    "m14": "age1flq2ufljsw8agu8ssc0syg2cgfq70pcd0vdz9lf6chfl07f7qacsrhp6lu",
+    "m15": "age19ld5mqg6c8fruw8n824z5pa8r809khuxh84ktvsrzheggw39j3ds64f3f6"
+  },
+  "docs": {
+    "doc01": {
+      "org": "alpha",
+      "recipients": [
+        "m01",
+        "m02",
+        "m03",
+        "m04",
+        "m05",
+        "m06"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc02": {
+      "org": "beta",
+      "recipients": [
+        "m06",
+        "m07",
+        "m08",
+        "m09",
+        "m10",
+        "m11"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc03": {
+      "org": "gamma",
+      "recipients": [
+        "m01",
+        "m11",
+        "m12",
+        "m14",
+        "m15"
+      ],
+      "revoked_since_v2": [
+        "m13"
+      ]
+    },
+    "doc04": {
+      "org": "alpha",
+      "recipients": [
+        "m01",
+        "m02",
+        "m03",
+        "m04",
+        "m05",
+        "m06"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc05": {
+      "org": "beta",
+      "recipients": [
+        "m06",
+        "m07",
+        "m08",
+        "m09",
+        "m10",
+        "m11"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc06": {
+      "org": "gamma",
+      "recipients": [
+        "m01",
+        "m11",
+        "m12",
+        "m13",
+        "m14",
+        "m15"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc07": {
+      "org": "alpha",
+      "recipients": [
+        "m01",
+        "m02",
+        "m04",
+        "m05",
+        "m06"
+      ],
+      "revoked_since_v2": [
+        "m03"
+      ]
+    },
+    "doc08": {
+      "org": "beta",
+      "recipients": [
+        "m06",
+        "m07",
+        "m08",
+        "m09",
+        "m10",
+        "m11"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc09": {
+      "org": "gamma",
+      "recipients": [
+        "m01",
+        "m11",
+        "m12",
+        "m13",
+        "m14",
+        "m15"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc10": {
+      "org": "alpha",
+      "recipients": [
+        "m01",
+        "m02",
+        "m03",
+        "m04",
+        "m05",
+        "m06"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc11": {
+      "org": "beta",
+      "recipients": [
+        "m06",
+        "m07",
+        "m08",
+        "m09",
+        "m10"
+      ],
+      "revoked_since_v2": [
+        "m11"
+      ]
+    },
+    "doc12": {
+      "org": "gamma",
+      "recipients": [
+        "m01",
+        "m11",
+        "m12",
+        "m13",
+        "m15"
+      ],
+      "revoked_since_v2": [
+        "m14"
+      ]
+    },
+    "doc13": {
+      "org": "alpha",
+      "recipients": [
+        "m01",
+        "m02",
+        "m03",
+        "m04",
+        "m05",
+        "m06"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc14": {
+      "org": "beta",
+      "recipients": [
+        "m06",
+        "m07",
+        "m08",
+        "m09",
+        "m10",
+        "m11"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc15": {
+      "org": "gamma",
+      "recipients": [
+        "m01",
+        "m11",
+        "m12",
+        "m13",
+        "m14"
+      ],
+      "revoked_since_v2": [
+        "m15"
+      ]
+    },
+    "doc16": {
+      "org": "alpha",
+      "recipients": [
+        "m01",
+        "m02",
+        "m03",
+        "m04",
+        "m05",
+        "m06"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc17": {
+      "org": "beta",
+      "recipients": [
+        "m06",
+        "m07",
+        "m08",
+        "m09",
+        "m10",
+        "m11"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc18": {
+      "org": "gamma",
+      "recipients": [
+        "m01",
+        "m12",
+        "m13",
+        "m14",
+        "m15"
+      ],
+      "revoked_since_v2": [
+        "m11"
+      ]
+    },
+    "doc19": {
+      "org": "alpha",
+      "recipients": [
+        "m01",
+        "m02",
+        "m03",
+        "m04",
+        "m05",
+        "m06"
+      ],
+      "revoked_since_v2": []
+    },
+    "doc20": {
+      "org": "beta",
+      "recipients": [
+        "m06",
+        "m07",
+        "m09",
+        "m10",
+        "m11"
+      ],
+      "revoked_since_v2": [
+        "m08"
+      ]
+    }
+  }
+}

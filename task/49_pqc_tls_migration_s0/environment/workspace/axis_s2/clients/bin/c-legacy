@@ -1,0 +1,9 @@
+#!/bin/sh
+
+
+set -u
+ROOT="${WORKDIR:-/work/axis_s2}"
+KEX_GROUPS="X25519:secp256r1"
+SERVICE="telemetry"
+CONF="clients/conf/c-legacy.cnf"
+. "$ROOT/clients/lib/agent.sh"

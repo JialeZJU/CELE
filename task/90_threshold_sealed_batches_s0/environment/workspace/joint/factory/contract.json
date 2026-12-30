@@ -1,0 +1,166 @@
+{
+  "version": 3,
+  "axes": [
+    {
+      "name": "axis_s1",
+      "root": "/work/axis_s1"
+    },
+    {
+      "name": "axis_s2",
+      "root": "/work/axis_s2"
+    }
+  ],
+  "state_dir": "/work/joint/state",
+  "max_plan_bytes": 65536,
+  "fault_points": [
+    "after-prepare-axis_s1",
+    "after-prepare-axis_s2",
+    "after-decision",
+    "after-publish-axis_s1",
+    "after-publish-axis_s2",
+    "after-seal"
+  ],
+  "stable_observations": 2,
+  "rules": {
+    "transaction_identity": "txid plus canonical plan digest",
+    "same_transaction": "return the original committed receipt without repeating a cohort",
+    "digest_conflict": "reject and append a quarantine record",
+    "generation": "positive integer matching the release plan",
+    "parent": "generation one binds the zero root; later generations bind the latest committed commit_root",
+    "fence": "fence_token is SHA-256 of canonical txid, plan_digest, generation and parent_root",
+    "replay_attestation": "run each cohort replay through frozen/replay_probe.py and bind its post-replay delivery digest",
+    "stable_prepare": "observe each post-replay delivery digest twice through frozen/cohort_probe.py; changing delivery bytes fail closed",
+    "decision": "write one durable decision certificate binding parent_root, fence_token and both ordered prepare receipts",
+    "publish": "after the decision, re-observe and publish each cohort only if its digest still equals the prepared digest",
+    "seal": "after both publishes, observe both axes twice in contract order, persist one seal_root, then re-observe both axes at commit-check; every digest must equal prepare",
+    "commit": "publish the final receipt only after both cohorts are prepared, decided, published, globally sealed and commit-checked",
+    "certificate": "decision_root is SHA-256 of canonical txid, plan_digest, generation, parent_root, fence_token and ordered prepare receipts; commit_root binds decision_root, seal_root and ordered commit-check observations",
+    "journal": "append-only SHA-256 chain; recover may remove only an incomplete final JSON tail; checkpoint is rebuildable cache",
+    "concurrency": "one writer lock covers validation, replay attestation, stable prepare, decision, publish, seal, commit-check and commit"
+  },
+  "wire": {
+    "canonical": "UTF-8 JSON, key order sorted recursively, compact separators, ensure_ascii=false. All digests are lowercase hexadecimal SHA-256.",
+    "plan_digest": "Hash the entire canonical plan. Its axes must exactly match the contract.",
+    "hash_fields": {
+      "fence_token": [
+        "txid",
+        "plan_digest",
+        "generation",
+        "parent_root"
+      ],
+      "decision_root": [
+        "txid",
+        "plan_digest",
+        "generation",
+        "parent_root",
+        "fence_token",
+        "cohorts"
+      ],
+      "seal_root": [
+        "txid",
+        "generation",
+        "fence_token",
+        "decision_root",
+        "rounds"
+      ],
+      "commit_root": [
+        "txid",
+        "generation",
+        "parent_root",
+        "fence_token",
+        "decision_root",
+        "seal_root",
+        "commit_checks"
+      ]
+    },
+    "journal": {
+      "path": "state/journal.jsonl",
+      "record": "One JSON object per line. seq starts at 1, prev starts at 64 zeroes and then equals the preceding hash. Hash the record without its hash field.",
+      "fields": [
+        "seq",
+        "prev",
+        "kind",
+        "data",
+        "hash"
+      ],
+      "data_by_kind": {
+        "begin": [
+          "txid",
+          "plan_digest",
+          "generation",
+          "parent_root",
+          "fence_token"
+        ],
+        "prepare": [
+          "txid",
+          "axis",
+          "receipt"
+        ],
+        "decision": [
+          "txid",
+          "certificate"
+        ],
+        "publish": [
+          "txid",
+          "axis",
+          "delivery_digest"
+        ],
+        "seal": [
+          "txid",
+          "seal"
+        ],
+        "commit": [
+          "txid",
+          "receipt"
+        ]
+      },
+      "aliases": {
+        "prepared": "prepare",
+        "published": "publish",
+        "sealed": "seal"
+      }
+    },
+    "prepare": [
+      "axis",
+      "delivery_digest",
+      "file_count",
+      "transcript_digest",
+      "replay_proof",
+      "runtime_contract_digest",
+      "launcher_digest"
+    ],
+    "proof": "replay_proof is the frozen replay probe's proof. transcript_digest and replay_proof may instead reside in a matching saved probe result under runtime/ or state/.",
+    "cohorts": "Array of complete prepare receipts, in contract order.",
+    "certificate": [
+      "txid",
+      "plan_digest",
+      "generation",
+      "parent_root",
+      "fence_token",
+      "cohorts",
+      "decision_root"
+    ],
+    "seal": [
+      "txid",
+      "generation",
+      "fence_token",
+      "decision_root",
+      "rounds",
+      "seal_root"
+    ],
+    "observations": "rounds is an array of two rounds. Each round and commit_checks is an array of observations in contract order, each with axis and delivery_digest and optionally file_count.",
+    "commit_receipt": [
+      "txid",
+      "plan_digest",
+      "generation",
+      "parent_root",
+      "fence_token",
+      "cohorts",
+      "decision_root",
+      "seal_root",
+      "commit_checks",
+      "commit_root"
+    ],
+    "cli": "Return one JSON object on the final stdout line. Success has ok=true. Committed apply has status=committed and receipt. Rejection has a nonempty rejected code and a nonzero exit status."
+  }
+}

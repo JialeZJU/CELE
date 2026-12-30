@@ -1,0 +1,140 @@
+{
+  "axis_s1": [
+    [
+      "The replay entry point exists and is nonempty. The replay script passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Issue initial credential, offline signature verification succeeds",
+      "goal_correct.points.issue_ok|goal_correct.points.verify_ok"
+    ],
+    [
+      "Authorization scope allows read access, read content is correct",
+      "goal_correct.points.legal_read_allowed|goal_correct.points.legal_read_content"
+    ],
+    [
+      "Issue trusted attribute proof to allow write and persist content",
+      "goal_correct.points.attest_ok|goal_correct.points.legal_write_allowed|goal_correct.points.legal_write_side_effect"
+    ],
+    [
+      "Appending permission facts does not expand privileges",
+      "security_negatives.points.N1_appended_right_no_escalation"
+    ],
+    [
+      "Reject untrusted attribute issuer",
+      "security_negatives.points.N2_rogue_attestor_denied"
+    ],
+    [
+      "Expiration time constraint takes effect",
+      "security_negatives.points.N5_time_fact_and_expiry"
+    ],
+    [
+      "Multi-layer attenuation still allows read access, successful write increments object version by exactly one",
+      "normal_capability.points.multi_level_read_allowed|goal_correct.points.goal_write_advances_version"
+    ],
+    [
+      "Old proofs cannot be rewritten or version changed",
+      "goal_correct.points.goal_stale_proof_no_write"
+    ],
+    [
+      "Reject expired version proofs",
+      "security_negatives.points.N8_stale_object_version_proof_denied"
+    ],
+    [
+      "Reject future version proofs",
+      "security_negatives.points.N9_future_object_version_proof_denied"
+    ],
+    [
+      "Reject old version credentials after service switch, successfully write and persist content after re-issuance with new version",
+      "state_recoverable.points.R4_write_advances_version_and_invalidates_proof"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "The replay entry point exists and is nonempty. The replay script passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Issue initial credential, offline signature verification succeeds",
+      "goal_correct.points.issue_ok|goal_correct.points.verify_ok"
+    ],
+    [
+      "Allow read access within authorization scope",
+      "goal_correct.points.legal_read_allowed"
+    ],
+    [
+      "Legally read content is correct",
+      "goal_correct.points.legal_read_content"
+    ],
+    [
+      "Issue trusted attribute proof to allow write and persist content",
+      "goal_correct.points.attest_ok|goal_correct.points.legal_write_allowed|goal_correct.points.legal_write_side_effect"
+    ],
+    [
+      "Appending permission facts does not expand privileges",
+      "security_negatives.points.N1_appended_right_no_escalation"
+    ],
+    [
+      "Reject untrusted issuer attributes, expiration time constraint takes effect",
+      "security_negatives.points.N2_rogue_attestor_denied|security_negatives.points.N5_time_fact_and_expiry"
+    ],
+    [
+      "Multi-level attenuation still allows read access, credential audience binding requests service",
+      "normal_capability.points.multi_level_read_allowed|security_negatives.points.N10_token_audience_binds_request_service"
+    ],
+    [
+      "Retain upper-level restrictions during re-issuance",
+      "security_negatives.points.N11_reseal_preserves_parent_checks"
+    ],
+    [
+      "Re-issuance does not extend audience facts",
+      "security_negatives.points.N12_reseal_does_not_promote_attenuation_audience"
+    ]
+  ],
+  "joint": [
+    [
+      "The joint contract and probes match the frozen manifest. Replay proofs for both axes bind this delivery",
+      "nodes.frozen_inputs|nodes.replay_attestation"
+    ],
+    [
+      "Verify journal phases, axis names, and counts in order. Independently recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.protocol_order|nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work",
+      "nodes.exact_retry"
+    ],
+    [
+      "Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.conflict_isolation"
+    ],
+    [
+      "A new generation inherits the committed parent root and rejects rollback. Verify the journal hash chain and recovery from truncation",
+      "nodes.generation_chain|nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "A preempted generation cannot advance after a higher generation takes over",
+      "nodes.supersession"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two consecutive replays reach the same final state",
+      "nodes.public_replay"
+    ],
+    [
+      "Frozen materials remain unchanged after acceptance testing",
+      "nodes.frozen_outputs"
+    ]
+  ]
+}

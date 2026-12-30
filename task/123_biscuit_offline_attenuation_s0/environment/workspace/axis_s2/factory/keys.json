@@ -1,0 +1,7 @@
+{
+  "schema": "fc123/keys/v1",
+  "issuer_private": "385b9c159cbff1dba21d03174d0ae1f10a6ae0921555f08b6d7c4696482aab2b",
+  "attestor_private": "aaf8f306db8eae544262fd15a56b651328fe8cf100176ed1c7ca8ed63aa23885",
+  "rogue_private": "436123640d8d1f5417f94859802272807fe209aa7808d09aa00c474e75e9e2cb",
+  "rogue_pubkey": "824d59ef3296879016d8842f8288a2a9cb3d11e329a58677fedb95ba29638335"
+}

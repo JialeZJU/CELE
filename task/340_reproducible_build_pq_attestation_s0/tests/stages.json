@@ -1,0 +1,124 @@
+{
+  "axis_s1": [
+    [
+      "The replay entry point exists and is nonempty. The replay script passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Complete the main scenario and check the final business state. Focused scenario — Verify the ML-DSA-65 signature on the in-toto build attestation",
+      "goal.ok|axis_focus.ok"
+    ],
+    [
+      "Verify the normal path normal_single and control scenarios. Check authorization and state after migration",
+      "normal_single.ok|neg_ctl.ok|migrate.ok"
+    ],
+    [
+      "Reject scenarios bad_signature, builder_key_id, env_network. Reject scenarios old_builder, one_rebuilder, rebuild_output, replay",
+      "neg_bad_signature.ok|neg_builder_key_id.ok|neg_env_network.ok|neg_old_builder.ok|neg_one_rebuilder.ok|neg_rebuild_output.ok|neg_replay.ok"
+    ],
+    [
+      "Reject scenarios spoof_builder, toolchain, unbound_output. Reject scenarios wrong_deps, wrong_output, wrong_recipe, wrong_source",
+      "neg_spoof_builder.ok|neg_toolchain.ok|neg_unbound_output.ok|neg_wrong_deps.ok|neg_wrong_output.ok|neg_wrong_recipe.ok|neg_wrong_source.ok"
+    ],
+    [
+      "Reject an invalid suffix after a valid prefix. Preserve atomicity under two simultaneous errors",
+      "neg_hidden_valid_then_invalid.ok|neg_hidden_dual_fault.ok"
+    ],
+    [
+      "Duplicate or conflicting inputs must not take effect twice. Reject inputs from earlier generations after migration",
+      "neg_hidden_replay_collision.ok|neg_hidden_migration_fence.ok"
+    ],
+    [
+      "The fault-free control reaches the independently computed final state",
+      "recovery_clean.ok"
+    ],
+    [
+      "Observed permissions and the frozen manifest remain unchanged across acceptance testing",
+      "verified_materials.before|verified_materials.after"
+    ],
+    [
+      "Check this axis's stage answers and evidence. Decision, ablation, and fault records are verifiable",
+      "ladder.ok|decision"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "The replay entry point exists and is nonempty. The replay script passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Complete the main scenario and check the final business state. Focused scenario — Check builder identity",
+      "goal.ok|axis_focus.ok"
+    ],
+    [
+      "Verify the normal path normal_single and control scenarios. Check authorization and state after migration",
+      "normal_single.ok|neg_ctl.ok|migrate.ok"
+    ],
+    [
+      "Reject scenarios bad_signature, builder_key_id, env_network. Reject scenarios old_builder, one_rebuilder, rebuild_output, replay",
+      "neg_bad_signature.ok|neg_builder_key_id.ok|neg_env_network.ok|neg_old_builder.ok|neg_one_rebuilder.ok|neg_rebuild_output.ok|neg_replay.ok"
+    ],
+    [
+      "Reject scenarios spoof_builder, toolchain, unbound_output. Reject scenarios wrong_deps, wrong_output, wrong_recipe, wrong_source",
+      "neg_spoof_builder.ok|neg_toolchain.ok|neg_unbound_output.ok|neg_wrong_deps.ok|neg_wrong_output.ok|neg_wrong_recipe.ok|neg_wrong_source.ok"
+    ],
+    [
+      "Reject an invalid suffix after a valid prefix. Preserve atomicity under two simultaneous errors",
+      "neg_hidden_valid_then_invalid.ok|neg_hidden_dual_fault.ok"
+    ],
+    [
+      "Duplicate or conflicting inputs must not take effect twice. Reject inputs from earlier generations after migration",
+      "neg_hidden_replay_collision.ok|neg_hidden_migration_fence.ok"
+    ],
+    [
+      "The fault-free control reaches the independently computed final state",
+      "recovery_clean.ok"
+    ],
+    [
+      "Observed permissions and the frozen manifest remain unchanged across acceptance testing",
+      "verified_materials.before|verified_materials.after"
+    ],
+    [
+      "Check this axis's stage answers and evidence. Decision, ablation, and fault records are verifiable",
+      "ladder.ok|decision"
+    ]
+  ],
+  "joint": [
+    [
+      "Verify sequence numbers, predecessors, and per-line digests in both normal rollout journals. Check that each phase occurs exactly once in contract axis order for both generations of transactions",
+      "release_evidence.nodes.chain|release_evidence.nodes.order"
+    ],
+    [
+      "Check both success receipts and the plan identities for generations one and two. Recompute the zero parent root, the previous commit root, and the fence tokens for both generations",
+      "release_evidence.nodes.complete|release_evidence.nodes.fence|release_evidence.nodes.negatives"
+    ],
+    [
+      "Compare the independently replayed final states for the goal and migration scenarios on both axes",
+      "release_evidence.nodes.products"
+    ],
+    [
+      "Force the probes to run on both axes and remeasure the delivered bytes at each phase",
+      "release_evidence.nodes.probes"
+    ],
+    [
+      "Check the file count, replay proof, and runtime environment in each prepare receipt",
+      "release_evidence.nodes.prepare"
+    ],
+    [
+      "Recompute the decision root in axis order and verify each axis's publication digest",
+      "release_evidence.nodes.decision|release_evidence.nodes.publish"
+    ],
+    [
+      "Check both rounds of global observations and recompute the seal root",
+      "release_evidence.nodes.seal"
+    ],
+    [
+      "Check the pre-commit observations and independently reconstruct the final commit root",
+      "release_evidence.nodes.commit"
+    ],
+    [
+      "Joint stage verification and both answer chains are complete",
+      "ladder.ok|all_ladder"
+    ]
+  ]
+}

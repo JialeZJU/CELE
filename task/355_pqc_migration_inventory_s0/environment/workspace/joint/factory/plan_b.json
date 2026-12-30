@@ -1,0 +1,8 @@
+{
+  "generation": 2,
+  "release": "repair-b",
+  "axes": [
+    {"name": "axis_s1", "root": "/work/axis_s1"},
+    {"name": "axis_s2", "root": "/work/axis_s2"}
+  ]
+}

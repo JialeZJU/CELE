@@ -1,0 +1,4 @@
+{"anchor": "root_v1", "chain": ["leaf_san_out", "int_v1"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.1"], "request_id": "f1", "type": "validate"}
+{"anchor": "root_v1", "chain": ["leaf_below", "int_below", "int_pathlen0"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.1"], "request_id": "f2", "type": "validate"}
+{"anchor": "root_v1", "chain": ["leaf_wrong_issuer_name", "int_v1"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.1"], "request_id": "f3", "type": "validate"}
+{"anchor": "root_foreign", "chain": ["leaf_foreign"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.1"], "request_id": "f4", "type": "validate"}

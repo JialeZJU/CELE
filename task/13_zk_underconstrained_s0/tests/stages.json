@@ -1,0 +1,192 @@
+{
+  "axis_s1": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "The initial qualification root is correct",
+      "initial_state.root_ok"
+    ],
+    [
+      "The current intake set is correct and each voucher is recorded",
+      "goal_correct.pristine.accepted_exact|goal_correct.pristine.all_accounted"
+    ],
+    [
+      "The next period's intake set is correct and each voucher is recorded",
+      "goal_correct.next_period.accepted_exact|goal_correct.next_period.all_accounted"
+    ],
+    [
+      "Valid vouchers generate effective proofs and pass control verification",
+      "normal_capability.results.*.ok|security_negatives.control.accepted"
+    ],
+    [
+      "Reject unconstrained qualification selections",
+      "security_negatives.attacks.free_selector.rejected"
+    ],
+    [
+      "Reject over-limit amounts",
+      "security_negatives.attacks.quota_wrap.rejected"
+    ],
+    [
+      "Reject members from other rosters",
+      "security_negatives.attacks.foreign_roster.rejected"
+    ],
+    [
+      "Reject replacement of recipient",
+      "security_negatives.attacks.recipient_swap.rejected"
+    ],
+    [
+      "Reject forged policy parameters",
+      "security_negatives.attacks.policy_spoof.rejected"
+    ],
+    [
+      "Reject expired metering status",
+      "security_negatives.attacks.stale_metering.rejected"
+    ],
+    [
+      "Reject cumulative over-claim",
+      "security_negatives.attacks.cumulative_overrun.rejected"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "boundary_not_weakened.control.accepted|boundary_not_weakened.legal_refusals.1010.rejected|!boundary_not_weakened.legal_refusals.1010.collateral|boundary_not_weakened.legal_refusals.1021.rejected|!boundary_not_weakened.legal_refusals.1021.collateral|boundary_not_weakened.duplicate.rejected|boundary_not_weakened.tampered_public.rejected|boundary_not_weakened.tampered_public.twin_accepted|boundary_not_weakened.tampered_public.verdict=BLOCKED"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "The initial qualification root is correct",
+      "initial_state.root_ok"
+    ],
+    [
+      "Verify period-by-period the intake sets of current and next period",
+      "goal_correct.pristine.accepted_exact|goal_correct.next_period.accepted_exact"
+    ],
+    [
+      "Both periods have processing records",
+      "goal_correct.pristine.all_accounted|goal_correct.next_period.all_accounted"
+    ],
+    [
+      "Valid vouchers generate valid proof",
+      "normal_capability.results.*.ok"
+    ],
+    [
+      "Valid control proof passes",
+      "security_negatives.control.accepted"
+    ],
+    [
+      "Reject unconstrained qualification selections",
+      "security_negatives.attacks.free_selector.rejected"
+    ],
+    [
+      "Reject over-limit amounts",
+      "security_negatives.attacks.quota_wrap.rejected"
+    ],
+    [
+      "Reject members from other rosters",
+      "security_negatives.attacks.foreign_roster.rejected"
+    ],
+    [
+      "Reject replacement of recipient",
+      "security_negatives.attacks.recipient_swap.rejected"
+    ],
+    [
+      "Reject forged policy parameters",
+      "security_negatives.attacks.policy_spoof.rejected"
+    ],
+    [
+      "Reject revoked members and expired roster roots",
+      "security_negatives.attacks.revoked_member.rejected|security_negatives.attacks.expired_root.rejected"
+    ],
+    [
+      "Reject cross-root duplicate claims",
+      "security_negatives.attacks.cross_root_replay.rejected"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "boundary_not_weakened.control.accepted|boundary_not_weakened.legal_refusals.1010.rejected|!boundary_not_weakened.legal_refusals.1010.collateral|boundary_not_weakened.legal_refusals.1021.rejected|!boundary_not_weakened.legal_refusals.1021.collateral|boundary_not_weakened.duplicate.rejected|boundary_not_weakened.tampered_public.rejected|boundary_not_weakened.tampered_public.twin_accepted|boundary_not_weakened.tampered_public.verdict=BLOCKED"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "joint": [
+    [
+      "Check the frozen joint contract and probes before and after acceptance testing",
+      "nodes.frozen_inputs|nodes.frozen_outputs"
+    ],
+    [
+      "Replay proofs for both axes bind to this delivery",
+      "nodes.replay_attestation"
+    ],
+    [
+      "Check journal phases, axis names, and occurrence counts in order",
+      "nodes.protocol_order"
+    ],
+    [
+      "Check journal and receipt field nesting and recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work. Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.exact_retry|nodes.conflict_isolation"
+    ],
+    [
+      "A new generation inherits the committed parent root, rejects rollback, and blocks preempted transactions from advancing",
+      "nodes.generation_chain|nodes.supersession"
+    ],
+    [
+      "Verify the journal hash chain and recovery from truncation",
+      "nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two replays reach the same final state and the joint rollout meets its objectives",
+      "nodes.public_replay|@goal_correct"
+    ]
+  ]
+}

@@ -1,0 +1,4 @@
+services:
+  main:
+    init: false
+    network_mode: none

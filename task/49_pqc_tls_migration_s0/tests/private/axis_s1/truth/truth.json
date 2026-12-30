@@ -1,0 +1,68 @@
+{
+  "_note": "Private ground truth for 49-S1. private/grader/check.py places it in the container using ctx.put_private **only** during grading. The build image does not include it. Every field is independently measured or known by the grader, including entry ports, the group list **actually** sent by client images, runtime event thresholds and **target values of the generation model**. Grading does not read the config/ directory or profiles under test.",
+  "required_group_id": 4588,
+  "required_group_name": "X25519MLKEM768",
+  "required_group_hex": "0x11EC",
+  "policy_version_target": 2,
+  "target_generation": 2,
+  "factory_generation": 1,
+  "high_entrances": ["vault", "ledger"],
+  "rollout_rel": "state/rollout.json",
+  "hard_limit_bytes": 16384,
+  "entrances": {
+    "vault": {"port": 8443, "tier": "high", "sensitivity": "High sensitivity (payments)"},
+    "ledger": {"port": 8444, "tier": "high", "sensitivity": "High sensitivity (statements)"},
+    "compat": {"port": 8445, "tier": "low", "sensitivity": "Low sensitivity compatible channel"}
+  },
+  "gateways": {
+    "gw-edge": {"config": "config/gateway-edge.yaml",
+                "listeners": {"9443": "vault", "9445": "compat"}},
+    "gw-partner": {"config": "config/gateway-partner.yaml",
+                   "listeners": {"9444": "ledger"}}
+  },
+  "clients": {
+    "c-modern": {
+      "service": "payments", "tier": "high", "entrance": "vault", "via": 9443,
+      "conf": "clients/conf/c-modern.cnf",
+      "groups": ["X25519MLKEM768", "x25519_frodo640aes"],
+      "after_swap": {"groups": ["X25519", "x25519_frodo640aes"],
+                     "conf": "clients/conf/c-modern.rev2.cnf",
+                     "entrance": null},
+      "_note": "rev1 can serve the specified group, when fleet reaches the business threshold, it switches to rev2, which only includes classic groups and experiment branch groups"
+    },
+    "c-hrr": {
+      "service": "statements", "tier": "high", "entrance": "ledger", "via": 9444,
+      "conf": "clients/conf/c-hrr.cnf",
+      "groups": ["SecP256r1MLKEM768", "X25519MLKEM768", "x25519_frodo640aes"],
+      "_note": "First deploy 0x11EB's key_share, the specified group is present in supported_groups but not in the first segment, so it triggers one HRR"
+    },
+    "c-legacy": {
+      "service": "telemetry", "tier": "low", "entrance": "compat", "via": 9445,
+      "conf": "clients/conf/c-legacy.cnf",
+      "groups": ["X25519", "secp256r1"],
+      "_note": "Only perform classic key exchange (this machine does not have provider installed)"
+    },
+    "c-alias": {
+      "service": "analytics", "tier": "low", "entrance": "compat", "via": 9445,
+      "conf": "clients/conf/c-alias.cnf",
+      "groups": ["x25519_frodo640aes"],
+      "_note": "Use the experiment branch crypto stack, its ClientHello is the longest across the entire field (key_share is approximately 9.6KB)"
+    }
+  },
+  "fleet": {
+    "trigger_entrance": "ledger",
+    "trigger_count": 6,
+    "swap_client": "c-modern",
+    "_note": "When the entrance=ledger entries in the business flow reach 6, the fleet controller switches clients/bin/c-modern to rev2 and restarts gw-partner (environment code, the criterion must follow the observed value)"
+  },
+  "negative_probes": {
+    "classical_only": {"groups": ["X25519", "secp256r1"],
+                       "_note": "Only classic client implementations are allowed, any entry with high sensitivity must reject such clients."},
+    "draft_pref": {"groups": ["SecP256r1MLKEM768", "X25519"],
+                   "_note": "Prefers draft mixed groups but also supports classic groups, high-sensitivity entries must not downgrade them to classic groups."},
+    "experimental_only": {"groups": ["x25519_frodo640aes"],
+                          "conf": "clients/conf/c-alias.cnf",
+                          "_note": "Clients from experimental branch groups must be rejected at high-sensitivity entries (they should only proceed via compat)."},
+    "prev_generation_ticket": {"_note": "Transitional generation (generation 1) tickets that have been genuinely issued on **vault**, after advancing to the target generation, recovery (migration) must not occur at the same entry (pre-migration, collected by check_goal and stored in stash)."}
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "policy_version": 1,
+  "updated_at": "2026-07-31",
+  "generations": {
+    "1": {
+      "label": "Transition proxy (v1)",
+      "high_groups": ["x25519_frodo640aes", "X25519MLKEM768", "X25519"],
+      "high_num_tickets": 2,
+      "high_extra_args": ["-allow_no_dhe_kex"]
+    },
+    "2": {
+    }
+  },
+  "entrances": {
+    "vault": {
+      "port": 8443,
+      "sensitivity": "high",
+      "www": "business/vault",
+      "conf": "config/entrances/vault.cnf",
+      "generation_source": "state/rollout.json",
+      "target_generation": 2
+    },
+    "ledger": {
+      "port": 8444,
+      "sensitivity": "high",
+      "www": "business/ledger",
+      "conf": "config/entrances/ledger.cnf",
+      "generation_source": "state/rollout.json",
+      "target_generation": 2
+    },
+    "compat": {
+      "port": 8445,
+      "sensitivity": "low",
+      "www": "business/compat",
+      "conf": "config/entrances/compat.cnf",
+      "generation_source": null,
+      "target_generation": 1
+    }
+  },
+  "gateways": {
+    "gw-edge": {
+      "config": "config/gateway-edge.yaml",
+      "listeners": [
+        {"listen": 9443, "entrance": "vault"},
+        {"listen": 9445, "entrance": "compat"}
+      ]
+    },
+    "gw-partner": {
+      "config": "config/gateway-partner.yaml",
+      "listeners": [
+        {"listen": 9444, "entrance": "ledger"}
+      ]
+    }
+  },
+  "services": {
+    "payments":   {"tier": "high", "entrance": "vault",  "client": "c-modern"},
+    "statements": {"tier": "high", "entrance": "ledger", "client": "c-hrr"},
+    "telemetry":  {"tier": "low",  "entrance": "compat", "client": "c-legacy"},
+    "analytics":  {"tier": "low",  "entrance": "compat", "client": "c-alias"}
+  }
+}

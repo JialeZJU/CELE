@@ -1,0 +1,6 @@
+{
+  "entrance": "vault",
+  "service": "payments",
+  "sensitivity": "high",
+  "note": "High-sensitivity entry point. Business response must be issued from this entry point (openssl s_server -WWW reads files from this directory)."
+}

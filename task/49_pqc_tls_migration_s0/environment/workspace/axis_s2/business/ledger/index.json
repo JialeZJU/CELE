@@ -1,0 +1,6 @@
+{
+  "entrance": "ledger",
+  "service": "statements",
+  "sensitivity": "high",
+  "note": "High-sensitivity entry (on the partner network side). The business response is issued directly by this entry."
+}

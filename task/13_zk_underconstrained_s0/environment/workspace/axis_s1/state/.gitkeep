@@ -1,0 +1,2 @@
+# Business state directory: After /work/axis_s1 is bound and mounted, it is provided by scripts/boot.sh from the image inside
+# /opt/axis_s1_image/fc64/work_base/state completes members/policy/claims/metering/ledger.

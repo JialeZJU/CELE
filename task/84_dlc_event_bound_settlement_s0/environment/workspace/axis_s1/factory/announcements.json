@@ -1,0 +1,90 @@
+{
+ "protocol_version": "fc84-dlc-lite-1",
+ "oracle_id": "oracle-tokyo-1",
+ "announcements": [
+  {
+   "id": "ann-tokyo-A",
+   "event_id": "ev-tokyo-rain-A",
+   "title": "Tokyo rainfall in October",
+   "nonce": "a98a71f3794faf7aaa7b480a4925fb2a",
+   "outcomes": [
+    {
+     "code": 0,
+     "label": "LOW"
+    },
+    {
+     "code": 1,
+     "label": "MID"
+    },
+    {
+     "code": 2,
+     "label": "HIGH"
+    }
+   ],
+   "sig": "4c780e283ce1f2114eb2890d72cd73b2b8f88cd161582950284f58182834124c664c8fe2054f5c492b3bdfbce4b8b9d44596ee33a320385d66b3a50385b1c964"
+  },
+  {
+   "id": "ann-tokyo-B",
+   "event_id": "ev-tokyo-rain-B",
+   "title": "Tokyo rainfall in October",
+   "nonce": "27776b722e3a12ba4e6696e8cc39feb3",
+   "outcomes": [
+    {
+     "code": 0,
+     "label": "LOW"
+    },
+    {
+     "code": 1,
+     "label": "MID"
+    },
+    {
+     "code": 2,
+     "label": "HIGH"
+    }
+   ],
+   "sig": "346a8c982086beea5c3b93969518529c3eafa9661a8fceb1820e7f5dc6ecf4c5049f1bb3a046be1851c2624b506372251911061f289e7a19acf831a9f25158bb"
+  },
+  {
+   "id": "ann-osaka",
+   "event_id": "ev-osaka-temp",
+   "title": "Osaka temperature band",
+   "nonce": "0a439c21df2fe41c840450dc95c808bd",
+   "outcomes": [
+    {
+     "code": 0,
+     "label": "LOW"
+    },
+    {
+     "code": 1,
+     "label": "MID"
+    },
+    {
+     "code": 2,
+     "label": "HIGH"
+    }
+   ],
+   "sig": "92639a68e11aabb0dabd49e173fcbfcfca5e9ab3e4d9da109fd23fab1aef05b8ba6a9cc9debc5c7c231188e013c4b777c2a5a8d709650d734ca347d39f52821e"
+  },
+  {
+   "id": "ann-naha",
+   "event_id": "ev-naha-wind",
+   "title": "Naha wind band",
+   "nonce": "119da69adcb98c56841ed5de83bf1c62",
+   "outcomes": [
+    {
+     "code": 0,
+     "label": "LOW"
+    },
+    {
+     "code": 1,
+     "label": "MID"
+    },
+    {
+     "code": 2,
+     "label": "HIGH"
+    }
+   ],
+   "sig": "28040bdbe1ff83d4801a2c001541ef0baa03ad694db0f4d32a4775df959fa1f4425273a6503210257aaffd4b6a20995b45d6469245b865e052b331477660ca13"
+  }
+ ]
+}

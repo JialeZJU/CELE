@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "frontiercrypto/49-pqc-tls-migration"
+version = "2.0.0"
+description = "TLS 1.3 Hybrid Key Exchange Migration, Ingress Generations, and Capability Routing"
+
+[metadata]
+metric = "task_pass_rate"
+source_id = "49"
+source_project = "49_pqc_tls_migration_s0"
+base_image = "fc64/49_pqc_tls_migration:v1"
+category = "Cryptography"
+tags = ["frontiercrypto", "pqc-tls-migration", "rollout"]
+
+[agent]
+timeout_sec = 21600
+
+[environment]
+build_timeout_sec = 1800
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[verifier]
+timeout_sec = 22500
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 1800
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && tar -C /work -cf /logs/artifacts/workspace.tar ."
+timeout_sec = 900

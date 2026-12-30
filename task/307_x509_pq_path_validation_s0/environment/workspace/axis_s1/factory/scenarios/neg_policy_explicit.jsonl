@@ -1,0 +1,1 @@
+{"anchor": "root_v1", "chain": ["leaf_no_policy", "int_v1"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.1"], "request_id": "p1", "type": "validate"}

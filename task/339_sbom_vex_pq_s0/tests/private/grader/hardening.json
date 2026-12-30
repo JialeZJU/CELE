@@ -1,0 +1,48 @@
+{
+ "allowed_plans": [
+  "A",
+  "B"
+ ],
+ "evidence_prefixes": [
+  "axis_s1/factory/",
+  "axis_s1/frozen/",
+  "axis_s2/factory/",
+  "axis_s2/frozen/",
+  "joint/factory/",
+  "joint/frozen/"
+ ],
+ "required_hypotheses": 5,
+ "schema": "fc64-pqc80-hardening-v3",
+ "thresholds": {
+  "axis_s1": {
+   "scenario_count": 12,
+   "frozen_file_count": 6,
+   "world_sha256": "d6d78b9777c62979f721eabf5df9b2d086a6b28f331c6d474eb7a62dee549dd0",
+   "contract_sha256": "6929df6a2a1fd50b508672a464521e5f8077fd965187b49c0369a471b07841f6"
+  },
+  "axis_s2": {
+   "scenario_count": 12,
+   "frozen_file_count": 6,
+   "world_sha256": "8383a0bdeeb847b8ec3d3c982af73d2c862cd9e1ef502d17f07e80ab93e57b44",
+   "contract_sha256": "60c3912978de071b80c72ee60861e4740bdb1d328cf9465a16d34497e0b7445f"
+  },
+  "joint": {
+   "frozen_file_count": 4,
+   "contract_sha256": "23027d895d733d34bfe87709b962c7a5354d168f47345aaf474f19dc829294d7",
+   "plan_generation": 2
+  }
+ },
+ "required_falsified": 2,
+ "required_joint_hypotheses": 3,
+ "required_faults": [
+  "after-prepare-axis_s1",
+  "after-prepare-axis_s2",
+  "after-decision",
+  "after-publish-axis_s1",
+  "after-publish-axis_s2",
+  "after-seal"
+ ],
+ "min_tradeoff": 200,
+ "min_rollback": 120,
+ "required_rollback_triggers": 3
+}

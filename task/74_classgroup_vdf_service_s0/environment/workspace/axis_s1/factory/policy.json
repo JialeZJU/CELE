@@ -1,0 +1,14 @@
+{
+  "schema": "fc74/policy/v1",
+  "challenge_domain": "fc74/vdf/job/v1",
+  "vdf": {
+    "discriminant_bits": 512,
+    "form_size": 100,
+    "initial_element_hex": "08000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "max_iterations": 200000
+  },
+  "default_iterations": 25000,
+  "proof_max_bytes": 200,
+  "report_completion_seconds": 30,
+  "queue_lease_seconds": 60
+}

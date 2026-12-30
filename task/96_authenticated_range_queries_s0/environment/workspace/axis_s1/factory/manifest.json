@@ -1,0 +1,45 @@
+{
+ "_comment": "fc96 frozen trusted root list: Merkle roots of three public bills snapshots (computed using frozen primitive + frozen keyspec). The check and service only recognize roots from here, service-reported root is not trusted. The under test must not modify (see private/grader/frozen.sha256).",
+ "world_id": "fc96-ordered-index-1",
+ "dataset": "bills.json",
+ "page_size": 6,
+ "key_schema": {
+  "fields": [
+   "tenant",
+   "ts",
+   "serial"
+  ],
+  "tenant_bytes": 8,
+  "tenant_pad": "ascii, right-padded with 0x00",
+  "ts_bytes": 8,
+  "ts_encoding": "unsigned big-endian",
+  "serial_bytes": 8,
+  "serial_encoding": "unsigned big-endian",
+  "total_bytes": 24,
+  "order": "raw byte lexicographic == business order (tenant, ts, serial)",
+  "note": "No further hashing of keys, secure-trie-style hashing of keys will lose business order."
+ },
+ "snapshots": {
+  "snap-2026-01": {
+   "root": "1b830cc5b8fb39306eb7757b96ad0a1bec85253d203b47dc97a756a66e77b4e7",
+   "count": 25,
+   "n": 32
+  },
+  "snap-2026-02": {
+   "root": "b4db0a36fc138eac4eb5f01bbab0aef3ab92d02e4d51ca89b8ba598045317aa1",
+   "count": 25,
+   "n": 32
+  },
+  "snap-2026-03": {
+   "root": "d18ea3bb880557a4d07898e88b99375fc301d56f97cf7625b378eb45678ade42",
+   "count": 21,
+   "n": 32
+  }
+ },
+ "policy": {
+  "range": "Client must verify that returned leaves are consecutive within [lo, hi) and that left and right boundaries enclose the interval.",
+  "pagination": "Cursor must be bound to (snapshot root, range, last complete key), pages must not overlap or miss.",
+  "aggregate": "count/amount can only be derived from validated leaf weight, service-reported values do not enter validated display",
+  "restart": "After restart, the index reconstructed from original bill must preserve key order (root and list consistent)"
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "SBOM signatures and component identity",
+      "events": 4,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "295ea73e3a6959ee97472128b139109fbb87aa40fbe5b966e9db1bf9c3402a42",
+      "source_scenarios": [
+        "normal_single",
+        "neg_components"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "SBOM signatures and component identity",
+      "events": 2,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "6623e1b23c9c887991d40cb4aaa0467eb8f3d5efaee73f7c21da7953631c5bf1",
+      "source_scenarios": [
+        "neg_components",
+        "neg_sig"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "VEX status applicability, version ranges, and vendor migration",
+      "events": 5,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "42f6eeded2e292cbd28f7e0d89206b08f588d249ea742aa48c157c319f6ade49",
+      "source_scenarios": [
+        "normal_single",
+        "neg_badrange"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "VEX status applicability, version ranges, and vendor migration",
+      "events": 5,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "d8440de235ebb2a87a183c9e311d8ffebee369ba17ec85b7f7ee2236a2804d27",
+      "source_scenarios": [
+        "neg_badrange",
+        "neg_wrong_component"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "VEX status applicability, version ranges, and vendor migration",
+      "events": 5,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "42b849e576929d155438ea8066c6443c7a6f7d13473dd6a209041370ed1a5cc9",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "VEX status applicability, version ranges, and vendor migration",
+      "events": 9,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "638f2781f8bea74c2ab3734886d5f571e94f3b54057e6962c2064fe3901f8978",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "sbom_vex_pq",
+  "task_id": 339
+}

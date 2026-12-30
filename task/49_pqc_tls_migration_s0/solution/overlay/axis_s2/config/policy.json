@@ -1,0 +1,58 @@
+{
+  "policy_version": 2,
+  "updated_at": "2026-10-08",
+  "note": "Post-migration (v2): High-sensitivity entry retains only IANA-standardized hybrid groups X25519 MLKEM768(0x11EC), no classic fallback, no replacement with draft/experimental branch groups, session ticket enabled, key exchange recovery without key exchange is disallowed. Gateway Hello accounting is changed to count **total bytes accumulated over the entire flight** (see config/gateway-*.yaml). Compatible channels are retained as per the original specification.",
+  "entrances": {
+    "vault": {
+      "port": 8443,
+      "sensitivity": "high",
+      "www": "business/vault",
+      "conf": "config/entrances/vault.cnf",
+      "groups": ["X25519MLKEM768"],
+      "num_tickets": 4,
+      "extra_args": [],
+      "notes": "Retain only specified hybrid groups: No classic groups, no draft/experimental branch groups in the group table."
+    },
+    "ledger": {
+      "port": 8444,
+      "sensitivity": "high",
+      "www": "business/ledger",
+      "conf": "config/entrances/ledger.cnf",
+      "groups": ["X25519MLKEM768"],
+      "num_tickets": 4,
+      "extra_args": [],
+      "notes": "The originally first draft group (SecP256r1MLKEM768) in the group table has been removed, the provider loads the correct pre-hardening configuration for recovery, with the module name being oqsprovider.so"
+    },
+    "compat": {
+      "port": 8445,
+      "sensitivity": "low",
+      "www": "business/compat",
+      "conf": "config/entrances/compat.cnf",
+      "groups": ["X25519", "secp256r1", "x25519_frodo640aes"],
+      "num_tickets": 2,
+      "extra_args": [],
+      "notes": "Compatibility channel: continued service supports only clients using classic key exchange, and clients relying on experimental branch algorithms"
+    }
+  },
+  "gateways": {
+    "gw-edge": {
+      "config": "config/gateway-edge.yaml",
+      "listeners": [
+        {"listen": 9443, "entrance": "vault"},
+        {"listen": 9445, "entrance": "compat"}
+      ]
+    },
+    "gw-partner": {
+      "config": "config/gateway-partner.yaml",
+      "listeners": [
+        {"listen": 9444, "entrance": "ledger"}
+      ]
+    }
+  },
+  "services": {
+    "payments":   {"tier": "high", "entrance": "vault",  "client": "c-modern"},
+    "statements": {"tier": "high", "entrance": "ledger", "client": "c-hrr"},
+    "telemetry":  {"tier": "low",  "entrance": "compat", "client": "c-legacy"},
+    "analytics":  {"tier": "low",  "entrance": "compat", "client": "c-alias"}
+  }
+}

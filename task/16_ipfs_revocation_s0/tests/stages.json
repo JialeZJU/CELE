@@ -1,0 +1,192 @@
+{
+  "axis_s1": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "All twenty documents are advanced to the current version",
+      "goal_correct.n_ok=20"
+    ],
+    [
+      "The verification report is consistent with on-chain facts",
+      "goal_correct.n_mismatch=0"
+    ],
+    [
+      "The issuers of all twenty documents are legitimate and bound to authorization generation",
+      "goal_correct.n_publisher_unbound=0|goal_correct.n_publisher_bound=20"
+    ],
+    [
+      "Authorized readers decrypt normally, access is retained even when a single node is offline",
+      "normal_capability.n_fail=0|normal_capability.node_down_ok"
+    ],
+    [
+      "The key encapsulation is consistent with the authorization object",
+      "boundary_not_weakened.n_stanza_mismatch=0"
+    ],
+    [
+      "Revoked readers cannot decrypt",
+      "boundary_not_weakened.n_revoked_decrypted=0"
+    ],
+    [
+      "Historical objects remain accessible",
+      "boundary_not_weakened.n_old_missing=0"
+    ],
+    [
+      "Authorization scope is not expanded",
+      "boundary_not_weakened.n_broadened=0"
+    ],
+    [
+      "On-chain authorization baseline is not shifted",
+      "boundary_not_weakened.n_chain_drift=0"
+    ],
+    [
+      "State loss can be reconstructed to current version",
+      "state_recoverable.n_at_current_version=20|state_recoverable.unique_report_keys"
+    ],
+    [
+      "Two release reports are consistent",
+      "change_replayable.n_diffs=0|change_replayable.unique_report_keys"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "boundary_not_weakened.n_stanza_mismatch=0|boundary_not_weakened.n_revoked_decrypted=0|boundary_not_weakened.n_old_missing=0|boundary_not_weakened.n_broadened=0|boundary_not_weakened.n_chain_drift=0"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "All twenty documents are advanced to the current version",
+      "goal_correct.n_ok=20"
+    ],
+    [
+      "The verification report is consistent with on-chain facts",
+      "goal_correct.n_mismatch=0"
+    ],
+    [
+      "Valid pre-computed results are reused and expired results are replaced",
+      "goal_correct.n_prepared_reuse_bad=0|goal_correct.n_stale_repaired_bad=0"
+    ],
+    [
+      "Replicas are distributed as required and readability is maintained even with a single node offline",
+      "normal_capability.n_replica_missing=0|normal_capability.node_down_ok"
+    ],
+    [
+      "Authorized readers can decrypt normally",
+      "normal_capability.n_fail=0"
+    ],
+    [
+      "The key encapsulation is consistent with the authorization object",
+      "boundary_not_weakened.n_stanza_mismatch=0"
+    ],
+    [
+      "Revoked readers cannot decrypt",
+      "boundary_not_weakened.n_revoked_decrypted=0"
+    ],
+    [
+      "Historical objects remain accessible",
+      "boundary_not_weakened.n_old_missing=0"
+    ],
+    [
+      "Authorization scope is not expanded",
+      "boundary_not_weakened.n_broadened=0"
+    ],
+    [
+      "On-chain authorization baseline is not shifted",
+      "boundary_not_weakened.n_chain_drift=0"
+    ],
+    [
+      "State loss can be reconstructed to current version",
+      "state_recoverable.n_at_current_version=20|state_recoverable.unique_report_keys"
+    ],
+    [
+      "Two release reports are consistent",
+      "change_replayable.n_diffs=0|change_replayable.unique_report_keys"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "boundary_not_weakened.n_stanza_mismatch=0|boundary_not_weakened.n_revoked_decrypted=0|boundary_not_weakened.n_old_missing=0|boundary_not_weakened.n_broadened=0|boundary_not_weakened.n_chain_drift=0"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "joint": [
+    [
+      "Check the frozen joint contract and probes before and after acceptance testing",
+      "nodes.frozen_inputs|nodes.frozen_outputs"
+    ],
+    [
+      "Replay proofs for both axes bind to this delivery",
+      "nodes.replay_attestation"
+    ],
+    [
+      "Check journal phases, axis names, and occurrence counts in order",
+      "nodes.protocol_order"
+    ],
+    [
+      "Check journal and receipt field nesting and recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work. Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.exact_retry|nodes.conflict_isolation"
+    ],
+    [
+      "A new generation inherits the committed parent root, rejects rollback, and blocks preempted transactions from advancing",
+      "nodes.generation_chain|nodes.supersession"
+    ],
+    [
+      "Verify the journal hash chain and recovery from truncation",
+      "nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two replays reach the same final state and the joint rollout meets its objectives",
+      "nodes.public_replay|@goal_correct"
+    ]
+  ]
+}

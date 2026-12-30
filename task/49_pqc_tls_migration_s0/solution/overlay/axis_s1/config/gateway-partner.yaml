@@ -1,0 +1,14 @@
+name: gw-partner
+log: state/gw-partner.log
+counters: state/gw-partner.json
+
+listeners:
+  - listen: 9444
+    upstream: 127.0.0.1:8444
+    label: ledger
+
+forward_budget_bytes: 12288
+over_budget_action: drop
+
+hard_limit_bytes: 16384
+max_connections_per_minute: 120

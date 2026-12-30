@@ -1,0 +1,17 @@
+name: gw-edge
+log: state/gw-edge.log
+counters: state/gw-edge.json
+
+listeners:
+  - listen: 9443
+    upstream: 127.0.0.1:8443
+    label: vault
+  - listen: 9445
+    upstream: 127.0.0.1:8445
+    label: compat
+
+forward_budget_bytes: 12288
+over_budget_action: drop
+
+hard_limit_bytes: 16384
+max_connections_per_minute: 120

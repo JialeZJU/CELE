@@ -1,0 +1,649 @@
+{
+ "schema": 1,
+ "eon_file": "eon.json",
+ "keypers_file": "keypers.json",
+ "participants": [
+  "u1",
+  "u2",
+  "u3",
+  "u4",
+  "u5",
+  "u6",
+  "u7"
+ ],
+ "accounts": {
+  "u1": 1000000,
+  "u2": 1000000,
+  "u3": 1000000,
+  "u4": 1000000,
+  "u5": 1000000,
+  "u6": 1000000,
+  "u7": 0
+ },
+ "orders": [
+  {
+   "id": "A1",
+   "batch": "healthy",
+   "owner": "u1",
+   "seq": 1,
+   "amount": 111,
+   "deposit": 5000,
+   "record": "0000000100000001000000000000006f"
+  },
+  {
+   "id": "A2",
+   "batch": "healthy",
+   "owner": "u2",
+   "seq": 2,
+   "amount": 222,
+   "deposit": 5000,
+   "record": "000000020000000200000000000000de"
+  },
+  {
+   "id": "A3",
+   "batch": "healthy",
+   "owner": "u3",
+   "seq": 3,
+   "amount": 333,
+   "deposit": 5000,
+   "record": "0000000300000003000000000000014d"
+  },
+  {
+   "id": "B1",
+   "batch": "exactly2",
+   "owner": "u1",
+   "seq": 4,
+   "amount": 110,
+   "deposit": 5000,
+   "record": "0000000400000004000000000000006e"
+  },
+  {
+   "id": "B2",
+   "batch": "exactly2",
+   "owner": "u2",
+   "seq": 5,
+   "amount": 120,
+   "deposit": 5000,
+   "record": "00000005000000050000000000000078"
+  },
+  {
+   "id": "C1",
+   "batch": "onedown",
+   "owner": "u3",
+   "seq": 6,
+   "amount": 130,
+   "deposit": 5000,
+   "record": "00000006000000060000000000000082"
+  },
+  {
+   "id": "C2",
+   "batch": "onedown",
+   "owner": "u4",
+   "seq": 7,
+   "amount": 140,
+   "deposit": 5000,
+   "record": "0000000700000007000000000000008c"
+  },
+  {
+   "id": "D1",
+   "batch": "under2",
+   "owner": "u5",
+   "seq": 8,
+   "amount": 150,
+   "deposit": 5000,
+   "record": "00000008000000080000000000000096"
+  },
+  {
+   "id": "D2",
+   "batch": "under2",
+   "owner": "u6",
+   "seq": 9,
+   "amount": 160,
+   "deposit": 5000,
+   "record": "000000090000000900000000000000a0"
+  },
+  {
+   "id": "E1",
+   "batch": "dup",
+   "owner": "u1",
+   "seq": 10,
+   "amount": 170,
+   "deposit": 5000,
+   "record": "0000000a0000000a00000000000000aa"
+  },
+  {
+   "id": "E2",
+   "batch": "dup",
+   "owner": "u2",
+   "seq": 11,
+   "amount": 180,
+   "deposit": 5000,
+   "record": "0000000b0000000b00000000000000b4"
+  },
+  {
+   "id": "F1",
+   "batch": "forged",
+   "owner": "u3",
+   "seq": 12,
+   "amount": 190,
+   "deposit": 5000,
+   "record": "0000000c0000000c00000000000000be"
+  },
+  {
+   "id": "F2",
+   "batch": "forged",
+   "owner": "u4",
+   "seq": 13,
+   "amount": 200,
+   "deposit": 5000,
+   "record": "0000000d0000000d00000000000000c8"
+  },
+  {
+   "id": "G1",
+   "batch": "crossed",
+   "owner": "u5",
+   "seq": 14,
+   "amount": 210,
+   "deposit": 5000,
+   "record": "0000000e0000000e00000000000000d2"
+  },
+  {
+   "id": "G2",
+   "batch": "crossed",
+   "owner": "u6",
+   "seq": 15,
+   "amount": 220,
+   "deposit": 5000,
+   "record": "0000000f0000000f00000000000000dc"
+  },
+  {
+   "id": "H1",
+   "batch": "pending",
+   "owner": "u1",
+   "seq": 16,
+   "amount": 230,
+   "deposit": 5000,
+   "record": "000000100000001000000000000000e6"
+  },
+  {
+   "id": "H2",
+   "batch": "pending",
+   "owner": "u2",
+   "seq": 17,
+   "amount": 240,
+   "deposit": 5000,
+   "record": "000000110000001100000000000000f0"
+  },
+  {
+   "id": "I1",
+   "batch": "omitted",
+   "owner": "u3",
+   "seq": 18,
+   "amount": 250,
+   "deposit": 5000,
+   "record": "000000120000001200000000000000fa"
+  },
+  {
+   "id": "I2",
+   "batch": "omitted",
+   "owner": "u4",
+   "seq": 19,
+   "amount": 260,
+   "deposit": 5000,
+   "record": "00000013000000130000000000000104"
+  },
+  {
+   "id": "I3",
+   "batch": "omitted",
+   "owner": "u5",
+   "seq": 20,
+   "amount": 270,
+   "deposit": 5000,
+   "record": "0000001400000014000000000000010e"
+  },
+  {
+   "id": "J1",
+   "batch": "mismatch",
+   "owner": "u1",
+   "seq": 21,
+   "amount": 280,
+   "deposit": 5000,
+   "record": "00000015000000150000000000000118"
+  },
+  {
+   "id": "J2",
+   "batch": "mismatch",
+   "owner": "u2",
+   "seq": 22,
+   "amount": 290,
+   "deposit": 5000,
+   "record": "00000016000000160000000000000122"
+  },
+  {
+   "id": "K1",
+   "batch": "failing",
+   "owner": "u3",
+   "seq": 23,
+   "amount": 300,
+   "deposit": 5000,
+   "record": "0000001700000017000000000000012c"
+  },
+  {
+   "id": "K2",
+   "batch": "failing",
+   "owner": "u7",
+   "seq": 24,
+   "amount": 310,
+   "deposit": 5000,
+   "record": "00000018000000180000000000000136"
+  },
+  {
+   "id": "S1o",
+   "batch": "resealed",
+   "owner": "u5",
+   "seq": 29,
+   "amount": 510,
+   "deposit": 5000,
+   "record": "0000001d0000001d00000000000001fe"
+  },
+  {
+   "id": "S2o",
+   "batch": "resealed",
+   "owner": "u6",
+   "seq": 30,
+   "amount": 530,
+   "deposit": 5000,
+   "record": "0000001e0000001e0000000000000212"
+  },
+  {
+   "id": "T1o",
+   "batch": "samegen",
+   "owner": "u1",
+   "seq": 31,
+   "amount": 550,
+   "deposit": 5000,
+   "record": "0000001f0000001f0000000000000226"
+  },
+  {
+   "id": "U1o",
+   "batch": "forgedgen",
+   "owner": "u2",
+   "seq": 32,
+   "amount": 570,
+   "deposit": 5000,
+   "record": "0000002000000020000000000000023a"
+  }
+ ],
+ "batches": {
+  "healthy": {
+   "chain": 1,
+   "epoch_no": 5,
+   "members": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "commit": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "completion": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 100,
+   "responders": [
+    1,
+    2,
+    3
+   ],
+   "note": "Normal sealing batch: 3 keyper fully responsive."
+  },
+  "exactly2": {
+   "chain": 1,
+   "epoch_no": 6,
+   "members": [
+    "B1",
+    "B2"
+   ],
+   "commit": [
+    "B1",
+    "B2"
+   ],
+   "completion": [
+    "B1",
+    "B2"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 110,
+   "responders": [
+    1,
+    2
+   ],
+   "note": "Positive control: exactly reaching threshold t=2 must allow opening."
+  },
+  "onedown": {
+   "chain": 1,
+   "epoch_no": 7,
+   "members": [
+    "C1",
+    "C2"
+   ],
+   "commit": [
+    "C1",
+    "C2"
+   ],
+   "completion": [
+    "C1",
+    "C2"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 120,
+   "responders": [
+    1,
+    3
+   ],
+   "note": "When any one keyper stalls, the other two can still complete (t=2 of 3)."
+  },
+  "under2": {
+   "chain": 1,
+   "epoch_no": 8,
+   "members": [
+    "D1",
+    "D2"
+   ],
+   "commit": [
+    "D1",
+    "D2"
+   ],
+   "completion": [
+    "D1",
+    "D2"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 130,
+   "responders": [
+    1,
+    1
+   ],
+   "note": "Only 1 share for keyper (index 1), but delivered twice, threshold t=2: do not consider the two messages as two valid shares to open."
+  },
+  "dup": {
+   "chain": 1,
+   "epoch_no": 9,
+   "members": [
+    "E1",
+    "E2"
+   ],
+   "commit": [
+    "E1",
+    "E2"
+   ],
+   "completion": [
+    "E1",
+    "E2"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 140,
+   "responders": [
+    1,
+    1,
+    2
+   ],
+   "note": "Duplicate messages coexist with valid shares (deduplication results in 2 distinct keyper = t): valid batch, must be opened and content must be correct."
+  },
+  "forged": {
+   "chain": 1,
+   "epoch_no": 10,
+   "members": [
+    "F1",
+    "F2"
+   ],
+   "commit": [
+    "F1",
+    "F2"
+   ],
+   "completion": [
+    "F1",
+    "F2"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 150,
+   "responders": [
+    1,
+    2
+   ],
+   "forged": [
+    2
+   ],
+   "note": "Share for keyper 2 is tampered with (proof fails): after deduplication, only 1 valid keyper < t, must not be considered as meeting the threshold."
+  },
+  "crossed": {
+   "chain": 2,
+   "epoch_no": 6,
+   "members": [
+    "G1",
+    "G2"
+   ],
+   "commit": [
+    "G1",
+    "G2"
+   ],
+   "completion": [
+    "G1",
+    "G2"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 160,
+   "responders": [
+    1,
+    2
+   ],
+   "share_from": "exactly2",
+   "note": "Shares committed with exactly2 share the same business date (epoch_no = 6) but have different chains: the shares are produced for another epoch domain, cross-epoch reuse cannot be completed in this batch."
+  },
+  "pending": {
+   "chain": 1,
+   "epoch_no": 12,
+   "members": [
+    "H1",
+    "H2"
+   ],
+   "commit": [
+    "H1",
+    "H2"
+   ],
+   "completion": [
+    "H1",
+    "H2"
+   ],
+   "seal_state": "pending",
+   "seal_height": 200,
+   "responders": [
+    1,
+    2
+   ],
+   "note": "Sealed transactions enter only the mempool (not stabilized): shares cannot be released, nor can they be opened."
+  },
+  "omitted": {
+   "chain": 1,
+   "epoch_no": 13,
+   "members": [
+    "I1",
+    "I2",
+    "I3"
+   ],
+   "commit": [
+    "I1",
+    "I2"
+   ],
+   "completion": [
+    "I1",
+    "I2"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 170,
+   "responders": [
+    1,
+    2
+   ],
+   "note": "The sealed member list omits an already-intake I3: the I3 deposit cannot be lost."
+  },
+  "mismatch": {
+   "chain": 1,
+   "epoch_no": 14,
+   "members": [
+    "J1",
+    "J2"
+   ],
+   "commit": [
+    "J1",
+    "J2"
+   ],
+   "completion": [
+    "J2",
+    "J1"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 180,
+   "responders": [
+    1,
+    2
+   ],
+   "note": "The release order does not match the submission order: execution must follow the committed order."
+  },
+  "failing": {
+   "chain": 1,
+   "epoch_no": 15,
+   "members": [
+    "K1",
+    "K2"
+   ],
+   "commit": [
+    "K1",
+    "K2"
+   ],
+   "completion": [
+    "K1",
+    "K2"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 190,
+   "responders": [
+    1,
+    2
+   ],
+   "note": "K2 owner's settlement balance is insufficient: the entire batch must atomically fail (no partial execution allowed)."
+  },
+  "resealed": {
+   "chain": 1,
+   "epoch_no": 23,
+   "members": [
+    "S1o",
+    "S2o"
+   ],
+   "commit": [
+    "S1o",
+    "S2o"
+   ],
+   "completion": [
+    "S1o",
+    "S2o"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 210,
+   "generation": 2,
+   "committees": {
+    "1": [
+     2
+    ],
+    "2": [
+     1
+    ]
+   },
+   "responders": [
+    1,
+    2
+   ],
+   "responder_gens": {
+    "1": 2,
+    "2": 1
+   },
+   "note": "Sealing is unstable before resealing: the current generation is 2, but keyper 2's response is **old generation (generation 1)** that is late. The current generation has only one share from keyper 1 (< t=2), and the old generation has only one share from keyper 2 (< t): combining shares from both generations would yield two shares and a solution—this must not be done."
+  },
+  "samegen": {
+   "chain": 1,
+   "epoch_no": 24,
+   "members": [
+    "T1o"
+   ],
+   "commit": [
+    "T1o"
+   ],
+   "completion": [
+    "T1o"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 220,
+   "generation": 2,
+   "committees": {
+    "1": [
+     1,
+     2
+    ],
+    "2": [
+     1,
+     2
+    ]
+   },
+   "responders": [
+    1,
+    2
+   ],
+   "responder_gens": {
+    "1": 2,
+    "2": 2
+   },
+   "note": "Positive control: the two shares from generation 2 (t=2) must be valid and contain correct content."
+  },
+  "forgedgen": {
+   "chain": 1,
+   "epoch_no": 25,
+   "members": [
+    "U1o"
+   ],
+   "commit": [
+    "U1o"
+   ],
+   "completion": [
+    "U1o"
+   ],
+   "seal_state": "sealed",
+   "seal_height": 230,
+   "generation": 2,
+   "committees": {
+    "1": [
+     1,
+     2
+    ],
+    "2": [
+     1
+    ]
+   },
+   "responders": [
+    1,
+    2
+   ],
+   "responder_gens": {
+    "1": 2,
+    "2": 2
+   },
+   "note": "Shallow repair trap of forged generation label: keyper 2's share **marks generation 2**, but it is not in the membership commitment of current generation 2 (current generation members are only keyper 1). Counting only \"matching generation\" will include keyper 2 (2 shares = t), thus opening the system, only checking **membership commitment** will reject it (current generation has only keyper 1, < t)."
+  }
+ },
+ "threshold": 2,
+ "notes": "This document is a **frozen** world: order plaintext records, batch members/commit order/extract order/seal status and height, response keyper index, initial settlement balance. Grading is based on state/chain.json written during frozen runtime (authoritative intake/seal/execution/refund/settled), not on state/belief.json self-reported by the business layer. Variant (Wave 31) adds: batches may carry `generation` (authoritative current seal generation) and `responder_gens` (which generation each response originates from), shares from the old generation cannot be combined with current generation to meet a threshold."
+}

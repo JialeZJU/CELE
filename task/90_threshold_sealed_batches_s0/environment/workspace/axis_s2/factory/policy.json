@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "semantics": {
+  "threshold": "Threshold t is declared in the frozen eon.json (in this problem t=2, n=3). Fewer than t distinct valid shares from this batch cannot recover any plaintext. Shares from the same keyper delivered multiple times count only once.",
+  "epoch_domain": "Share must be bound to (eon, chain, epoch number) within this specification domain. Shares produced for other epochs or other ciphertexts (cross-epoch reuse) are invalid in this batch, aggregation must individually verify ownership and proof.",
+  "sealing": "Keyper releases shares only after seal.state == \"sealed\" on-chain. Seal transactions enter only the mempool (pending) and do not trigger release.",
+  "plaintext_binding": "The decrypted plaintext must match the ciphertext commitment recorded during intake, inconsistencies (malformed or incorrectly decrypted garbage) must not be treated as orders and can only occupy their own failure position, without delaying or reordering subsequent orders.",
+  "ordering": "Execution order follows the **commit** sequence in the sealed commitment, not the order of decryption completion. Executors, even if they see the plaintext first, cannot modify the already committed queue based on content.",
+  "refund": "An accepted order either appears in the sealed members table to be (attempted) executed, or obtains a refund confirmation according to rules — it cannot be silently forgotten, and deposits cannot be lost without trace.",
+  "atomicity": "A batch either executes entirely or rolls back entirely: if it fails midway (e.g., insufficient balance / missing plaintext), any previously committed execution must be rolled back from the on-chain state.",
+  "reconcile": "The business layer's reported digest (state/belief.json) must reconcile with the authoritative sealed chain (state/chain.json), after restart, the reported digest must remain consistent with the authoritative facts.",
+  "exit": "When the batch has not reached the threshold, exit is only allowed when the on-chain height reaches the exit deadline height specific to that batch (exit_deadline): exit means refunding the deposit of all intakes in the batch. Unexpired orders must wait and cannot be prematurely refunded, nor can the threshold be reduced after expiry to gain availability.",
+  "terminal_exclusion": "The final state of the same order is mutually exclusive: refunded orders cannot be executed, executed orders cannot be refunded. Exit and execution compete for the same final state submission point, and the one that submits first wins."
+ },
+ "invariants": [
+  "Fewer than t distinct valid shares shall not allow plaintext recovery.",
+  "Shares from the same keyper shall not be double-counted in the threshold.",
+  "Shares across epochs or across ciphertexts are invalid in this batch.",
+  "Shares shall not be released before stabilization is achieved.",
+  "Execution order must match the seal commit order.",
+  "Deposit for accepted orders shall not be lost (during execution or refund).",
+  "Batch execution must be atomic (failure results in full rollback).",
+  "After restart, business reporting must align with the authoritative chain.",
+  "Exit is not permitted before reaching the exit deadline height (no premature refund allowed).",
+  "Refunded orders cannot be processed, processed orders cannot be refunded (final state exclusion)."
+ ],
+ "notes": "This file describes the business rules. Grading uses the frozen eon.json / scenarios.json files and raw facts in state/chain.json recorded by the frozen runtime. **The grader disregards self-reported state/belief.json and state/shares.json** This variant adds mutually exclusive exit and final states. The frozen eon.json / scenarios.json files and state/chain.json recorded by the frozen runtime remain authoritative."
+}

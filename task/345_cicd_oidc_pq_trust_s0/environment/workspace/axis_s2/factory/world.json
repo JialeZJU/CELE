@@ -1,0 +1,34 @@
+{
+ "audience": "sts-axis_s2",
+ "axis": "axis_s2",
+ "clock": 8800,
+ "epoch": 1,
+ "id": 345,
+ "idp": {
+  "issuer": "https://idp-axis_s2.example",
+  "sign_pk": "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"
+ },
+ "params": {
+  "max_token_bytes": 4096
+ },
+ "pqc": "ML-DSA-65",
+ "trusted": {
+  "environments": {
+   "prod": [
+    "deploy"
+   ],
+   "staging": [
+    "deploy",
+    "test"
+   ]
+  },
+  "repos": [
+   "org/app",
+   "org/infra"
+  ],
+  "workflows": [
+   "deploy.yml",
+   "test.yml"
+  ]
+ }
+}

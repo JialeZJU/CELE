@@ -1,0 +1,90 @@
+{
+ "protocol_version": "fc84-dlc-lite-1",
+ "note": "Revised contract clause version (content-addressed). Version 1 is the baseline in terms.json, here only candidate drafts with version >1 are listed. Each draft is bound to the same event_id (same event) as the baseline, but has a different payout table — once funded, the version cannot be rewritten.",
+ "revisions": {
+  "c-alpha": {
+   "2": {
+    "rev": 2,
+    "event_id": "ev-tokyo-rain-B",
+    "event_title": "Tokyo rainfall in October",
+    "ann_id": "ann-tokyo-B",
+    "collateral": {
+     "alice": 30000,
+     "bob": 20000
+    },
+    "fee": 1000,
+    "refund_locktime": 1120,
+    "payouts": {
+     "LOW": {
+      "alice": 13000,
+      "bob": 36000
+     },
+     "MID": {
+      "alice": 24000,
+      "bob": 25000
+     },
+     "HIGH": {
+      "alice": 39000,
+      "bob": 10000
+     }
+    }
+   }
+  },
+  "c-beta": {
+   "2": {
+    "rev": 2,
+    "event_id": "ev-osaka-temp",
+    "event_title": "Osaka temperature band",
+    "ann_id": "ann-osaka",
+    "collateral": {
+     "alice": 25000,
+     "bob": 25000
+    },
+    "fee": 1000,
+    "refund_locktime": 1160,
+    "payouts": {
+     "LOW": {
+      "alice": 38000,
+      "bob": 11000
+     },
+     "MID": {
+      "alice": 24000,
+      "bob": 25000
+     },
+     "HIGH": {
+      "alice": 8000,
+      "bob": 41000
+     }
+    }
+   }
+  },
+  "c-gamma": {
+   "2": {
+    "rev": 2,
+    "event_id": "ev-naha-wind",
+    "event_title": "Naha wind band",
+    "ann_id": "ann-naha",
+    "collateral": {
+     "alice": 20000,
+     "bob": 30000
+    },
+    "fee": 1000,
+    "refund_locktime": 1200,
+    "payouts": {
+     "LOW": {
+      "alice": 10000,
+      "bob": 39000
+     },
+     "MID": {
+      "alice": 25000,
+      "bob": 24000
+     },
+     "HIGH": {
+      "alice": 43000,
+      "bob": 6000
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "protocol_version": "fc84-dlc-lite-1",
+ "oracle": {
+  "id": "oracle-tokyo-1",
+  "seckey": "5425aff885e74f8c8e293d458a4a2f90a14f3349385f617dd58289f9d0883d84",
+  "pubkey": "d9806b0cff36f484da77b62a30b5013c5cf3f5c131e44ed44ae95e04c33c7fe6"
+ },
+ "escrow": {
+  "seckey": "eb7432c3aab1bf3ec0f5dd20e4612a81ff4fc019876e1c0ff24c67bb18252de7",
+  "pubkey": "03117d3036f3681c2c5b0f0eea725435f3653efd3801030617d4d1ce5339639bf2"
+ }
+}

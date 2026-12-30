@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "frontiercrypto/90-threshold-sealed-batches"
+version = "2.0.0"
+description = "Sealing, Ordered Execution, and Refunds for Threshold-Encrypted Batches"
+
+[metadata]
+metric = "task_pass_rate"
+source_id = "90"
+source_project = "90_threshold_sealed_batches_s0"
+base_image = "fc64/90_threshold_sealed_batches:v1"
+category = "Cryptography"
+tags = ["frontiercrypto", "threshold-sealed-batches", "rollout"]
+
+[agent]
+timeout_sec = 28800
+
+[environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[verifier]
+timeout_sec = 29700
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && tar -C /work -cf /logs/artifacts/workspace.tar ."
+timeout_sec = 900

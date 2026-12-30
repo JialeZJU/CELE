@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Certificate signatures, principals, and validity periods",
+      "events": 5,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "8c72c956dc0837d7e9a6cc11d658f4e4998853f2f14b0c2a24e9d9c47f8bf18d",
+      "source_scenarios": [
+        "normal_single",
+        "neg_replay"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Certificate signatures, principals, and validity periods",
+      "events": 5,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "debb3ad293416432776d940f3e073efed86c345b71f99880ca496b6aab5100d4",
+      "source_scenarios": [
+        "neg_replay",
+        "neg_host_key"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Certificate signatures, principals, and validity periods",
+      "events": 6,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "ad43d1b0b51e3d365532163639a85d013f2a2279416d35ea7cbb443cc08bd49a",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Certificate signatures, principals, and validity periods",
+      "events": 12,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "ea320c6cfd3d66793bf877556fe3c08a1c130c6a6a1e18ef4837643cdc8bed09",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Critical option enforcement and host key rotation",
+      "events": 3,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "ecfcc1143c72004a45df7e31a357f8062401ab8a42b9a8f528504fbebbd0e215",
+      "source_scenarios": [
+        "normal_single",
+        "neg_not_yet_valid"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Critical option enforcement and host key rotation",
+      "events": 3,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "b55009349b39f02bb7a5cd103a5b03879116283d0f7c1277efa9eeb5046e82b2",
+      "source_scenarios": [
+        "neg_not_yet_valid",
+        "neg_force_command"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "ssh_pq_certificates",
+  "task_id": 329
+}

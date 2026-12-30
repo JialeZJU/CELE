@@ -1,0 +1,49 @@
+{
+  "objects": {
+    "$": [
+      "scenario",
+      "committed_index",
+      "next_index",
+      "state_digest",
+      "state"
+    ],
+    "$.state": [
+      "recipient",
+      "sender",
+      "mode",
+      "info",
+      "psk_id",
+      "generation",
+      "current_key",
+      "keys",
+      "contexts",
+      "rejected",
+      "applied"
+    ],
+    "$.state.contexts.*": [
+      "key_id",
+      "generation",
+      "mode",
+      "info",
+      "exporter_context",
+      "export_seq",
+      "recv_seq",
+      "exports",
+      "seals"
+    ],
+    "$.state.contexts.*.exports.[]": [
+      "seq",
+      "label",
+      "length",
+      "value_digest"
+    ],
+    "$.state.contexts.*.seals.[]": [
+      "seq",
+      "plaintext_digest"
+    ]
+  },
+  "state_types": {
+    "rejected": "array"
+  },
+  "hint": "Store the top-level mode separately from contexts.*.mode. Each context has separate exports and seals arrays."
+}

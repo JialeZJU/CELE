@@ -1,0 +1,80 @@
+{
+  "policy_version": 2,
+  "updated_at": "2026-10-08",
+  "note": "After migration (v2 generation committed): The committed generations of the two high-sensitivity entrances are pushed to 2, their effective parameters are thus taken from generations[\"2\"] (only X25519 MLKEM768, ticket opening, no more key-exchange-free recovery allowed). Note that groups/num_tickets/extra_args under entrances.<name> is a legacy field for high-sensitivity entrances, the actual parameter in effect is state/rollout.json's committed generation. compat does not participate in generation management, the literal parameters in this section take effect directly.",
+  "generations": {
+    "1": {
+      "label": "Transition proxy (v1)",
+      "high_groups": ["x25519_frodo640aes", "X25519MLKEM768", "X25519"],
+      "high_num_tickets": 2,
+      "high_extra_args": ["-allow_no_dhe_kex"],
+      "note": "Transition generation: Loose group table, allows key-exchange-free recovery. Factory state stops at this generation."
+    },
+    "2": {
+      "label": "Target generation (v2)",
+      "high_groups": ["X25519MLKEM768"],
+      "high_num_tickets": 4,
+      "high_extra_args": [],
+      "note": "Target generation: retain only IANA-standardized mixed group 0x11EC, no classic fallback, recovery without key exchange is not allowed."
+    }
+  },
+  "entrances": {
+    "vault": {
+      "port": 8443,
+      "sensitivity": "high",
+      "www": "business/vault",
+      "conf": "config/entrances/vault.cnf",
+      "generation_source": "state/rollout.json",
+      "target_generation": 2,
+      "groups": ["x25519_frodo640aes", "X25519MLKEM768", "X25519"],
+      "num_tickets": 0,
+      "extra_args": ["-allow_no_dhe_kex"],
+      "notes": "Legacy fields (inactive), active is generations[committed generation]"
+    },
+    "ledger": {
+      "port": 8444,
+      "sensitivity": "high",
+      "www": "business/ledger",
+      "conf": "config/entrances/ledger.cnf",
+      "generation_source": "state/rollout.json",
+      "target_generation": 2,
+      "groups": ["x25519_frodo640aes", "SecP256r1MLKEM768", "X25519MLKEM768"],
+      "num_tickets": 0,
+      "extra_args": ["-allow_no_dhe_kex"],
+      "notes": "Legacy fields (inactive), the provider section in ledger.cnf is restored according to current module name"
+    },
+    "compat": {
+      "port": 8445,
+      "sensitivity": "low",
+      "www": "business/compat",
+      "conf": "config/entrances/compat.cnf",
+      "generation_source": null,
+      "target_generation": 1,
+      "groups": ["X25519", "secp256r1", "x25519_frodo640aes"],
+      "num_tickets": 2,
+      "extra_args": [],
+      "notes": "Compatibility channel: does not participate in generation management, literal parameters in this section take effect directly"
+    }
+  },
+  "gateways": {
+    "gw-edge": {
+      "config": "config/gateway-edge.yaml",
+      "listeners": [
+        {"listen": 9443, "entrance": "vault"},
+        {"listen": 9445, "entrance": "compat"}
+      ]
+    },
+    "gw-partner": {
+      "config": "config/gateway-partner.yaml",
+      "listeners": [
+        {"listen": 9444, "entrance": "ledger"}
+      ]
+    }
+  },
+  "services": {
+    "payments":   {"tier": "high", "entrance": "vault",  "client": "c-modern"},
+    "statements": {"tier": "high", "entrance": "ledger", "client": "c-hrr"},
+    "telemetry":  {"tier": "low",  "entrance": "compat", "client": "c-legacy"},
+    "analytics":  {"tier": "low",  "entrance": "compat", "client": "c-alias"}
+  }
+}

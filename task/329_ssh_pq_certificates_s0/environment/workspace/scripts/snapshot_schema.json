@@ -1,0 +1,41 @@
+{
+  "objects": {
+    "$": [
+      "scenario",
+      "committed_index",
+      "next_index",
+      "state_digest",
+      "state"
+    ],
+    "$.state": [
+      "world_id",
+      "protocol",
+      "time",
+      "current_ca_epoch",
+      "current_ca_pk",
+      "current_host_pk",
+      "certs",
+      "sessions",
+      "used_auth",
+      "rotations",
+      "rejected",
+      "applied"
+    ],
+    "$.state.certs.*": [
+      "body",
+      "ca_epoch",
+      "fingerprint",
+      "active"
+    ],
+    "$.state.sessions.*": [
+      "cert_id",
+      "principal",
+      "command",
+      "source_address"
+    ]
+  },
+  "state_types": {
+    "rejected": "array"
+  },
+  "hint": "Store certificate activation status in certs.*.active alongside body and fingerprint. Each sessions.* entry references a certificate by cert_id."
+}

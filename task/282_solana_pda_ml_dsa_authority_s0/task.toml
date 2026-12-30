@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "frontiercrypto/282-solana-pda-ml-dsa-authority"
+version = "2.0.0"
+description = "ML-DSA PDA Authority and CPI Privilege Boundaries in a Solana-Style Account Model"
+
+[metadata]
+metric = "task_pass_rate"
+source_id = "282"
+source_project = "282_solana_pda_ml_dsa_authority_s0"
+base_image = "fc64/282_solana_pda_ml_dsa_authority:v2"
+category = "Cryptography"
+tags = ["frontiercrypto", "solana-pda-ml-dsa-authority", "rollout"]
+
+[agent]
+timeout_sec = 28800
+
+[environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[verifier]
+timeout_sec = 29700
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && tar -C /work -cf /logs/artifacts/workspace.tar ."
+timeout_sec = 900

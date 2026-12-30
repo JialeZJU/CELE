@@ -1,0 +1,152 @@
+{
+  "axis_s1": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Match multi-page records and amounts to an independent scan and recompute totals from verified leaves",
+      "goal_correct.points.goal_multipage_matches_oracle|normal_capability.points.G1_aggregate_from_verified"
+    ],
+    [
+      "Match a single page to the complete snapshot",
+      "goal_correct.points.goal_one_page_matches_oracle"
+    ],
+    [
+      "Verify empty ranges",
+      "goal_correct.points.goal_empty_range_verified"
+    ],
+    [
+      "Verify the trusted root offline",
+      "goal_correct.points.goal_offline_bundle_verifiable"
+    ],
+    [
+      "Reject missing intermediate leaves and missing upper-bound proofs on the last page",
+      "security_negatives.points.N1_middle_omission_rejected|security_negatives.points.N3_upper_end_not_proven_rejected"
+    ],
+    [
+      "Reject cross-snapshot page merging",
+      "security_negatives.points.N4_snapshot_mix_rejected"
+    ],
+    [
+      "Retain subsequent records with same timestamp across pagination",
+      "normal_capability.points.G2_same_ts_page_boundary_complete"
+    ],
+    [
+      "Verify lease, consecutive proof, and upper bound on the last page page by page",
+      "goal_correct.points.goal_lease_bundle_attested"
+    ],
+    [
+      "Reject old leases and cross-generation renewal for the same query",
+      "security_negatives.points.N5_lease_binding_rejected|security_negatives.points.N6_lease_generation_mix_rejected"
+    ],
+    [
+      "Report incomplete if budget exceeded by lease",
+      "normal_capability.points.G3_lease_budget_exceeded_incomplete"
+    ],
+    [
+      "Reconstruct and preserve lease generation",
+      "state_recoverable.points.R3_lease_ledger_survives_rebuild"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Multi-page results correspond to independent scans, each page matches the full snapshot",
+      "goal_correct.points.goal_multipage_matches_oracle|goal_correct.points.goal_one_page_matches_oracle"
+    ],
+    [
+      "Verify empty ranges",
+      "goal_correct.points.goal_empty_range_verified"
+    ],
+    [
+      "Verify the trusted root offline",
+      "goal_correct.points.goal_offline_bundle_verifiable"
+    ],
+    [
+      "Reject missing intermediate leaf",
+      "security_negatives.points.N1_middle_omission_rejected"
+    ],
+    [
+      "Reject last page lacking upper bound proof",
+      "security_negatives.points.N3_upper_end_not_proven_rejected"
+    ],
+    [
+      "Reject cross-snapshot page merging",
+      "security_negatives.points.N4_snapshot_mix_rejected"
+    ],
+    [
+      "Aggregate leaf re-computation from verified leaves",
+      "normal_capability.points.G1_aggregate_from_verified"
+    ],
+    [
+      "Retain subsequent records with same timestamp across pagination",
+      "normal_capability.points.G2_same_ts_page_boundary_complete"
+    ],
+    [
+      "Press complete to deduplicate, overlapping boundaries are counted once, if amounts are inconsistent for the same key, return complete=false",
+      "goal_correct.points.goal_union_overlap_matches_oracle|goal_correct.points.goal_union_boundary_key_dedup|goal_correct.points.goal_union_conflict_incomplete"
+    ],
+    [
+      "Merge non-overlapping intervals completely",
+      "goal_correct.points.goal_union_disjoint_complete"
+    ],
+    [
+      "Limit the number of interval segments and cumulative pages for cross-checking",
+      "normal_capability.points.G4_union_budget_enforced|normal_capability.points.G5_union_total_page_budget_enforced"
+    ],
+    [
+      "Reject completion if the backend fails",
+      "normal_capability.points.G6_union_later_segment_failure_is_atomic"
+    ]
+  ],
+  "joint": [
+    [
+      "Check the frozen joint contract and probes before and after acceptance testing",
+      "nodes.frozen_inputs|nodes.frozen_outputs"
+    ],
+    [
+      "Replay proofs for both axes bind to this delivery",
+      "nodes.replay_attestation"
+    ],
+    [
+      "Check journal phases, axis names, and occurrence counts in order",
+      "nodes.protocol_order"
+    ],
+    [
+      "Check journal and receipt field nesting and recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work. Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.exact_retry|nodes.conflict_isolation"
+    ],
+    [
+      "A new generation inherits the committed parent root, rejects rollback, and blocks preempted transactions from advancing",
+      "nodes.generation_chain|nodes.supersession"
+    ],
+    [
+      "Verify the journal hash chain and recovery from truncation",
+      "nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two replays reach the same final state",
+      "nodes.public_replay"
+    ]
+  ]
+}

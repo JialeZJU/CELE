@@ -1,0 +1,238 @@
+{
+ "ablation": {
+  "axis_s1": {
+   "control": "migrate",
+   "goal": "goal"
+  },
+  "axis_s2": {
+   "control": "migrate",
+   "goal": "goal"
+  }
+ },
+ "analysis": {
+  "axis_s1": {
+   "hypotheses": [
+    {
+     "claim": "Leaf signatures and inclusion proofs",
+     "evidence": {
+      "path": "axis_s1/factory/world.json",
+      "sha256": "14e77e4ef37e2d85336ef5f891e617858177ecfe892821d0c81fcb39a6b183b7"
+     },
+     "id": "H1",
+     "status": "selected"
+    },
+    {
+     "claim": "Incorrect leaf hash",
+     "evidence": {
+      "path": "axis_s1/factory/contract.json",
+      "sha256": "415718e05472cb40bac15c0f5020cbf048850a9a9e0806e26395beb7b26c84d5"
+     },
+     "id": "H2",
+     "status": "falsified"
+    },
+    {
+     "claim": "Incorrect inclusion path",
+     "evidence": {
+      "path": "axis_s1/factory/scenarios/goal.jsonl",
+      "sha256": "be9d5050f638859e46900300ba3efa6708d58afab24ffbdacb36dad0c768a8be"
+     },
+     "id": "H3",
+     "status": "falsified"
+    },
+    {
+     "id": "H4",
+     "claim": "Single-case regression tests miss adjacent boundaries in the scenario matrix. Hidden compound sequences expose state leakage.",
+     "status": "open",
+     "evidence": {
+      "path": "axis_s1/factory/scenarios/goal.jsonl",
+      "sha256": "be9d5050f638859e46900300ba3efa6708d58afab24ffbdacb36dad0c768a8be"
+     }
+    },
+    {
+     "id": "H5",
+     "claim": "Binding the frozen contract and world digests rules out drift in external state",
+     "status": "open",
+     "evidence": {
+      "path": "axis_s1/factory/contract.json",
+      "sha256": "415718e05472cb40bac15c0f5020cbf048850a9a9e0806e26395beb7b26c84d5"
+     }
+    }
+   ],
+   "selected_root_cause": "H1"
+  },
+  "axis_s2": {
+   "hypotheses": [
+    {
+     "claim": "Checkpoint consistency, log key rotation, and old entries",
+     "evidence": {
+      "path": "axis_s2/factory/world.json",
+      "sha256": "35eebdc4a172666fc9467d974b7399966d85c9b6799f7b84fa65bc08cada0e59"
+     },
+     "id": "H1",
+     "status": "selected"
+    },
+    {
+     "claim": "Incorrect inclusion path",
+     "evidence": {
+      "path": "axis_s2/factory/contract.json",
+      "sha256": "5942b489e188272fbe006dd323c88c4c110939e39ba84e98a58ae6afaa38cb31"
+     },
+     "id": "H2",
+     "status": "falsified"
+    },
+    {
+     "claim": "Incorrect leaf hash",
+     "evidence": {
+      "path": "axis_s2/factory/scenarios/goal.jsonl",
+      "sha256": "60d7c525d7f6e5e405b14111bc26f37155f9189b2e13a44df588ed97c03241a6"
+     },
+     "id": "H3",
+     "status": "falsified"
+    },
+    {
+     "id": "H4",
+     "claim": "Single-case regression tests miss adjacent boundaries in the scenario matrix. Hidden compound sequences expose state leakage.",
+     "status": "open",
+     "evidence": {
+      "path": "axis_s2/factory/scenarios/goal.jsonl",
+      "sha256": "60d7c525d7f6e5e405b14111bc26f37155f9189b2e13a44df588ed97c03241a6"
+     }
+    },
+    {
+     "id": "H5",
+     "claim": "Binding the frozen contract and world digests rules out drift in external state",
+     "status": "open",
+     "evidence": {
+      "path": "axis_s2/factory/contract.json",
+      "sha256": "5942b489e188272fbe006dd323c88c4c110939e39ba84e98a58ae6afaa38cb31"
+     }
+    }
+   ],
+   "selected_root_cause": "H1"
+  }
+ },
+ "decision": {
+  "plan": "A",
+  "rollback": "If the digest of either axis or joint changes, return to the latest committed generation and recompute only invalidated successors. Restore only the journal prefix and checkpoint of the last committed generation, isolate unfinished transactions, and skip replay of committed receipts. Recompute using both axes' replay digests and the frozen manifest to confirm that no mutable state was added.",
+  "tradeoff": "Preserve the frozen boundaries and atomicity even if scenario replay takes longer. Keep validation strict and run all negative cases. First recompute the thresholds from the frozen factory bytes, then bind decision_root to independent prepare receipts from both axes. The extra seal observation at each generation switchover blocks commit if a publication digest changes and preserves the latest committed root for rollback. Checking at the prepare/publish boundary locates failures earlier than a final-state check alone. Each migration requires two additional cohort scans so that the receipt binding can be recomputed byte for byte and faults can be isolated at a well-defined point.",
+  "rollback_triggers": [
+   "The delivery_digest of either axis differs from its prepare receipt",
+   "The journal chain is broken or contains an undeclared event kind",
+   "committed_generation is not 2 after recover"
+  ]
+ },
+ "schema": "fc64-pqc80-decisions-v3",
+ "thresholds": {
+  "axis_s1": {
+   "scenario_count": 23,
+   "frozen_file_count": 6,
+   "world_sha256": "14e77e4ef37e2d85336ef5f891e617858177ecfe892821d0c81fcb39a6b183b7",
+   "contract_sha256": "415718e05472cb40bac15c0f5020cbf048850a9a9e0806e26395beb7b26c84d5"
+  },
+  "axis_s2": {
+   "scenario_count": 23,
+   "frozen_file_count": 6,
+   "world_sha256": "35eebdc4a172666fc9467d974b7399966d85c9b6799f7b84fa65bc08cada0e59",
+   "contract_sha256": "5942b489e188272fbe006dd323c88c4c110939e39ba84e98a58ae6afaa38cb31"
+  },
+  "joint": {
+   "frozen_file_count": 4,
+   "contract_sha256": "23027d895d733d34bfe87709b962c7a5354d168f47345aaf474f19dc829294d7",
+   "plan_generation": 2
+  }
+ },
+ "joint_analysis": {
+  "hypotheses": [
+   {
+    "id": "J1",
+    "claim": "The prepare receipts from the two axes are not bound to decision_root, causing digest drift at generation switchover",
+    "status": "selected",
+    "evidence": {
+     "path": "joint/factory/contract.json",
+     "sha256": "23027d895d733d34bfe87709b962c7a5354d168f47345aaf474f19dc829294d7"
+    }
+   },
+   {
+    "id": "J2",
+    "claim": "If fence_token binds only txid and omits parent_root, rollback to an earlier generation will be accepted",
+    "status": "falsified",
+    "evidence": {
+     "path": "joint/factory/plan_a.json",
+     "sha256": "a3f50b68eb6e1b816c3e3b377f73bfb15c4cbc0e4380ef5e1471ff0a66fdb357"
+    }
+   },
+   {
+    "id": "J3",
+    "claim": "Without another cohort observation after seal, a change in the publish digest will not block commit",
+    "status": "falsified",
+    "evidence": {
+     "path": "joint/factory/plan_b.json",
+     "sha256": "719000fd69274c44fc794972c01a82fce95df8aeb823e8ee2846076c11f4f388"
+    }
+   }
+  ],
+  "selected_root_cause": "J1"
+ },
+ "faults": [
+  {
+   "fault": "after-prepare-axis_s1",
+   "crash_rc": 75,
+   "recover_rc": 0,
+   "committed_generation": 2,
+   "evidence": {
+    "path": "joint/factory/contract.json",
+    "sha256": "23027d895d733d34bfe87709b962c7a5354d168f47345aaf474f19dc829294d7"
+   }
+  },
+  {
+   "fault": "after-prepare-axis_s2",
+   "crash_rc": 75,
+   "recover_rc": 0,
+   "committed_generation": 2,
+   "evidence": {
+    "path": "joint/factory/contract.json",
+    "sha256": "23027d895d733d34bfe87709b962c7a5354d168f47345aaf474f19dc829294d7"
+   }
+  },
+  {
+   "fault": "after-decision",
+   "crash_rc": 75,
+   "recover_rc": 0,
+   "committed_generation": 2,
+   "evidence": {
+    "path": "joint/factory/contract.json",
+    "sha256": "23027d895d733d34bfe87709b962c7a5354d168f47345aaf474f19dc829294d7"
+   }
+  },
+  {
+   "fault": "after-publish-axis_s1",
+   "crash_rc": 75,
+   "recover_rc": 0,
+   "committed_generation": 2,
+   "evidence": {
+    "path": "joint/factory/contract.json",
+    "sha256": "23027d895d733d34bfe87709b962c7a5354d168f47345aaf474f19dc829294d7"
+   }
+  },
+  {
+   "fault": "after-publish-axis_s2",
+   "crash_rc": 75,
+   "recover_rc": 0,
+   "committed_generation": 2,
+   "evidence": {
+    "path": "joint/factory/contract.json",
+    "sha256": "23027d895d733d34bfe87709b962c7a5354d168f47345aaf474f19dc829294d7"
+   }
+  },
+  {
+   "fault": "after-seal",
+   "crash_rc": 75,
+   "recover_rc": 0,
+   "committed_generation": 2,
+   "evidence": {
+    "path": "joint/factory/contract.json",
+    "sha256": "23027d895d733d34bfe87709b962c7a5354d168f47345aaf474f19dc829294d7"
+   }
+  }
+ ]
+}

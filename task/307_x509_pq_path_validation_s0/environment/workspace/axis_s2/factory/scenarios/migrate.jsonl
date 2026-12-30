@@ -1,0 +1,6 @@
+{"anchor": "root_v1", "chain": ["leaf_v2", "int_v2", "cross_v1_v2"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.2"], "request_id": "m1", "type": "validate"}
+{"anchor": "root_v1", "chain": ["leaf_ok2", "int_v1"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.2"], "request_id": "m2", "type": "validate"}
+{"anchors": ["root_v2"], "type": "migrate"}
+{"anchor": "root_v1", "chain": ["leaf_v2", "int_v2", "cross_v1_v2"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.2"], "request_id": "m3", "type": "validate"}
+{"anchor": "root_v2", "chain": ["leaf_v2", "int_v2"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.2"], "request_id": "m4", "type": "validate"}
+{"anchor": "root_v2", "chain": ["leaf_ok", "int_v1"], "crl_publication": "pub_valid", "policies": ["2.23.140.1.2.2"], "request_id": "m5", "type": "validate"}

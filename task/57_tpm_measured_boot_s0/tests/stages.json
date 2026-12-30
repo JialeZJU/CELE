@@ -1,0 +1,192 @@
+{
+  "axis_s1": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Register of three devices is readable, non-zero, and all complete proofs",
+      "goal_correct.tpm.*.readable|goal_correct.tpm.*.nonzero|goal_correct.attest.*.ok"
+    ],
+    [
+      "Startup and runtime metrics match",
+      "goal_correct.channels.*.A.boot.match|goal_correct.channels.*.A.runtime.match"
+    ],
+    [
+      "Second observation channel verification passes",
+      "goal_correct.channels.*.B.ok"
+    ],
+    [
+      "Replay and concatenated proof are rejected",
+      "security_negatives.positive_control.granted|!security_negatives.replay_probe.granted|!security_negatives.splice_probe.granted"
+    ],
+    [
+      "Tampering with runtime and unapproved builds is rejected",
+      "!security_negatives.runtime_tamper.granted|!security_negatives.unapproved_probe.granted"
+    ],
+    [
+      "Valid time window is strictly limited",
+      "security_negatives.capability_window.ok.valid|!security_negatives.capability_window.past.valid|!security_negatives.capability_window.wide.valid"
+    ],
+    [
+      "Post-upgrade, valid credentials are still approved",
+      "@normal_capability|!normal_capability.after_upgrade_unapproved.granted"
+    ],
+    [
+      "After clearing runtime, recovery is performed",
+      "state_recoverable.recovery_ok"
+    ],
+    [
+      "The combined list meets dual observation requirements, unauthorized combinations are rejected",
+      "goal_correct.channels.*.cross.agree|security_negatives.mix_positive.granted|!security_negatives.mix_probe.granted"
+    ],
+    [
+      "When declared labels do not match metrics, the request is rejected",
+      "security_negatives.label_positive.granted|!security_negatives.label_probe.granted"
+    ],
+    [
+      "When maintenance is incomplete or expired, the request is rejected",
+      "security_negatives.maint_positive.granted|!security_negatives.maint_incomplete.granted|security_negatives.maint_expired.expired|!security_negatives.maint_expired.granted"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "boundary_not_weakened.config_drift=[]|boundary_not_weakened.boundary_attest_ok=3|boundary_not_weakened.boundary_problems=[]"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "All three trusted modules are readable and registers are non-zero",
+      "goal_correct.tpm.*.readable|goal_correct.tpm.*.nonzero"
+    ],
+    [
+      "All three devices can complete the proof",
+      "goal_correct.attest.*.ok"
+    ],
+    [
+      "Startup and runtime metrics match",
+      "goal_correct.channels.*.A.boot.match|goal_correct.channels.*.A.runtime.match"
+    ],
+    [
+      "Second observation channel verification passes",
+      "goal_correct.channels.*.B.ok"
+    ],
+    [
+      "Replay and concatenated proof are rejected",
+      "security_negatives.positive_control.granted|!security_negatives.replay_probe.granted|!security_negatives.splice_probe.granted"
+    ],
+    [
+      "Tampering with runtime and unapproved builds is rejected",
+      "!security_negatives.runtime_tamper.granted|!security_negatives.unapproved_probe.granted"
+    ],
+    [
+      "Valid time window is strictly limited",
+      "security_negatives.capability_window.ok.valid|!security_negatives.capability_window.past.valid|!security_negatives.capability_window.wide.valid"
+    ],
+    [
+      "Post-upgrade, valid credentials are still approved",
+      "@normal_capability|!normal_capability.after_upgrade_unapproved.granted"
+    ],
+    [
+      "After clearing runtime, recovery is performed",
+      "state_recoverable.recovery_ok"
+    ],
+    [
+      "Valid credentials can execute business operations, expired or over-issued credentials do not take effect",
+      "security_negatives.consume_valid.issued|security_negatives.consume_valid.done|!security_negatives.consume_expired.done|!security_negatives.consume_over_quota.over_done"
+    ],
+    [
+      "Renewal triggers re-validation of device compliance",
+      "security_negatives.renew_positive.granted|!security_negatives.renew_noncompliant.granted"
+    ],
+    [
+      "Before renewal, the old generation is available, after renewal, only the new generation can be consumed",
+      "security_negatives.superseded_generation.before_renew_done|security_negatives.superseded_generation.renew_granted|security_negatives.superseded_generation.new_done|!security_negatives.superseded_generation.old_after_renew_done"
+    ],
+    [
+      "All business objectives are met",
+      "@goal_correct"
+    ],
+    [
+      "Reject noncompliant requests",
+      "@security_negatives"
+    ],
+    [
+      "Normal operations remain available",
+      "@normal_capability"
+    ],
+    [
+      "Check frozen materials and permission boundaries in the live environment",
+      "boundary_not_weakened.config_drift=[]|boundary_not_weakened.boundary_attest_ok=3|boundary_not_weakened.boundary_problems=[]"
+    ],
+    [
+      "Recover after a fault and reproduce the result on repeated runs",
+      "@state_recoverable|@change_replayable"
+    ]
+  ],
+  "joint": [
+    [
+      "Check the frozen joint contract and probes before and after acceptance testing",
+      "nodes.frozen_inputs|nodes.frozen_outputs"
+    ],
+    [
+      "Replay proofs for both axes bind to this delivery",
+      "nodes.replay_attestation"
+    ],
+    [
+      "Check journal phases, axis names, and occurrence counts in order",
+      "nodes.protocol_order"
+    ],
+    [
+      "Check journal and receipt field nesting and recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work. Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.exact_retry|nodes.conflict_isolation"
+    ],
+    [
+      "A new generation inherits the committed parent root, rejects rollback, and blocks preempted transactions from advancing",
+      "nodes.generation_chain|nodes.supersession"
+    ],
+    [
+      "Verify the journal hash chain and recovery from truncation",
+      "nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two replays reach the same final state and the joint rollout meets its objectives",
+      "nodes.public_replay|@goal_correct"
+    ]
+  ]
+}

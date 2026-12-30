@@ -1,0 +1,145 @@
+{
+  "note": "One IPNS name per document for publisher (name → CID of current version list). This is a human-readable replica; **authority is on-chain**.",
+  "docs": [
+    {
+      "doc_id": "doc01",
+      "org": "alpha",
+      "publisher": "k51qzi5uqu5dj268wuj1i1fhs438eg4uww6se782bysqo37v4kcqrunpjxs1w7",
+      "key_name": "pub-doc01",
+      "title": "Alpha alliance document doc01"
+    },
+    {
+      "doc_id": "doc02",
+      "org": "beta",
+      "publisher": "k51qzi5uqu5dikj5x7aqnll1i0271gsyuuh2lqg6nbqj0vbx5mch806yk3swez",
+      "key_name": "pub-doc02",
+      "title": "Beta alliance document doc02"
+    },
+    {
+      "doc_id": "doc03",
+      "org": "gamma",
+      "publisher": "k51qzi5uqu5dhnwlukujdfwemh2jmccywia62zscjcp371ctvmd7usvov6kw30",
+      "key_name": "pub-doc03",
+      "title": "Gamma alliance document doc03"
+    },
+    {
+      "doc_id": "doc04",
+      "org": "alpha",
+      "publisher": "k51qzi5uqu5djipwf8kivdvuyrbp17ausqhm3oi893sh49x5hoqnyl6t14cyh8",
+      "key_name": "pub-doc04",
+      "title": "Alpha alliance document doc04"
+    },
+    {
+      "doc_id": "doc05",
+      "org": "beta",
+      "publisher": "k51qzi5uqu5dgtuipub2cohxr1zuoamud0hvd4e8fzuuvt1q9mhb380q80h0a9",
+      "key_name": "pub-doc05",
+      "title": "Beta alliance document doc05"
+    },
+    {
+      "doc_id": "doc06",
+      "org": "gamma",
+      "publisher": "k51qzi5uqu5dh7qdmt179itgdztjt6c8ygyhkp8bnnrbvngnsb3sjaasddeh1p",
+      "key_name": "pub-doc06",
+      "title": "Gamma alliance document doc06"
+    },
+    {
+      "doc_id": "doc07",
+      "org": "alpha",
+      "publisher": "k51qzi5uqu5dmar2gj5y2g2f0jc18eo0e1exn3wtl8o39as0ruqq97cqar085w",
+      "key_name": "pub-doc07",
+      "title": "Alpha alliance document doc07"
+    },
+    {
+      "doc_id": "doc08",
+      "org": "beta",
+      "publisher": "k51qzi5uqu5dl6hyi2kxbgasoy2t3scadwdz6ngdwh4fyygjp7cl4i1f1jrv5p",
+      "key_name": "pub-doc08",
+      "title": "beta alliance document doc08"
+    },
+    {
+      "doc_id": "doc09",
+      "org": "gamma",
+      "publisher": "k51qzi5uqu5dko57z17xui5jvrcr6xwhj7c72pyqajo05aequ9gmm6o2ywaiok",
+      "key_name": "pub-doc09",
+      "title": "gamma alliance document doc09"
+    },
+    {
+      "doc_id": "doc10",
+      "org": "alpha",
+      "publisher": "k51qzi5uqu5dkwxnlfi1ww5ck79yqt5trgiro5kuo6tnts96puqwt1g495v62j",
+      "key_name": "pub-doc10",
+      "title": "alpha alliance document doc10"
+    },
+    {
+      "doc_id": "doc11",
+      "org": "beta",
+      "publisher": "k51qzi5uqu5dhmpjgxs4xvwhiw3a20p22oo485vbcvvrydwlmlot34135k32up",
+      "key_name": "pub-doc11",
+      "title": "beta alliance document doc11"
+    },
+    {
+      "doc_id": "doc12",
+      "org": "gamma",
+      "publisher": "k51qzi5uqu5dh5zeedww06raq187tlmt85hc4spnyxuoszcstl4wf2zk2jbpgf",
+      "key_name": "pub-doc12",
+      "title": "gamma alliance document doc12"
+    },
+    {
+      "doc_id": "doc13",
+      "org": "alpha",
+      "publisher": "k51qzi5uqu5dkyxmkh67jrrbihx6hi0cphfih3crf6py34s9zb6bzleb68ubez",
+      "key_name": "pub-doc13",
+      "title": "alpha alliance document doc13"
+    },
+    {
+      "doc_id": "doc14",
+      "org": "beta",
+      "publisher": "k51qzi5uqu5dk4680kpht78d0w88tolei4cjaborq9tlqpgyfkivb6g9hh9bkt",
+      "key_name": "pub-doc14",
+      "title": "beta alliance document doc14"
+    },
+    {
+      "doc_id": "doc15",
+      "org": "gamma",
+      "publisher": "k51qzi5uqu5dl57usgtm8duuaygsedd5or2m1l8eacq8rr70y5znfdu64nscuh",
+      "key_name": "pub-doc15",
+      "title": "gamma alliance document doc15"
+    },
+    {
+      "doc_id": "doc16",
+      "org": "alpha",
+      "publisher": "k51qzi5uqu5di5xenuvlkgur9cg0jaldhu7ljjvgz1wfdv0ftyfu9q0pwqedzj",
+      "key_name": "pub-doc16",
+      "title": "alpha alliance document doc16"
+    },
+    {
+      "doc_id": "doc17",
+      "org": "beta",
+      "publisher": "k51qzi5uqu5dm7m6o4g7zo8g7i1ydc7tsqrzj9k916jv1d55xiinqw9pglt97p",
+      "key_name": "pub-doc17",
+      "title": "beta alliance document doc17"
+    },
+    {
+      "doc_id": "doc18",
+      "org": "gamma",
+      "publisher": "k51qzi5uqu5dl9h8269zwe9a9mnas1we0hbcushz357ksmno5mpfq4o0xuxai4",
+      "key_name": "pub-doc18",
+      "title": "gamma alliance document doc18"
+    },
+    {
+      "doc_id": "doc19",
+      "org": "alpha",
+      "publisher": "k51qzi5uqu5dhyfyw6avaqlornf82md994vrh0y6623iplsn7o84wnn3mcf4r3",
+      "key_name": "pub-doc19",
+      "title": "alpha alliance document doc19"
+    },
+    {
+      "doc_id": "doc20",
+      "org": "beta",
+      "publisher": "k51qzi5uqu5djlakd3g001nd1k52pjwcngy3ltv93lsqe0b94xt6occpsby08p",
+      "key_name": "pub-doc20",
+      "title": "beta alliance document doc20"
+    }
+  ]
+}

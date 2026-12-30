@@ -1,0 +1,49 @@
+{
+  "objects": {
+    "$": [
+      "scenario",
+      "committed_index",
+      "next_index",
+      "state_digest",
+      "state"
+    ],
+    "$.state": [
+      "axis",
+      "backend_version",
+      "accepted",
+      "rejected",
+      "records",
+      "reasons",
+      "last_inventory",
+      "migrated"
+    ],
+    "$.state.records.[]": []
+  },
+  "state_types": {
+    "records": "array",
+    "reasons": "object",
+    "rejected": "integer"
+  },
+  "hint": "Store backend_version, last_inventory, and migrated under state. Write individual migration records to records.",
+  "optional_event_fields": [
+    "kind",
+    "id",
+    "accepted",
+    "reason",
+    "revision",
+    "nodes",
+    "missing_ok",
+    "duplicate_ok",
+    "algorithm_ok",
+    "cycle_ok",
+    "attest_ok",
+    "order_ok",
+    "rollback_ok",
+    "node",
+    "endpoint_version",
+    "version_ok",
+    "ct_ok",
+    "ct_sha256",
+    "type"
+  ]
+}

@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "frontiercrypto/345-cicd-oidc-pq-trust"
+version = "2.0.0"
+description = "Token Signatures, Workflow, Repository and Environment Trust, and IdP Migration in CI/CD OIDC PQ Trust"
+
+[metadata]
+metric = "task_pass_rate"
+source_id = "345"
+source_project = "345_cicd_oidc_pq_trust_s0"
+base_image = "fc64/345_cicd_oidc_pq_trust:v2"
+category = "Cryptography"
+tags = ["frontiercrypto", "cicd-oidc-pq-trust", "rollout"]
+
+[agent]
+timeout_sec = 28800
+
+[environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[verifier]
+timeout_sec = 29700
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && tar -C /work -cf /logs/artifacts/workspace.tar ."
+timeout_sec = 900

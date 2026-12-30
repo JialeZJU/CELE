@@ -1,0 +1,5 @@
+{
+ "handover_release_id": "REL-2026-10-05",
+ "old": {"members": ["alice", "bob", "carol", "dave"], "threshold": 4},
+ "new": {"members": ["carol", "dave", "erin", "frank"], "threshold": 4}
+}

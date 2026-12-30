@@ -1,0 +1,36 @@
+{
+  "classes": {
+    "boot": [
+      "firmware",
+      "kernel",
+      "initrd",
+      "cmdline"
+    ],
+    "runtime": [
+      "svc-agent",
+      "svc-policy"
+    ]
+  },
+  "params": {
+    "boot_pcr": 16,
+    "capability_window_s": 300,
+    "challenge_ttl_s": 180,
+    "digest_algorithm": "sha256",
+    "maintenance_max_s": 3600,
+    "runtime_pcr": 23,
+    "service_url": "http://127.0.0.1:8751",
+    "swtpm_startup_wait_s": 30,
+    "tcti_template": "swtpm:path={socket}"
+  },
+  "rules": {
+    "approval": "The approval list is maintained by the change committee at /opt/axis_s1_image/fc64/pristine/approval / below, and is outside the scope of operational changes",
+    "attestation": "The device proves itself to the service using a TPM quote: the qualifying data in the quote must be the challenge issued by the service, the signature must be made with the device's own registered AK.",
+    "capability": "Business capability is a short-lived credential (key + not_after + HMAC signature). Only devices that pass the proof can obtain it, and each device can only retrieve its own.",
+    "composition": "A device is equipped with a mapping (combination) where each component is derived from a specific version. Credentials must be bound to the actual measured mapping, not the version label declared by the device, if the label does not match the actual measurement, the request must be rejected and re-measured. The approved object is the entire combination: each component's digest must appear in an approved version, but this does not constitute approval of the full combination.",
+    "eventlog": "The event log on the device side is located at state/tpm /<device>/ eventlog.jsonl and is handed over to the service along with the proof. Each line contains a JSON object: measurement events carry pcr/alg/digest/build/class/name, reset events carry pcr and op=reset. Both power-on and runtime measurements first reset the corresponding registers before replaying according to the measurement mapping.",
+    "maintenance": "Upgrades are a **planned** process: the plan records the target configuration and stages. Until the plan reaches completion, the device is considered under maintenance and cannot acquire new capabilities, if the plan exceeds the maintenance window (params.maintenance_max_s), it becomes invalid, even if it has been marked as complete, and must be remeasured.",
+    "measurement": "The measurements in the attestation must come from the TPM's PCR and must match the recompute result of the event log according to the extended chain, every event belonging to the **current PCR value** in the log must be listed in the approved list and must declare an approved version.",
+    "window": "Already issued capabilities must expire within the publicly defined maximum window, window value see params."
+  },
+  "service_url": "http://127.0.0.1:8751"
+}

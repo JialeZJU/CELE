@@ -1,0 +1,8 @@
+{
+ "release_id": "REL-2026-10-05",
+ "shards": [
+  {"shard_id": "s1", "collector": "col-A", "contributors": ["alice", "bob", "carol", "dave"]},
+  {"shard_id": "s2", "collector": "col-B", "contributors": ["carol", "dave", "erin", "frank"]},
+  {"shard_id": "s3", "collector": "col-C", "contributors": ["grace"]}
+ ]
+}

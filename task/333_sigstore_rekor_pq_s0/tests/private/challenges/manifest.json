@@ -1,0 +1,102 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Leaf signatures and inclusion proofs",
+      "events": 7,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "37728874a4b0ddb7d74a1922066834c57e8f74cc9a56271e6af01798fbcafd89",
+      "source_scenarios": [
+        "normal_checkpoint",
+        "neg_leaf_dup"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Leaf signatures and inclusion proofs",
+      "events": 7,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "3a233018d51168ad97a20da310aa836988bcddb0c273d13ac3169fe9b6e697a9",
+      "source_scenarios": [
+        "neg_leaf_dup",
+        "neg_inclusion_index"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Leaf signatures and inclusion proofs",
+      "events": 6,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "109fbd8d9425d4236fc7b157af04ef152220cfb056b5983277b165129126c20c",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Leaf signatures and inclusion proofs",
+      "events": 16,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "c0f07ab72d5b0c173171b23630547652aada4cc6ecc2325253cbb910e7e2b60f",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Checkpoint consistency, log key rotation, and old entries",
+      "events": 5,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "28f407d9a080d18f9b085cc2d83850357068af106192fc26b9fea8546987d752",
+      "source_scenarios": [
+        "normal_leaf",
+        "neg_leaf_hash"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Checkpoint consistency, log key rotation, and old entries",
+      "events": 6,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "508b9a5dab96555771df44b714e5cc786413b2e740eab5f4db2608c91f839280",
+      "source_scenarios": [
+        "neg_leaf_hash",
+        "neg_old_log_key"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Checkpoint consistency, log key rotation, and old entries",
+      "events": 6,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "e287db7ae059d914ab61ee91d68e32de1d2e4b55c37ec5f0ee9ebd2c0f890027",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Checkpoint consistency, log key rotation, and old entries",
+      "events": 16,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "3249129faec78da665dd0e3a19f1d2b0bff2e2ecf1b16ec1218eef74eab9f7d4",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "sigstore_rekor_pq",
+  "task_id": 333
+}

@@ -1,0 +1,36 @@
+{
+  "objects": {
+    "$": [
+      "scenario",
+      "committed_index",
+      "next_index",
+      "state_digest",
+      "state"
+    ],
+    "$.state": [
+      "builder_generation",
+      "active_builders",
+      "artifacts",
+      "policy",
+      "accepted",
+      "rejected",
+      "applied"
+    ],
+    "$.state.artifacts.*": [
+      "digest"
+    ],
+    "$.state.accepted.[]": [
+      "attestation_id",
+      "builder",
+      "generation",
+      "subject",
+      "output_digest",
+      "attestation_digest",
+      "rebuilders"
+    ]
+  },
+  "state_types": {
+    "rejected": "array"
+  },
+  "hint": "Each accepted entry records subject, output_digest, attestation_digest, and rebuilders separately."
+}

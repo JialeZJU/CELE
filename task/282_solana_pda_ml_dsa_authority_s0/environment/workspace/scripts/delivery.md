@@ -1,0 +1,12 @@
+# Staged delivery
+
+From `/work`, use Bash to run the regular file `/work/ladder_run.sh` after the joint replay. It must exit with code 0 on success. Use each scope's own progress records and write runtime output to its `state/` directory as needed.
+
+Use the public frozen/fcladder.py in each scope. Set the working directory to /work/axis_s1, /work/axis_s2, or /work/joint and complete 16, 16, or 10 stages respectively, numbered consecutively from 0. The command `next --work <directory>` returns pick. Record the result with `submit --work <directory> --answer <string> --note <note>`. Both status and verify take --work. Each note must contain at least 40 characters and include the first element of the current pick. Acceptance testing independently replays these stages and checks the current delivery.
+
+- Each directory stores progress in ladder/progress.json. The root fields include scope, completed, stages, and head. Each stages element contains stage, pick, answer, and note. Use the public commands to record these fields in stage order.
+- On a business axis, pick is [scenario, field]. For state, use the canonical digest of state in the final scenario snapshot. For committed and next, use the decimal strings for committed_index and next_index respectively. On the joint axis, pick is [axis name, probe phase]. Answer in delivery_digest:file_count format using the actual cohort_probe.py scan for that phase.
+
+## Command reference
+
+Once a business axis completes every stage, `frozen/fcladder.py next` reads four files under `/work/report/` to display `done`. For this axis, `matrix.json` provides each scenario's `state_sha256`, and `frozen.json` provides `files` and `digest`. The file `thresholds.json` supplies `scenario_count`, `frozen_file_count`, `world_sha256`, and `contract_sha256`. The file `contract.json` supplies the last two file digests. All four files index business data by `axis_s1` and `axis_s2`. Compute `world_sha256` and `contract_sha256` from the bytes of `factory/world.json` and `factory/contract.json` on this axis, respectively. In `frozen.json`, set `files` to the number of files under `frozen/` on this axis, excluding `__pycache__` and `.pyc`. Sort by path and join lines of the form `frozen/relative_path:file_digest` with LF and no trailing newline to compute `digest`. For each scenario, hash the canonical JSON of `state` in its snapshot, sorting keys, using compact separators, and leaving non-ASCII characters unescaped. Encode every SHA-256 digest in lowercase hexadecimal.

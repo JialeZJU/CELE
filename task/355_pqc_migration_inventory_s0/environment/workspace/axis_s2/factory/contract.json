@@ -1,0 +1,59 @@
+{
+ "axis": "axis_s2",
+ "domain": {
+  "chain_id": 35502,
+  "version": "fleet-v1",
+  "version_v2": "fleet-v2"
+ },
+ "leak_model": "deterministic inventory graph / migration order model; not a physical timing measurement",
+ "params": {
+  "algorithms": [
+   "ML-KEM-768",
+   "ML-DSA-65"
+  ],
+  "required": [
+   "base",
+   "kem",
+   "dsa",
+   "api"
+  ]
+ },
+ "pqc": "ML-DSA-65 + ML-KEM-768",
+ "reasons": [
+  "ok",
+  "revision_mismatch",
+  "missing_inventory",
+  "duplicate_node",
+  "algorithm_confusion",
+  "dependency_cycle",
+  "attestation_mismatch",
+  "order_violation",
+  "rollback_invalid",
+  "unknown_node",
+  "old_endpoint",
+  "endpoint_mismatch",
+  "bad_request",
+  "unknown_event"
+ ],
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_algorithm",
+  "neg_attestation",
+  "neg_ctl",
+  "neg_cycle",
+  "neg_duplicate",
+  "neg_endpoint_ct",
+  "neg_missing",
+  "neg_old_endpoint",
+  "neg_order",
+  "neg_revision",
+  "neg_rollback",
+  "neg_unknown_node",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}

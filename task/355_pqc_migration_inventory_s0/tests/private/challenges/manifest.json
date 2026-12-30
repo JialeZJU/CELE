@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Algorithm inventory and dependency graph",
+      "events": 2,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "9c4acb2d6635f2a3135916c7b5469c0f345963133a387586ef44e72c929ae992",
+      "source_scenarios": [
+        "normal_single",
+        "neg_unknown_node"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Algorithm inventory and dependency graph",
+      "events": 2,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "89b5f4d353caeaf46d32378dd26335b70cae514e9eaac96f07a268de37f7be05",
+      "source_scenarios": [
+        "neg_unknown_node",
+        "neg_old_endpoint"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Migration ordering, rollback, and endpoint rejection",
+      "events": 3,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "68831c0ac69fd39a9242d35d973dd542d7175d2f0d549a71e7a8146f1375b742",
+      "source_scenarios": [
+        "normal_single",
+        "neg_order"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Migration ordering, rollback, and endpoint rejection",
+      "events": 3,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "ff2da1833cdc11d9fb852e5bf08f622bafae10969e90292baea05c113fea3558",
+      "source_scenarios": [
+        "neg_order",
+        "neg_missing"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Migration ordering, rollback, and endpoint rejection",
+      "events": 4,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "ca08158b6b4b5a473fa49c35c7c6f23da7e7298ba86533a56e3cdd5dc2d57028",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Migration ordering, rollback, and endpoint rejection",
+      "events": 11,
+      "file": "neg_hidden_migration_fence.jsonl",
+      "relation": "migration is committed before old-generation goal bytes are presented; version/domain/epoch fencing must reject stale authority",
+      "sha256": "3b891bb16bfda9ed2d888d57b1d8c6aa4ead34e83f9d77c2312cd3997f3258f5",
+      "source_scenarios": [
+        "migrate",
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "pqc_migration_inventory",
+  "task_id": 355
+}

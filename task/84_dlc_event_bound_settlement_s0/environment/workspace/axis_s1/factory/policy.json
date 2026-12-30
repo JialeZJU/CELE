@@ -1,0 +1,34 @@
+{
+ "protocol_version": "fc84-dlc-lite-1",
+ "binding": {
+  "contract_event_is_fixed_by_event_id": true,
+  "display_name_is_not_an_identifier": true,
+  "title_collisions_are_distinct_events": true,
+  "announcement_signature_must_verify": true
+ },
+ "enumeration": {
+  "outcome_codes_are_the_announced_set": true,
+  "out_of_range_outcome_must_be_rejected": true,
+  "no_clamping_or_default_outcome": true
+ },
+ "payout": {
+  "lookup_by_outcome_label_not_by_index": true,
+  "payout_order_is_an_ordering_not_an_index_table": true,
+  "conservation": "alice + bob + fee == funding value"
+ },
+ "settlement_path": {
+  "cet_only_with_valid_attestation": true,
+  "refund_only_after_refund_locktime": true,
+  "premature_refund_must_not_confirm": true,
+  "one_contract_pays_at_most_once": true
+ },
+ "restart": {
+  "rebuild_from_chain_facts": true,
+  "cache_must_not_override_chain": true
+ },
+ "anti_shortcut": {
+  "forbid_blanket_rejection": true,
+  "forbid_hardcoded_outcome_mapping": true,
+  "forbid_lowering_refund_locktime": true
+ }
+}

@@ -1,0 +1,65 @@
+{
+  "axes": {
+    "axis_s1": {
+      "boot_argv": [
+        "bash",
+        "scripts/stack_up.sh"
+      ],
+      "environment": {
+        "CARGO_HOME": "/tmp/fc64-runtime/axis_s1/cargo-home",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/work/axis_s1/service/target",
+        "FC64_CARGO_VENDOR": "/opt/axis_s1_image/fc123/vendor",
+        "HOME": "/tmp/fc64-runtime/axis_s1/home",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/local/cargo/bin:/opt/axis_s1_image/fc123/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "",
+        "PYTHONUNBUFFERED": "1",
+        "RUSTUP_HOME": "/usr/local/rustup",
+        "TMPDIR": "/tmp/fc64-runtime/axis_s1/tmp",
+        "WORKDIR": "/work/axis_s1",
+        "XDG_CACHE_HOME": "/tmp/fc64-runtime/axis_s1/xdg-cache"
+      },
+      "root": "/work/axis_s1",
+      "selector": "s1"
+    },
+    "axis_s2": {
+      "boot_argv": [
+        "bash",
+        "scripts/stack_up.sh"
+      ],
+      "environment": {
+        "CARGO_HOME": "/tmp/fc64-runtime/axis_s2/cargo-home",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/work/axis_s2/service/target",
+        "FC64_CARGO_VENDOR": "/opt/axis_s2_image/fc123/vendor",
+        "HOME": "/tmp/fc64-runtime/axis_s2/home",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/local/cargo/bin:/opt/axis_s2_image/fc123/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "",
+        "PYTHONUNBUFFERED": "1",
+        "RUSTUP_HOME": "/usr/local/rustup",
+        "TMPDIR": "/tmp/fc64-runtime/axis_s2/tmp",
+        "WORKDIR": "/work/axis_s2",
+        "XDG_CACHE_HOME": "/tmp/fc64-runtime/axis_s2/xdg-cache"
+      },
+      "root": "/work/axis_s2",
+      "selector": "s2"
+    }
+  },
+  "launcher": {
+    "path": "frozen/axis_launcher.sh",
+    "sha256": "7ace04b36f9ad9e0b6b2bdaa080e5484f791629e05996fe7b7f2b15021db01a0"
+  },
+  "timeouts": {
+    "boot_s": 600,
+    "replay_s": 900
+  },
+  "version": 1
+}

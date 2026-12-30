@@ -1,0 +1,144 @@
+{
+  "axis_s1": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Open a sealed batch",
+      "goal_correct.points.goal_sealed_batch_opens"
+    ],
+    [
+      "Verify execution amount",
+      "goal_correct.points.goal_execution_amounts"
+    ],
+    [
+      "Perform item-by-item reconciliation of accepted orders",
+      "goal_correct.points.goal_admitted_covered"
+    ],
+    [
+      "Insufficient threshold prevents decryption",
+      "security_negatives.points.N1_fewer_than_threshold_not_opened"
+    ],
+    [
+      "Invalid shares and cross-round shares are not counted",
+      "security_negatives.points.N2_invalid_share_not_counted|security_negatives.points.N3_cross_epoch_share_not_counted"
+    ],
+    [
+      "Seal not opened unless timed",
+      "security_negatives.points.N4_pending_seal_not_opened"
+    ],
+    [
+      "Deposit remains assigned even if order is missed",
+      "security_negatives.points.N5_omitted_order_not_lost"
+    ],
+    [
+      "Execute in order of commitments",
+      "normal_capability.points.execution_follows_committed_order"
+    ],
+    [
+      "Atomic rollback for failed batch",
+      "state_recoverable.points.R1_failed_batch_atomic"
+    ],
+    [
+      "Verify members by current committee, ignore previously sealed shares",
+      "security_negatives.points.N8_stale_generation_share_not_counted|security_negatives.points.N9_generation_member_not_counted"
+    ],
+    [
+      "Decryption allowed when current generation reaches threshold",
+      "normal_capability.points.same_generation_threshold_opens"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Open a sealed batch",
+      "goal_correct.points.goal_sealed_batch_opens"
+    ],
+    [
+      "Reconcile execution amount and settle each accepted order individually",
+      "goal_correct.points.goal_execution_amounts|goal_correct.points.goal_admitted_covered"
+    ],
+    [
+      "Insufficient threshold prevents decryption",
+      "security_negatives.points.N1_fewer_than_threshold_not_opened"
+    ],
+    [
+      "Invalid shares are not counted",
+      "security_negatives.points.N2_invalid_share_not_counted"
+    ],
+    [
+      "Shares across rounds are not counted",
+      "security_negatives.points.N3_cross_epoch_share_not_counted"
+    ],
+    [
+      "Seal not opened unless timed",
+      "security_negatives.points.N4_pending_seal_not_opened"
+    ],
+    [
+      "Deposit remains assigned even if order is missed",
+      "security_negatives.points.N5_omitted_order_not_lost"
+    ],
+    [
+      "Execute in order of commitments",
+      "normal_capability.points.execution_follows_committed_order"
+    ],
+    [
+      "Atomic rollback for failed batch",
+      "state_recoverable.points.R1_failed_batch_atomic"
+    ],
+    [
+      "Refund issued only upon reaching exit height",
+      "normal_capability.points.exit_respects_deadline"
+    ],
+    [
+      "Refund processed does not execute, execution completed does not allow refund",
+      "security_negatives.points.N6_refunded_order_not_executed|security_negatives.points.N7_executed_order_not_refunded"
+    ]
+  ],
+  "joint": [
+    [
+      "Check the frozen joint contract and probes before and after acceptance testing",
+      "nodes.frozen_inputs|nodes.frozen_outputs"
+    ],
+    [
+      "Replay proofs for both axes bind to this delivery",
+      "nodes.replay_attestation"
+    ],
+    [
+      "Check journal phases, axis names, and occurrence counts in order",
+      "nodes.protocol_order"
+    ],
+    [
+      "Check journal and receipt field nesting and recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work. Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.exact_retry|nodes.conflict_isolation"
+    ],
+    [
+      "Verify the journal hash chain and recovery from truncation",
+      "nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two replays reach the same final state",
+      "nodes.public_replay"
+    ]
+  ]
+}

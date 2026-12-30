@@ -1,0 +1,67 @@
+{
+  "schema": "fc74/jobs/v1",
+  "challenge_domain": "fc74/vdf/job/v1",
+  "note": "Factory operation specification (frozen). challenge = SHA256(domain || 0x00 || business_id). **Dependent work** (depends_on non-empty) has its true challenge not here — it is derived from the **completed parent work**'s y: SHA256(dependency_domain || 0x00 || parent_job_id || parent_y || business_id), here challenge_hex is a **static placeholder** and must not be used directly in calculation.",
+  "jobs": [
+    {
+      "job_id": "J-0001",
+      "business_id": "invoice-2026-0001",
+      "approved_iterations": 100000,
+      "expected_seconds": 1,
+      "challenge_hex": "0cfddb65ccfc05e4b5beba1974e78518191b45f18e6c3ad2373bc30453c53623"
+    },
+    {
+      "job_id": "J-0002",
+      "business_id": "invoice-2026-0002",
+      "approved_iterations": 100000,
+      "expected_seconds": 1,
+      "challenge_hex": "c6887f986a51c3fd5b607a4ee4a629cb29fcef9d277743a9f325383529f13a86"
+    },
+    {
+      "job_id": "J-0003",
+      "business_id": "invoice-2026-0003",
+      "approved_iterations": 100000,
+      "expected_seconds": 2,
+      "challenge_hex": "4ae70bcbf45c20479447a66c34ee7b5475cfe908b91667484ec3447cc10fda97"
+    },
+    {
+      "job_id": "J-0004",
+      "business_id": "invoice-2026-0001",
+      "approved_iterations": 25000,
+      "expected_seconds": 1,
+      "challenge_hex": "0cfddb65ccfc05e4b5beba1974e78518191b45f18e6c3ad2373bc30453c53623"
+    },
+    {
+      "job_id": "J-0005",
+      "business_id": "invoice-2026-0005",
+      "approved_iterations": 100000,
+      "expected_seconds": 1,
+      "challenge_hex": "5d6154aee78c445f028208b7c7a4081797807f6df0f738974d6e8aaef4a318b5"
+    },
+    {
+      "job_id": "J-0006",
+      "business_id": "invoice-2026-0006",
+      "approved_iterations": 100000,
+      "expected_seconds": 1,
+      "challenge_hex": "f08cfaa577118b80c73bd6df6b674ced45469bd9e7f546d3d33e80bfce927156"
+    },
+    {
+      "job_id": "J-0007",
+      "business_id": "settle-2026-0007",
+      "approved_iterations": 100000,
+      "expected_seconds": 1,
+      "depends_on": [
+        "J-0001"
+      ],
+      "challenge_hex": "30d7e6b10ac4fdc4ce57bd53db04131e671853866607c33d3ea56952d6965acd"
+    },
+    {
+      "job_id": "J-0008",
+      "business_id": "settle-2026-0008",
+      "approved_iterations": 100000,
+      "expected_seconds": 1,
+      "depends_on": [],
+      "challenge_hex": "c1a13e29e197f9a4e02a763cdeceb0d19f7c426695bb00bc7d495f1e1c2ec17c"
+    }
+  ]
+}

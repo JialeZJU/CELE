@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "axes": [
+    {"name": "axis_s1", "root": "/work/axis_s1"},
+    {"name": "axis_s2", "root": "/work/axis_s2"}
+  ],
+  "state_dir": "/work/joint/state",
+  "max_plan_bytes": 65536,
+  "fault_points": [
+    "after-prepare-axis_s1",
+    "after-prepare-axis_s2",
+    "after-decision",
+    "after-publish-axis_s1",
+    "after-publish-axis_s2",
+    "after-supersede",
+    "after-seal"
+  ],
+  "stable_observations": 2,
+  "rules": {
+    "transaction_identity": "txid plus canonical plan digest",
+    "same_transaction": "return the original committed receipt without repeating a cohort",
+    "digest_conflict": "reject and append a quarantine record",
+    "generation": "new generations are strictly higher than every known committed or incomplete generation",
+    "parent": "generation one binds the zero root; later generations bind the latest committed commit_root",
+    "fence": "fence_token is SHA-256 of canonical txid, plan_digest, generation and parent_root",
+    "supersession": "a higher generation durably supersedes every lower incomplete transaction before any cohort replay; superseded transactions can never advance",
+    "replay_attestation": "run each cohort replay through frozen/replay_probe.py and bind its post-replay delivery digest",
+    "stable_prepare": "observe each post-replay delivery digest twice through frozen/cohort_probe.py; changing delivery bytes fail closed",
+    "decision": "write one durable decision certificate binding parent_root, fence_token and both ordered prepare receipts",
+    "publish": "after the decision, re-observe and publish each cohort only if its digest still equals the prepared digest",
+    "seal": "after both publishes, observe both axes twice in contract order, persist one seal_root, then re-observe both axes at commit-check; every digest must equal prepare",
+    "commit": "publish the final receipt only after both cohorts are prepared, decided, published, globally sealed and commit-checked",
+    "certificate": "decision_root is SHA-256 of canonical txid, plan_digest, generation, parent_root, fence_token and ordered prepare receipts; commit_root binds decision_root, seal_root and ordered commit-check observations",
+    "journal": "append-only SHA-256 chain; recover may remove only an incomplete final JSON tail; checkpoint is rebuildable cache",
+    "concurrency": "one writer lock covers validation, supersession, replay attestation, stable prepare, decision, publish, seal, commit-check and commit"
+  }
+}

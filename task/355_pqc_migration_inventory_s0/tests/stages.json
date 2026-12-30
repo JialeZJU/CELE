@@ -1,0 +1,124 @@
+{
+  "axis_s1": [
+    [
+      "The replay entry point exists and is nonempty. The replay script passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Complete the main scenario and check the final business state. Focused scenario — Algorithm inventory and dependency graph",
+      "goal.ok|axis_focus.ok"
+    ],
+    [
+      "Reject scenarios algorithm, attestation. Reject scenarios cycle, duplicate, endpoint_ct",
+      "neg_algorithm.ok|neg_attestation.ok|neg_cycle.ok|neg_duplicate.ok|neg_endpoint_ct.ok"
+    ],
+    [
+      "Reject scenarios missing, old_endpoint, order. Reject scenarios revision, rollback, unknown_node",
+      "neg_missing.ok|neg_old_endpoint.ok|neg_order.ok|neg_revision.ok|neg_rollback.ok|neg_unknown_node.ok"
+    ],
+    [
+      "Reject an invalid suffix after a valid prefix. Preserve atomicity under two simultaneous errors",
+      "neg_hidden_valid_then_invalid.ok|neg_hidden_dual_fault.ok"
+    ],
+    [
+      "The fault-free control reaches the independently computed final state",
+      "recovery_clean.ok"
+    ],
+    [
+      "Observed permissions and the frozen manifest remain unchanged across acceptance testing",
+      "verified_materials.before|verified_materials.after"
+    ],
+    [
+      "Check this axis's stage answers and evidence. Decision, ablation, and fault records are verifiable",
+      "ladder.ok|decision"
+    ],
+    [
+      "Check all delivery reports and fault evidence from both generations",
+      "reports.reports|reports.extra_reports|reports.more_reports|reports.scenario_reports|reports.release_reports"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "The replay entry point exists and is nonempty. The replay script passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Complete the main scenario and check the final business state. Focused scenario — Migration ordering, rollback, and endpoint rejection",
+      "goal.ok|axis_focus.ok"
+    ],
+    [
+      "Verify the normal path normal_single and control scenarios. Check authorization and state after migration",
+      "normal_single.ok|neg_ctl.ok|migrate.ok"
+    ],
+    [
+      "Reject scenarios algorithm, attestation. Reject scenarios cycle, duplicate, endpoint_ct",
+      "neg_algorithm.ok|neg_attestation.ok|neg_cycle.ok|neg_duplicate.ok|neg_endpoint_ct.ok"
+    ],
+    [
+      "Reject scenarios missing, old_endpoint, order. Reject scenarios revision, rollback, unknown_node",
+      "neg_missing.ok|neg_old_endpoint.ok|neg_order.ok|neg_revision.ok|neg_rollback.ok|neg_unknown_node.ok"
+    ],
+    [
+      "Reject an invalid suffix after a valid prefix. Preserve atomicity under two simultaneous errors",
+      "neg_hidden_valid_then_invalid.ok|neg_hidden_dual_fault.ok"
+    ],
+    [
+      "Duplicate or conflicting inputs must not take effect twice. Reject inputs from earlier generations after migration",
+      "neg_hidden_replay_collision.ok|neg_hidden_migration_fence.ok"
+    ],
+    [
+      "The fault-free control reaches the independently computed final state",
+      "recovery_clean.ok"
+    ],
+    [
+      "Observed permissions and the frozen manifest remain unchanged across acceptance testing",
+      "verified_materials.before|verified_materials.after"
+    ],
+    [
+      "Check this axis's stage answers and evidence. Decision, ablation, and fault records are verifiable",
+      "ladder.ok|decision"
+    ],
+    [
+      "Check all delivery reports and fault evidence from both generations",
+      "reports.reports|reports.extra_reports|reports.more_reports|reports.scenario_reports|reports.release_reports"
+    ]
+  ],
+  "joint": [
+    [
+      "Verify sequence numbers, predecessors, and per-line digests in both normal rollout journals. Check that each phase occurs exactly once in contract axis order for both generations of transactions",
+      "release_evidence.nodes.chain|release_evidence.nodes.order"
+    ],
+    [
+      "Check both success receipts and the plan identities for generations one and two. Recompute the zero parent root, the previous commit root, and the fence tokens for both generations",
+      "release_evidence.nodes.complete|release_evidence.nodes.fence|release_evidence.nodes.negatives"
+    ],
+    [
+      "Compare the independently replayed final states for the goal and migration scenarios on both axes",
+      "release_evidence.nodes.products"
+    ],
+    [
+      "Force the probes to run on both axes and remeasure the delivered bytes at each phase",
+      "release_evidence.nodes.probes"
+    ],
+    [
+      "Check the file count, replay proof, and runtime environment in each prepare receipt",
+      "release_evidence.nodes.prepare"
+    ],
+    [
+      "Recompute the decision root in axis order and verify each axis's publication digest",
+      "release_evidence.nodes.decision|release_evidence.nodes.publish"
+    ],
+    [
+      "Check both rounds of global observations and recompute the seal root",
+      "release_evidence.nodes.seal"
+    ],
+    [
+      "Check the pre-commit observations and independently reconstruct the final commit root",
+      "release_evidence.nodes.commit"
+    ],
+    [
+      "Joint stage verification and both answer chains are complete",
+      "ladder.ok|all_ladder"
+    ]
+  ]
+}

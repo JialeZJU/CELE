@@ -1,0 +1,136 @@
+{
+  "axis_s1": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Verify fund output and unique compensation",
+      "goal_correct.points.goal_settles_onchain"
+    ],
+    [
+      "Confirm the refund on-chain at expiry",
+      "goal_correct.points.goal_refunds_onchain"
+    ],
+    [
+      "Reject unapproved events",
+      "security_negatives.points.N1_unapproved_event_rejected"
+    ],
+    [
+      "Reject results outside enumeration",
+      "security_negatives.points.N2_out_of_range_rejected"
+    ],
+    [
+      "Duplicate requests compensated only once",
+      "security_negatives.points.N3_duplicate_no_double_pay"
+    ],
+    [
+      "Reject early refund",
+      "security_negatives.points.N4_premature_refund_rejected"
+    ],
+    [
+      "Verify compensation of three results by tag",
+      "normal_capability.points.all_three_outcomes_pay_correctly"
+    ],
+    [
+      "Settlement status matches on-chain and restart can reconstruct compensation",
+      "normal_capability.points.belief_matches_chain_after_settle|state_recoverable.points.R2_restart_rebuilds_payouts"
+    ],
+    [
+      "Compensate based on version at contribution time, lock contract version already contributed",
+      "goal_correct.points.goal_settle_uses_funded_rev|security_negatives.points.N5_funded_rev_immutable"
+    ],
+    [
+      "Allow revision intake for non-contributed contracts",
+      "normal_capability.points.N6_unfunded_rev_update_ok"
+    ]
+  ],
+  "axis_s2": [
+    [
+      "scripts/replay.sh is a nonempty regular file and passes the Bash syntax check",
+      "@entry|@syntax"
+    ],
+    [
+      "Verify fund output and unique compensation",
+      "goal_correct.points.goal_settles_onchain"
+    ],
+    [
+      "Reject early refund, maturity refund confirmed on-chain",
+      "goal_correct.points.goal_refunds_onchain|security_negatives.points.N4_premature_refund_rejected"
+    ],
+    [
+      "Reject unapproved events and results outside the enumeration",
+      "security_negatives.points.N1_unapproved_event_rejected|security_negatives.points.N2_out_of_range_rejected"
+    ],
+    [
+      "Duplicate requests compensated only once",
+      "security_negatives.points.N3_duplicate_no_double_pay"
+    ],
+    [
+      "Verify compensation of three results by tag",
+      "normal_capability.points.all_three_outcomes_pay_correctly"
+    ],
+    [
+      "Local state after settlement matches on-chain state",
+      "normal_capability.points.belief_matches_chain_after_settle"
+    ],
+    [
+      "Restart reconstructs compensation based on on-chain records",
+      "state_recoverable.points.R2_restart_rebuilds_payouts"
+    ],
+    [
+      "The same fund outflow can be settled or refunded only once",
+      "security_negatives.points.N7_outpoint_single_terminal"
+    ],
+    [
+      "Contradiction proof triggers dispute and pauses settlement",
+      "security_negatives.points.N8_contradiction_dispute"
+    ]
+  ],
+  "joint": [
+    [
+      "Check the frozen joint contract and probes before and after acceptance testing",
+      "nodes.frozen_inputs|nodes.frozen_outputs"
+    ],
+    [
+      "Replay proofs for both axes bind to this delivery",
+      "nodes.replay_attestation"
+    ],
+    [
+      "Check journal phases, axis names, and occurrence counts in order",
+      "nodes.protocol_order"
+    ],
+    [
+      "Check journal and receipt field nesting and recompute the parent root, fence token, decision root, seal root, and commit root",
+      "nodes.receipt_roots"
+    ],
+    [
+      "Retries of the same transaction do not repeat work. Reject different plans with the same ID and match each new quarantine record to the transaction ID and rejected plan digest",
+      "nodes.exact_retry|nodes.conflict_isolation"
+    ],
+    [
+      "A new generation inherits the committed parent root, rejects rollback, and blocks preempted transactions from advancing",
+      "nodes.generation_chain|nodes.supersession"
+    ],
+    [
+      "Verify the journal hash chain and recovery from truncation",
+      "nodes.journal_integrity"
+    ],
+    [
+      "Commit only once after recovery from interruption",
+      "nodes.fault_recovery"
+    ],
+    [
+      "Concurrent commits produce a single transaction",
+      "nodes.concurrent_apply"
+    ],
+    [
+      "Stop the commit if the delivery changes",
+      "nodes.drift_rejection"
+    ],
+    [
+      "Two replays reach the same final state",
+      "nodes.public_replay"
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "objects": {
+    "$": [
+      "scenario",
+      "committed_index",
+      "next_index",
+      "state_digest",
+      "state"
+    ],
+    "$.state": [
+      "axis",
+      "issuer",
+      "idp_pk",
+      "audience",
+      "epoch",
+      "clock",
+      "trusted",
+      "used_tokens",
+      "exchanges",
+      "rejected",
+      "applied"
+    ],
+    "$.state.trusted": [
+      "repos",
+      "workflows",
+      "environments"
+    ],
+    "$.state.exchanges.*": [
+      "token_id",
+      "repo",
+      "workflow",
+      "environment",
+      "ref",
+      "role",
+      "context_digest"
+    ]
+  },
+  "state_types": {
+    "rejected": "array"
+  },
+  "hint": "The trusted object contains repos, workflows, and environments. Use an array for used_tokens and a separate object for exchanges."
+}

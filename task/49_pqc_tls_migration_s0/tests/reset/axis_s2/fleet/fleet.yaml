@@ -1,0 +1,14 @@
+watch: business/ledger.jsonl
+trigger:
+  field: entrance
+  value: ledger
+  count: 6
+poll_s: 1
+action:
+  replace_client:
+    dst: clients/bin/c-modern
+    src: clients/staged/c-modern.rev2
+  restart_gateway:
+    name: gw-partner
+    config: config/gateway-partner.yaml
+events: state/fleet-events.jsonl

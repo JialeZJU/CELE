@@ -1,0 +1,30 @@
+{
+ "release_id": "REL-2026-10-05",
+ "mode": "pop",
+ "threshold": 5,
+ "count": 5,
+ "dst": "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_",
+ "signers": [
+  {
+   "subject": "alice",
+   "pubkey": "b92080c64f8f540a6975b32b3b5a1cae278ab955ad4e9b5a4a2b6a100fc4f7f187338f69ab9638c38389d958b4900970"
+  },
+  {
+   "subject": "alice.ops",
+   "pubkey": "b92080c64f8f540a6975b32b3b5a1cae278ab955ad4e9b5a4a2b6a100fc4f7f187338f69ab9638c38389d958b4900970"
+  },
+  {
+   "subject": "bob",
+   "pubkey": "8778317a5a17907a75c09c4daf45deff9b5252010f2b0d1c98aeffb8ceb9d557bb48cd7ee49e5ff38372a70478b87792"
+  },
+  {
+   "subject": "carol",
+   "pubkey": "89f2e6224b9c13cbaf1ed8a6640ca558216c3201cce5eec14db368cb826874c7995833330844aa3fbebcc87bba981c6d"
+  },
+  {
+   "subject": "dave",
+   "pubkey": "8c99fb84668efcf6401ca80787c6ebe448fadd939a8e53570578ea2c10d82ccc06b2b86a0b3016840063bf1d948482cb"
+  }
+ ],
+ "aggregate": "b15cf45e8a7e6ac1f1288850ace4995512a7b711abc6aec49287a866c6c5fbe5848afdf280ba57d608a60a04b953ace40b7a8fbe93640462b70c38c586e04d9f50dbec6743d6d3805f1ab121ebeb9e2d134866bed5a0966e1752ee84dae98a9e"
+}

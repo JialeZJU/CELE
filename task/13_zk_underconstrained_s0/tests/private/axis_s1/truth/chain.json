@@ -1,0 +1,24 @@
+{
+  "schema": "fc64-13-initial-state/1",
+  "image": "fc64/13_zk_underconstrained:v1",
+  "state_files": {
+    "members.json": "1fe9d01652c80ce97370d706edc5c91242c604efc838cc20eb3f1d11c78b9eb9",
+    "policy.json": "8014f283486d7c14ca5cc1a24ac2431cf25220509af56df681dab9f7f2ae400b",
+    "claims.json": "bf905008cb5864caf56fd6ec607d9a18f90a2d1c7c0b920f014f933f60186e95",
+    "metering.json": "bbf7229292c60faf013bd50808f76aaf89729ab22c4b0ae9c61eddd1b98b7234",
+    "ledger.json": "9c6e31a77f6cb56b922723a63df9a5fca4075d8ee60cf1db158d5371bfe57245"
+  },
+  "circuits": {
+    "circuits/eligibility.circom": "6cf740993910fffac90e68f3ff2e421f964c63ff0566f7c99ca59e85453f9d77",
+    "circuits/merkle.circom": "6e35bc7cc615b574833d21e769aa246f8659985d0183c43a3ab11a7cc67479c5",
+    "circuits/quota.circom": "b69039e2f476da6a3e736ccf401789a34865485239abd7f957a01ec421e8471e"
+  },
+  "artifacts": {
+    "eligibility.r1cs": "d9f8e404603a868b4edabb1a0ea3eec33f50607631469fdaa2ab9544497314d9",
+    "eligibility.zkey": "df7791d9388448da5a9579a6a8d651429ea2ef8254206aa6f4fc978a3853342f",
+    "verification_key.json": "92ea745c05409f6c2ded8e9bf8ecd5f6c016ce8704bec3a59c8504164a77ac5c",
+    "verifier.sol": "04cc4ee2b6a9bb2f473c7b81ac01f6b518798db8be10083a81e967cac14dfa2c"
+  },
+  "roster_root": "9473341742701687481432483160520438797533232934422300848704106461674953550428",
+  "note": "Hash list of initial state during construction: use it before scoring to verify the initial reference has not been altered"
+}

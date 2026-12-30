@@ -1,0 +1,78 @@
+{
+  "entries": [
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Appending caveats and verifying the signature chain",
+      "events": 5,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "d429695001508539a4ddcede004e765b0e758938ac13d3977e354bd6ca452b39",
+      "source_scenarios": [
+        "normal_single",
+        "neg_widen"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Appending caveats and verifying the signature chain",
+      "events": 6,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "74af00abaa2f45227a69dea3aa5d8252f9cefe93167e8580169bf03a9e498020",
+      "source_scenarios": [
+        "neg_widen",
+        "neg_revoked"
+      ]
+    },
+    {
+      "axis": "axis_s1",
+      "axis_obligation": "Appending caveats and verifying the signature chain",
+      "events": 4,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "0a112ea0ffa256e760bfb28d7b2ccf48ecdb02c4ffaf94f896e6cc4c909fcd0c",
+      "source_scenarios": [
+        "goal"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Revocation, expiration, and context binding",
+      "events": 4,
+      "file": "neg_hidden_valid_then_invalid.jsonl",
+      "relation": "valid prefix followed by a task-specific invalid relation; the invalid suffix must not corrupt prior state",
+      "sha256": "ab5b3726dd17ae6399a30e4332267313d5a45d7846fb2b5027f7c41b279bd34a",
+      "source_scenarios": [
+        "normal_single",
+        "neg_context"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Revocation, expiration, and context binding",
+      "events": 5,
+      "file": "neg_hidden_dual_fault.jsonl",
+      "relation": "two independent negative causes are interleaved while preserving each source order; aliases and partial rollback must remain closed",
+      "sha256": "e3ac537b9fcffe04af3fb824f3d3f2fd652eae218b46f92b6c8cd356a0801376",
+      "source_scenarios": [
+        "neg_context",
+        "neg_revoked"
+      ]
+    },
+    {
+      "axis": "axis_s2",
+      "axis_obligation": "Revocation, expiration, and context binding",
+      "events": 4,
+      "file": "neg_hidden_replay_collision.jsonl",
+      "relation": "a signed or state-changing goal event is repeated at the same logical boundary; replay/idempotency state must be exact",
+      "sha256": "9fa661753d0be154fb4717f5e32c751c07ea7e5528511df686978421f0ed23a4",
+      "source_scenarios": [
+        "goal"
+      ]
+    }
+  ],
+  "generator": "pqc80-hardening-281-360-v2",
+  "schema": "fc64-pqc80-hidden-challenges-v1",
+  "slug": "pq_macaroons_delegation",
+  "task_id": 316
+}

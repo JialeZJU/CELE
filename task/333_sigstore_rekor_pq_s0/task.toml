@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "frontiercrypto/333-sigstore-rekor-pq"
+version = "2.0.0"
+description = "Leaf and Inclusion Verification, Checkpoint Consistency, and Log Key Rotation in the Sigstore/Rekor PQ Transparency Log"
+
+[metadata]
+metric = "task_pass_rate"
+source_id = "333"
+source_project = "333_sigstore_rekor_pq_s0"
+base_image = "fc64/333_sigstore_rekor_pq:v2"
+category = "Cryptography"
+tags = ["frontiercrypto", "sigstore-rekor-pq", "rollout"]
+
+[agent]
+timeout_sec = 28800
+
+[environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[verifier]
+timeout_sec = 29700
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 32768
+workdir = "/work"
+
+[[verifier.collect]]
+command = "mkdir -p /logs/artifacts && tar -C /work -cf /logs/artifacts/workspace.tar ."
+timeout_sec = 900

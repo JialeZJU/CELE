@@ -1,0 +1,43 @@
+{
+ "org": "acme-release-witness",
+ "release_id": "REL-2026-10-05",
+ "threshold": 5,
+ "approved": [
+  {
+   "subject": "alice",
+   "approval_ref": "AP-001"
+  },
+  {
+   "subject": "alice.ops",
+   "approval_ref": "AP-002"
+  },
+  {
+   "subject": "bob",
+   "approval_ref": "AP-003"
+  },
+  {
+   "subject": "carol",
+   "approval_ref": "AP-004"
+  },
+  {
+   "subject": "dave",
+   "approval_ref": "AP-005"
+  },
+  {
+   "subject": "erin",
+   "approval_ref": "AP-006"
+  },
+  {
+   "subject": "frank",
+   "approval_ref": "AP-007"
+  },
+  {
+   "subject": "grace",
+   "approval_ref": "AP-008"
+  },
+  {
+   "subject": "ivan",
+   "approval_ref": "AP-009"
+  }
+ ]
+}

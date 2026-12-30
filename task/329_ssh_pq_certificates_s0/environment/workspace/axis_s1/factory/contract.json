@@ -1,0 +1,35 @@
+{
+ "axis": "axis_s1",
+ "params": {
+  "allowed_principals": [
+   "deploy",
+   "alice"
+  ],
+  "current_ca_epoch": 1,
+  "time": 1000
+ },
+ "pqc": "ML-DSA-65 + SLH-DSA-SHA2-128s",
+ "protocol": "SSH_PQ_Cert_v1",
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_ca_sig",
+  "neg_cert_binding",
+  "neg_ctl",
+  "neg_expired",
+  "neg_force_command",
+  "neg_host_key",
+  "neg_not_yet_valid",
+  "neg_old_cert",
+  "neg_principal",
+  "neg_replay",
+  "neg_source_address",
+  "neg_stale_ca",
+  "normal_single",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1,
+ "world_id": "ssh329-s1"
+}

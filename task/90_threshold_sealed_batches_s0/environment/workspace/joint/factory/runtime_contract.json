@@ -1,0 +1,55 @@
+{
+  "axes": {
+    "axis_s1": {
+      "boot_argv": [
+        "bash",
+        "scripts/stack_up.sh"
+      ],
+      "environment": {
+        "HOME": "/tmp/fc64-runtime/axis_s1/home",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/opt/axis_s1_image/fc90/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "",
+        "PYTHONUNBUFFERED": "1",
+        "TMPDIR": "/tmp/fc64-runtime/axis_s1/tmp",
+        "WORKDIR": "/work/axis_s1",
+        "XDG_CACHE_HOME": "/tmp/fc64-runtime/axis_s1/xdg-cache"
+      },
+      "root": "/work/axis_s1",
+      "selector": "s1"
+    },
+    "axis_s2": {
+      "boot_argv": [
+        "bash",
+        "scripts/stack_up.sh"
+      ],
+      "environment": {
+        "HOME": "/tmp/fc64-runtime/axis_s2/home",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/opt/axis_s2_image/fc90/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "",
+        "PYTHONUNBUFFERED": "1",
+        "TMPDIR": "/tmp/fc64-runtime/axis_s2/tmp",
+        "WORKDIR": "/work/axis_s2",
+        "XDG_CACHE_HOME": "/tmp/fc64-runtime/axis_s2/xdg-cache"
+      },
+      "root": "/work/axis_s2",
+      "selector": "s2"
+    }
+  },
+  "launcher": {
+    "path": "frozen/axis_launcher.sh",
+    "sha256": "250b1641daee73015a23667a397eb476f62ebd3366a13bec2b48c203b7e694e0"
+  },
+  "timeouts": {
+    "boot_s": 600,
+    "replay_s": 900
+  },
+  "version": 1
+}

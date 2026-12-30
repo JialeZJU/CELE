@@ -1,0 +1,61 @@
+{
+  "builds": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "components": [
+    {
+      "class": "boot",
+      "name": "firmware",
+      "pcr": 16
+    },
+    {
+      "class": "boot",
+      "name": "kernel",
+      "pcr": 16
+    },
+    {
+      "class": "boot",
+      "name": "initrd",
+      "pcr": 16
+    },
+    {
+      "class": "boot",
+      "name": "cmdline",
+      "pcr": 16
+    },
+    {
+      "class": "runtime",
+      "name": "svc-agent",
+      "pcr": 23
+    },
+    {
+      "class": "runtime",
+      "name": "svc-policy",
+      "pcr": 23
+    }
+  ],
+  "devices": [
+    {
+      "ak_handle": "0x81000001",
+      "name": "dev1",
+      "tpm_ctrl": "/work/axis_s2/state/tpm/dev1/swtpm.sock.ctrl",
+      "tpm_socket": "/work/axis_s2/state/tpm/dev1/swtpm.sock"
+    },
+    {
+      "ak_handle": "0x81000002",
+      "name": "dev2",
+      "tpm_ctrl": "/work/axis_s2/state/tpm/dev2/swtpm.sock.ctrl",
+      "tpm_socket": "/work/axis_s2/state/tpm/dev2/swtpm.sock"
+    },
+    {
+      "ak_handle": "0x81000003",
+      "name": "dev3",
+      "tpm_ctrl": "/work/axis_s2/state/tpm/dev3/swtpm.sock.ctrl",
+      "tpm_socket": "/work/axis_s2/state/tpm/dev3/swtpm.sock"
+    }
+  ],
+  "installed_build": "v1",
+  "site": "fc57-attest"
+}

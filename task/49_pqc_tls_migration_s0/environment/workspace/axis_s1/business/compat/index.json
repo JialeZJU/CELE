@@ -1,0 +1,6 @@
+{
+  "entrance": "compat",
+  "service": "telemetry|analytics",
+  "sensitivity": "low",
+  "note": "Compatibility channel: For clients that cannot perform mixed handshakes. Low-sensitivity traffic is only routed here."
+}

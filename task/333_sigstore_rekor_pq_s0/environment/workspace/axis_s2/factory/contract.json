@@ -1,0 +1,39 @@
+{
+ "axis": "axis_s2",
+ "domain": {
+  "clock": 9100,
+  "log_version": "v1"
+ },
+ "params": {
+  "max_leaf_bytes": 2048
+ },
+ "pqc": "ML-DSA-65",
+ "protocol": "Rekor-PQ",
+ "realm": "rekor-axis_s2",
+ "scenarios": [
+  "axis_focus",
+  "goal",
+  "migrate",
+  "neg_checkpoint_rollback",
+  "neg_checkpoint_root",
+  "neg_checkpoint_sig",
+  "neg_consistency_proof",
+  "neg_ctl",
+  "neg_inclusion_index",
+  "neg_inclusion_path",
+  "neg_inclusion_root",
+  "neg_leaf_context",
+  "neg_leaf_dup",
+  "neg_leaf_hash",
+  "neg_leaf_sig",
+  "neg_leaf_type",
+  "neg_node_root",
+  "neg_old_log_key",
+  "normal_checkpoint",
+  "normal_leaf",
+  "normal_rotate",
+  "recovery",
+  "recovery_clean"
+ ],
+ "version": 1
+}
