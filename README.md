@@ -1,10 +1,11 @@
 # Cryptographic Engineering Last Exam (CELE)
 
 *Benchmarking Cryptographic Reasoning and Agentic Execution in Foundation Models*
+<!-- [Paper](PAPER_URL) ·  -->
+[Project page](https://cele.pqc.ac.cn/) · [Public tasks on HuggingFace](https://huggingface.co/datasets/JialeZJU/CELE)
 
+---
 [Results](#results) · [Grading](#how-grading-works) · [Run locally](#run-a-local-evaluation)
-
-<!-- [Paper](PAPER_URL) · [Project page](PROJECT_PAGE_URL) · [Public tasks on Hugging Face](HF_DATASET_URL) -->
 
 CELE evaluates whether coding agents can modify existing cryptographic systems and deliver working, verifiable releases. In a TLS migration, for example, an agent must enable hybrid key exchange on sensitive endpoints, preserve service for older clients, and restore connectivity after an interruption.
 
