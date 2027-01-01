@@ -2,7 +2,7 @@
 
 *Benchmarking Cryptographic Reasoning and Agentic Execution in Foundation Models*
 <!-- [Paper](PAPER_URL) ·  -->
-[Project page](https://cele.pqc.ac.cn/) · [Public tasks on HuggingFace](https://huggingface.co/datasets/JialeZJU/CELE)
+[Project Page](https://cele.pqc.ac.cn/) · [Public Tasks on HuggingFace](https://huggingface.co/datasets/JialeZJU/CELE) · [Technical Report](https://arxiv.org/abs/2612.49781)
 
 ---
 [Results](#results) · [Grading](#how-grading-works) · [Run locally](#run-a-local-evaluation)
